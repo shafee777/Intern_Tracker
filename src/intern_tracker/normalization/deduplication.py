@@ -103,6 +103,25 @@ def canonicalize_url(raw_url: str | None) -> str | None:
     return urlunparse((scheme, netloc, path, "", query, ""))
 
 
+GENERIC_CAREERS_SUFFIXES = (
+    "/career",
+    "/careers",
+    "/job",
+    "/jobs",
+    "/join-us",
+    "/joinus",
+    "/work-with-us",
+    "/open-roles",
+    "/open-positions",
+    "/openings",
+    "/positions",
+    "/opportunities",
+    "/vacancies",
+    "/all-jobs",
+    "/search",
+)
+
+
 def _strip_locale_prefix(path: str) -> str:
     stripped = _LOCALE_PREFIX_RX.sub("", path)
     if stripped != path:
@@ -120,7 +139,11 @@ def _is_job_specific_url(canon_url: str | None) -> bool:
     query_keys = {k.lower() for k, _ in parse_qsl(parsed.query, keep_blank_values=False)}
     meaningful_query_keys = query_keys - PAGINATION_NOISE_PARAMS
 
-    if (path in GENERIC_CAREERS_PATHS or locale_stripped in GENERIC_CAREERS_PATHS) and not meaningful_query_keys:
+    if not meaningful_query_keys and (
+        path in GENERIC_CAREERS_PATHS
+        or locale_stripped in GENERIC_CAREERS_PATHS
+        or path.endswith(GENERIC_CAREERS_SUFFIXES)
+    ):
         return False
     return True
 

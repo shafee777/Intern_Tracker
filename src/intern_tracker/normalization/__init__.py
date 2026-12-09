@@ -23,6 +23,7 @@ from intern_tracker.normalization.schemas import (
     RawJobInput,
     RemoteEligibility,
     WorkplaceType,
+    map_role_confidence_to_db,
 )
 from intern_tracker.normalization.title_normalizer import clean_description_html, normalize_title
 
@@ -42,6 +43,7 @@ __all__ = [
     "clean_description_html",
     "compute_content_hash",
     "compute_deduplication_decision",
+    "map_role_confidence_to_db",
     "normalize_employment_type",
     "normalize_experience_level",
     "normalize_job",

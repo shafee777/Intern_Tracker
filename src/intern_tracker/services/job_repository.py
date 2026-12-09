@@ -1,0 +1,344 @@
+"""Non-destructive database repository for Checkpoint 4 job discovery runs and job upserts."""
+
+from __future__ import annotations
+
+import uuid
+from datetime import datetime, timezone
+from decimal import Decimal
+from typing import Any
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from intern_tracker.connectors.registry import VERIFIED_ENRICHMENT_STATUSES
+from intern_tracker.connectors.schemas import ConnectorDiscoveryResult
+from intern_tracker.db.models import Company, CompanyEnrichment, Job, JobDiscoveryRun, JobStatusHistory
+from intern_tracker.normalization.schemas import NormalizedJob
+
+
+def utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _to_decimal(val: float | None) -> Decimal | None:
+    if val is None:
+        return None
+    return Decimal(str(round(val, 1)))
+
+
+def _serialized_provenance(normalized: NormalizedJob) -> dict[str, Any]:
+    return {
+        key: prov.model_dump(mode="json")
+        for key, prov in normalized.field_provenance.items()
+    }
+
+
+def _serialized_extraction_metadata(normalized: NormalizedJob) -> dict[str, Any]:
+    return {
+        **normalized.extraction_metadata,
+        "role_classification_confidence_raw": normalized.role_classification_confidence,
+        "deduplication_confidence": normalized.deduplication_decision.confidence,
+        "deduplication_explanation": normalized.deduplication_decision.explanation,
+        "deduplication_limitations": list(normalized.deduplication_decision.limitations),
+        "normalization_warnings": list(normalized.normalization_warnings),
+    }
+
+
+class JobDiscoveryRepository:
+    """Safely persists discovery runs, normalized jobs, and status history without touching company/enrichment tables."""
+
+    def find_company_with_enrichment(
+        self,
+        session: Session,
+        company_identifier: str | uuid.UUID,
+    ) -> tuple[Company, CompanyEnrichment | None] | None:
+        company: Company | None = None
+        if isinstance(company_identifier, uuid.UUID):
+            company = session.get(Company, company_identifier)
+        else:
+            raw = str(company_identifier).strip()
+            try:
+                uid = uuid.UUID(raw)
+                company = session.get(Company, uid)
+            except ValueError:
+                company = session.scalar(
+                    select(Company).where(func.lower(Company.company_name) == raw.lower())
+                )
+        if company is None:
+            return None
+        enr = session.scalar(
+            select(CompanyEnrichment).where(CompanyEnrichment.company_id == company.company_id)
+        )
+        return company, enr
+
+    def select_target_companies(
+        self,
+        session: Session,
+        *,
+        providers: list[str] | None = None,
+        limit: int | None = None,
+        only_verified: bool = True,
+    ) -> list[tuple[Company, CompanyEnrichment | None]]:
+        stmt = select(Company, CompanyEnrichment).outerjoin(
+            CompanyEnrichment, Company.company_id == CompanyEnrichment.company_id
+        )
+        if providers:
+            stmt = stmt.where(Company.ats_provider.in_(providers))
+        if only_verified:
+            stmt = stmt.where(CompanyEnrichment.enrichment_status.in_(VERIFIED_ENRICHMENT_STATUSES))
+        stmt = stmt.order_by(Company.priority.asc(), Company.company_name.asc())
+        if limit is not None:
+            stmt = stmt.limit(limit)
+        return [(row[0], row[1]) for row in session.execute(stmt).all()]
+
+    def persist_discovery_result(
+        self,
+        session: Session,
+        *,
+        batch_run_id: uuid.UUID,
+        connector_result: ConnectorDiscoveryResult,
+        unique_normalized_jobs: list[NormalizedJob],
+        in_batch_duplicates: int,
+        rejected_count: int,
+    ) -> tuple[uuid.UUID, int, int, int]:
+        """Persist JobDiscoveryRun and upsert normalized jobs.
+
+        Upsert policy:
+        - Lookup existing Job by (company_id, deduplication_key), falling back to
+          (company_id, source_provider, external_job_id) when external_job_id is non-null.
+        - Never close or delete existing jobs on FAILED, BLOCKED, PARTIAL, UNSUPPORTED,
+          or a single EMPTY_SUCCESS run.
+        - Never modify companies or company_enrichments tables.
+        """
+        now = utcnow()
+        run_id = uuid.uuid4()
+        run = JobDiscoveryRun(
+            run_id=run_id,
+            batch_run_id=batch_run_id,
+            company_id=connector_result.company_id,
+            source_provider=connector_result.provider,
+            connector_name=connector_result.connector_name,
+            source_scope=connector_result.source_scope,
+            source_endpoint=connector_result.source_endpoint,
+            discovery_status=connector_result.discovery_status.value,
+            is_full_sync=connector_result.is_full_sync,
+            pagination_complete=connector_result.pagination_complete,
+            source_coverage=connector_result.source_coverage.value,
+            sync_started_at=connector_result.sync_started_at,
+            sync_completed_at=connector_result.sync_completed_at,
+            raw_count=connector_result.fetched_count,
+            normalized_count=len(unique_normalized_jobs),
+            new_count=0,
+            updated_count=0,
+            duplicate_count=in_batch_duplicates,
+            rejected_count=rejected_count,
+            http_status=connector_result.http_status,
+            error_message=connector_result.error_details,
+            duration_ms=connector_result.duration_ms,
+            dry_run=False,
+        )
+        session.add(run)
+        session.flush()
+
+        new_count = 0
+        updated_count = 0
+        duplicate_count = in_batch_duplicates
+
+        for norm in unique_normalized_jobs:
+            existing = session.scalar(
+                select(Job).where(
+                    Job.company_id == norm.company_id,
+                    Job.deduplication_key == norm.deduplication_key,
+                )
+            )
+            if existing is None and norm.external_job_id:
+                existing = session.scalar(
+                    select(Job).where(
+                        Job.company_id == norm.company_id,
+                        Job.source_provider == norm.source_provider,
+                        Job.external_job_id == norm.external_job_id,
+                    )
+                )
+
+            provenance_json = _serialized_provenance(norm)
+            meta_json = _serialized_extraction_metadata(norm)
+            loc_str = norm.normalized_location.formatted_location or norm.normalized_location.original_location
+
+            if existing is None:
+                job_id = uuid.uuid4()
+                job = Job(
+                    id=job_id,
+                    company_id=norm.company_id,
+                    external_job_id=norm.external_job_id,
+                    source_provider=norm.source_provider,
+                    connector_name=norm.connector_name,
+                    source_board_identifier=norm.source_board_identifier,
+                    source_scope=norm.source_scope,
+                    last_seen_run_id=run_id,
+                    title=norm.normalized_title or norm.original_title,
+                    original_job_title=norm.original_title,
+                    description=norm.original_description,
+                    description_text=norm.description_text,
+                    department=norm.department,
+                    team=norm.team,
+                    category=norm.category,
+                    canonical_role=norm.canonical_role or "Unknown",
+                    role_family=norm.role_family or "Other Technical Roles",
+                    role_specialization=list(norm.specializations),
+                    role_classification_confidence=norm.db_role_classification_confidence,
+                    role_classification_method=norm.role_classification_method,
+                    employment_type=norm.employment_type.value,
+                    experience_level=norm.experience_level.value,
+                    min_experience_years=_to_decimal(norm.min_experience_years),
+                    max_experience_years=_to_decimal(norm.max_experience_years),
+                    location=norm.normalized_location.original_location,
+                    normalized_location=loc_str,
+                    country=norm.normalized_location.country,
+                    workplace_type=norm.db_workplace_type,
+                    remote_eligibility=norm.db_remote_eligibility,
+                    job_url=norm.original_job_url,
+                    application_url=norm.application_url,
+                    source_url=norm.source_url,
+                    published_at=norm.published_at,
+                    application_deadline=norm.application_deadline,
+                    first_seen_at=now,
+                    last_seen_at=now,
+                    last_verified_at=now,
+                    status="OPEN",
+                    is_active=True,
+                    consecutive_missing_count=0,
+                    status_changed_at=now,
+                    raw_payload=dict(norm.raw_payload),
+                    extraction_metadata=meta_json,
+                    field_provenance=provenance_json,
+                    content_hash=norm.content_hash,
+                    canonical_url=norm.canonical_url,
+                    deduplication_key=norm.deduplication_key,
+                )
+                session.add(job)
+                session.flush()
+                session.add(
+                    JobStatusHistory(
+                        history_id=uuid.uuid4(),
+                        job_id=job_id,
+                        run_id=run_id,
+                        previous_status=None,
+                        new_status="OPEN",
+                        reason=f"Initial discovery via {norm.connector_name}",
+                    )
+                )
+                new_count += 1
+            else:
+                changed = (
+                    existing.content_hash != norm.content_hash
+                    or existing.title != (norm.normalized_title or norm.original_title)
+                    or existing.normalized_location != loc_str
+                    or existing.canonical_url != norm.canonical_url
+                    or existing.employment_type != norm.employment_type.value
+                    or existing.experience_level != norm.experience_level.value
+                )
+                reopened = existing.status != "OPEN"
+                if reopened:
+                    session.add(
+                        JobStatusHistory(
+                            history_id=uuid.uuid4(),
+                            job_id=existing.id,
+                            run_id=run_id,
+                            previous_status=existing.status,
+                            new_status="OPEN",
+                            reason=f"Re-discovered on active board via {norm.connector_name}",
+                        )
+                    )
+                    existing.status = "OPEN"
+                    existing.is_active = True
+                    existing.closure_reason = None
+                    existing.status_changed_at = now
+
+                existing.last_seen_run_id = run_id
+                existing.last_seen_at = now
+                existing.last_verified_at = now
+                existing.consecutive_missing_count = 0
+
+                if changed:
+                    existing.title = norm.normalized_title or norm.original_title
+                    existing.original_job_title = norm.original_title
+                    existing.description = norm.original_description
+                    existing.description_text = norm.description_text
+                    existing.department = norm.department
+                    existing.team = norm.team
+                    existing.category = norm.category
+                    existing.canonical_role = norm.canonical_role or "Unknown"
+                    existing.role_family = norm.role_family or "Other Technical Roles"
+                    existing.role_specialization = list(norm.specializations)
+                    existing.role_classification_confidence = norm.db_role_classification_confidence
+                    existing.role_classification_method = norm.role_classification_method
+                    existing.employment_type = norm.employment_type.value
+                    existing.experience_level = norm.experience_level.value
+                    existing.min_experience_years = _to_decimal(norm.min_experience_years)
+                    existing.max_experience_years = _to_decimal(norm.max_experience_years)
+                    existing.location = norm.normalized_location.original_location
+                    existing.normalized_location = loc_str
+                    existing.country = norm.normalized_location.country
+                    existing.workplace_type = norm.db_workplace_type
+                    existing.remote_eligibility = norm.db_remote_eligibility
+                    existing.job_url = norm.original_job_url
+                    existing.application_url = norm.application_url
+                    existing.source_url = norm.source_url
+                    existing.published_at = norm.published_at
+                    existing.application_deadline = norm.application_deadline
+                    existing.raw_payload = dict(norm.raw_payload)
+                    existing.extraction_metadata = meta_json
+                    existing.field_provenance = provenance_json
+                    existing.content_hash = norm.content_hash
+                    existing.canonical_url = norm.canonical_url
+                    updated_count += 1
+                elif reopened:
+                    updated_count += 1
+                else:
+                    duplicate_count += 1
+
+        run.new_count = new_count
+        run.updated_count = updated_count
+        run.duplicate_count = duplicate_count
+        return run_id, new_count, updated_count, duplicate_count
+
+    def get_discovery_stats(self, session: Session) -> dict[str, Any]:
+        """Return read-only discovery run and job inventory statistics."""
+        total_jobs = session.scalar(select(func.count()).select_from(Job)) or 0
+        by_status = dict(
+            session.execute(
+                select(Job.status, func.count()).group_by(Job.status)
+            ).all()
+        )
+        by_employment = dict(
+            session.execute(
+                select(Job.employment_type, func.count()).group_by(Job.employment_type)
+            ).all()
+        )
+        by_role_family = dict(
+            session.execute(
+                select(Job.role_family, func.count()).group_by(Job.role_family)
+            ).all()
+        )
+        by_provider = dict(
+            session.execute(
+                select(Job.source_provider, func.count()).group_by(Job.source_provider)
+            ).all()
+        )
+        total_runs = session.scalar(select(func.count()).select_from(JobDiscoveryRun)) or 0
+        runs_by_status = dict(
+            session.execute(
+                select(JobDiscoveryRun.discovery_status, func.count()).group_by(
+                    JobDiscoveryRun.discovery_status
+                )
+            ).all()
+        )
+        return {
+            "total_jobs": total_jobs,
+            "jobs_by_status": by_status,
+            "jobs_by_employment_type": by_employment,
+            "jobs_by_role_family": by_role_family,
+            "jobs_by_source_provider": by_provider,
+            "total_discovery_runs": total_runs,
+            "runs_by_status": runs_by_status,
+        }

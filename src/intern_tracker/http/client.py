@@ -7,6 +7,8 @@ import random
 import time
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from typing import Any
 from urllib.parse import urlparse
 
@@ -105,7 +107,7 @@ class AsyncHttpClient:
                     await asyncio.sleep(wait_for)
             self._last_request_ts[domain] = time.monotonic()
 
-    async def get(self, url: str) -> FetchResult:
+    async def get(self, url: str, headers: dict[str, str] | None = None) -> FetchResult:
         """Fetch URL with per-domain concurrency cap, throttling, and exponential backoff."""
         if self._client is None:
             raise RuntimeError("AsyncHttpClient must be used inside 'async with'.")
@@ -119,7 +121,7 @@ class AsyncHttpClient:
             for attempt in range(self.settings.http_max_retries + 1):
                 await self._throttle_domain(domain)
                 try:
-                    resp = await self._client.get(url)
+                    resp = await self._client.get(url, headers=headers)
                     last_status = resp.status_code
                     body = resp.text or ""
                     ctype = resp.headers.get("content-type", "")
@@ -189,8 +191,20 @@ class AsyncHttpClient:
         )
 
     def _compute_delay(self, attempt: int, retry_after: str | None) -> float:
-        if retry_after and retry_after.strip().isdigit():
-            return min(float(retry_after.strip()), self.settings.http_backoff_max_seconds)
+        if retry_after:
+            raw = retry_after.strip()
+            try:
+                sec = float(raw)
+                return max(0.0, min(sec, self.settings.http_backoff_max_seconds))
+            except ValueError:
+                try:
+                    target_dt = parsedate_to_datetime(raw)
+                    if target_dt.tzinfo is None:
+                        target_dt = target_dt.replace(tzinfo=timezone.utc)
+                    delta = (target_dt - datetime.now(timezone.utc)).total_seconds()
+                    return max(0.0, min(delta, self.settings.http_backoff_max_seconds))
+                except (TypeError, ValueError):
+                    pass
         base = self.settings.http_backoff_base_seconds * (2**attempt)
         jitter = random.uniform(0.0, 0.35 * base)
         return min(base + jitter, self.settings.http_backoff_max_seconds)
