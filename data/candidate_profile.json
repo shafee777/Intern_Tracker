@@ -1,0 +1,42 @@
+{
+  "profile_version": "1.0",
+  "education": {
+    "degree": "BE",
+    "field": "Computer Science and Engineering",
+    "graduation_year": 2027,
+    "institution": "Chennai Institute of Technology",
+    "experience_status": "FRESHER"
+  },
+  "geography": {
+    "home_country": "India",
+    "preferred_countries": ["India"],
+    "remote_preferences": ["REMOTE_INDIA"],
+    "relocation_open": null
+  },
+  "employment_preferences": ["INTERNSHIP", "FULL_TIME", "APPRENTICESHIP"],
+  "experience_preferences": ["INTERNSHIP", "STUDENT", "GRADUATE", "FRESHER", "ENTRY_LEVEL"],
+  "skill_areas": {
+    "programming": ["C++", "Java", "JavaScript", "TypeScript", "Python", "SQL"],
+    "software_engineering": [
+      "Full Stack Development",
+      "Backend Development",
+      "Frontend Development",
+      "REST APIs",
+      "Databases",
+      "Data Structures and Algorithms",
+      "System Design"
+    ],
+    "ai_ml": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Generative AI",
+      "LLMs",
+      "RAG",
+      "Agentic AI",
+      "LangChain",
+      "Vector Databases"
+    ],
+    "data": ["Data Engineering", "Data Science", "Data Analytics", "ETL", "SQL"],
+    "infrastructure": ["Cloud Computing", "Docker", "DevOps", "Infrastructure"]
+  }
+}

@@ -1,0 +1,2733 @@
+{
+  "taxonomy_version": "1.0",
+  "role_families": [
+    "SOFTWARE_ENGINEERING",
+    "AI_ML",
+    "DATA_ENGINEERING_ANALYTICS",
+    "CLOUD_INFRASTRUCTURE",
+    "DEVOPS_RELIABILITY",
+    "CYBERSECURITY",
+    "QUALITY_ENGINEERING_TESTING",
+    "EMBEDDED_SYSTEMS",
+    "ROBOTICS_IOT",
+    "SOLUTIONS_FORWARD_DEPLOYED",
+    "PRODUCT_MANAGEMENT",
+    "BUSINESS_TECHNOLOGY_ANALYSIS",
+    "ENTERPRISE_TECHNOLOGY_CONSULTING",
+    "DEVELOPER_RELATIONS_EXPERIENCE",
+    "OTHER_TECHNICAL"
+  ],
+  "roles": [
+    {
+      "role_id": "software_engineer_intern",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Software Engineer Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "software engineer intern",
+        "software engineering intern",
+        "software developer intern",
+        "swe intern",
+        "application developer intern",
+        "api development intern",
+        "database engineering intern",
+        "blockchain developer intern",
+        "game developer intern"
+      ],
+      "include_keywords": [
+        "software",
+        "coding",
+        "internship"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "director",
+        "vp",
+        "5+ years",
+        "7+ years"
+      ],
+      "responsibility_cues": [
+        "develop software",
+        "write code",
+        "build features",
+        "rest api",
+        "unit test",
+        "data structures",
+        "web application"
+      ],
+      "specializations": [
+        "API Engineering",
+        "Database Engineering"
+      ],
+      "description": "General internship-level software engineering role."
+    },
+    {
+      "role_id": "sde_intern",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "SDE Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "sde intern",
+        "sde-intern",
+        "software development engineer intern"
+      ],
+      "include_keywords": [
+        "sde",
+        "intern"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years",
+        "7+ years"
+      ],
+      "responsibility_cues": [
+        "design and build",
+        "distributed systems",
+        "scalable services",
+        "code review",
+        "algorithms"
+      ],
+      "specializations": [
+        "Software Development"
+      ],
+      "description": "Software Development Engineer internship role."
+    },
+    {
+      "role_id": "full_stack_developer_intern",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Full Stack Developer Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "full stack developer intern",
+        "full-stack developer intern",
+        "full stack engineer intern",
+        "full-stack engineer intern",
+        "fullstack intern"
+      ],
+      "include_keywords": [
+        "full stack",
+        "frontend",
+        "backend"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "full stack",
+        "react",
+        "node.js",
+        "rest api",
+        "frontend and backend"
+      ],
+      "specializations": [
+        "Full Stack Development"
+      ],
+      "description": "Full-stack web and API internship role."
+    },
+    {
+      "role_id": "backend_engineer_intern",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Backend Engineering Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "backend engineering intern",
+        "backend engineer intern",
+        "backend developer intern",
+        "back-end engineer intern",
+        "python developer intern",
+        "java developer intern",
+        "c++ developer intern"
+      ],
+      "include_keywords": [
+        "backend",
+        "api",
+        "server"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "backend services",
+        "implement backend",
+        "postgresql",
+        "microservices",
+        "database schema"
+      ],
+      "specializations": [
+        "Backend Development",
+        "API Engineering",
+        "Database Engineering"
+      ],
+      "description": "Backend services, API, and database internship role."
+    },
+    {
+      "role_id": "frontend_engineer_intern",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Frontend Engineering Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "frontend engineering intern",
+        "frontend engineer intern",
+        "frontend developer intern",
+        "front-end engineer intern",
+        "react developer intern"
+      ],
+      "include_keywords": [
+        "frontend",
+        "ui",
+        "react",
+        "typescript"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "implement frontend",
+        "user interface",
+        "typescript",
+        "react components",
+        "responsive web"
+      ],
+      "specializations": [
+        "Frontend Development"
+      ],
+      "description": "Frontend web and UI engineering internship role."
+    },
+    {
+      "role_id": "mobile_engineer_intern",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Mobile Engineering Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "mobile engineering intern",
+        "mobile engineer intern",
+        "mobile developer intern",
+        "ios engineering intern",
+        "ios developer intern",
+        "android engineering intern",
+        "android developer intern",
+        "flutter developer intern",
+        "react native intern"
+      ],
+      "include_keywords": [
+        "mobile",
+        "ios",
+        "android",
+        "flutter"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "mobile application",
+        "ios or android",
+        "react native",
+        "flutter",
+        "app store"
+      ],
+      "specializations": [
+        "Mobile Development",
+        "iOS",
+        "Android"
+      ],
+      "description": "Mobile application engineering internship role."
+    },
+    {
+      "role_id": "graduate_software_engineer_new_grad",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Graduate Software Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "graduate software engineer",
+        "graduate software developer",
+        "graduate developer"
+      ],
+      "include_keywords": [
+        "graduate",
+        "software",
+        "new grad"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "manager",
+        "5+ years",
+        "7+ years"
+      ],
+      "responsibility_cues": [
+        "graduate program",
+        "rotational engineering",
+        "production code",
+        "collaborate with engineers",
+        "software lifecycle"
+      ],
+      "specializations": [
+        "Graduate Engineering"
+      ],
+      "description": "New-graduate full-time software engineering program role."
+    },
+    {
+      "role_id": "software_engineer_1",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Software Engineer I",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "software engineer i",
+        "software engineer 1",
+        "swe i",
+        "swe-1",
+        "entry level software engineer",
+        "entry-level software engineer"
+      ],
+      "include_keywords": [
+        "software engineer",
+        "level 1"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "director",
+        "5+ years",
+        "7+ years"
+      ],
+      "responsibility_cues": [
+        "backend development",
+        "rest api",
+        "write code",
+        "implement features",
+        "unit testing",
+        "system design"
+      ],
+      "specializations": [
+        "Backend Development",
+        "Full Stack Development"
+      ],
+      "description": "Entry-level full-time Software Engineer I role."
+    },
+    {
+      "role_id": "software_engineer_new_grad",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Software Engineer — New Grad",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "software engineer new grad",
+        "software engineer - new grad",
+        "university graduate software engineer",
+        "new grad software engineer"
+      ],
+      "include_keywords": [
+        "new grad",
+        "university graduate"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years",
+        "7+ years"
+      ],
+      "responsibility_cues": [
+        "university graduate",
+        "scalable applications",
+        "code reviews",
+        "agile team",
+        "software design"
+      ],
+      "specializations": [
+        "New Grad Software Engineering"
+      ],
+      "description": "University graduate full-time software engineer role."
+    },
+    {
+      "role_id": "sde_1_new_grad",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "SDE-1",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "sde-1",
+        "sde 1",
+        "sde i",
+        "software development engineer i",
+        "software development engineer 1"
+      ],
+      "include_keywords": [
+        "sde",
+        "software development engineer"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "sde-2",
+        "sde-3",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "low-latency services",
+        "high availability",
+        "data structures and algorithms",
+        "object oriented design"
+      ],
+      "specializations": [
+        "Distributed Systems",
+        "Backend Development"
+      ],
+      "description": "Entry-level SDE-1 full-time engineering role."
+    },
+    {
+      "role_id": "associate_software_engineer_new_grad",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Associate Software Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "associate software engineer",
+        "junior software developer",
+        "junior software engineer",
+        "application developer",
+        "software developer",
+        "java developer",
+        "python developer",
+        "c++ developer",
+        "api engineer",
+        "application engineer",
+        "database engineer",
+        "junior database developer"
+      ],
+      "include_keywords": [
+        "associate",
+        "junior",
+        "application",
+        "api",
+        "database"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "architect",
+        "5+ years",
+        "7+ years"
+      ],
+      "responsibility_cues": [
+        "application code",
+        "debug issues",
+        "api endpoints",
+        "database queries",
+        "maintain software"
+      ],
+      "specializations": [
+        "API Engineering",
+        "Database Engineering"
+      ],
+      "description": "Associate or junior full-time software/application developer role."
+    },
+    {
+      "role_id": "associate_product_engineer_new_grad",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Associate Product Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "associate product engineer",
+        "product engineer"
+      ],
+      "include_keywords": [
+        "product engineer"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "ship product features",
+        "end-to-end ownership",
+        "user-facing features",
+        "iterate rapidly"
+      ],
+      "specializations": [
+        "Product Engineering",
+        "Full Stack Development"
+      ],
+      "description": "Full-time product-focused software engineering role."
+    },
+    {
+      "role_id": "entry_level_full_stack_engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Entry-Level Full Stack Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "entry-level full stack engineer",
+        "entry level full stack engineer",
+        "junior full stack developer",
+        "junior full-stack developer",
+        "associate full stack engineer"
+      ],
+      "include_keywords": [
+        "full stack",
+        "junior",
+        "entry-level"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "frontend and backend",
+        "react and node",
+        "web services",
+        "database integration"
+      ],
+      "specializations": [
+        "Full Stack Development"
+      ],
+      "description": "Entry-level full-time full stack engineer role."
+    },
+    {
+      "role_id": "junior_backend_engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Junior Backend Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "junior backend engineer",
+        "associate backend engineer",
+        "junior backend developer"
+      ],
+      "include_keywords": [
+        "backend",
+        "junior"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "server-side logic",
+        "rest api",
+        "sql databases",
+        "backend architecture"
+      ],
+      "specializations": [
+        "Backend Development",
+        "API Engineering"
+      ],
+      "description": "Junior full-time backend software engineer role."
+    },
+    {
+      "role_id": "junior_frontend_engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "Junior Frontend Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "junior frontend engineer",
+        "associate frontend engineer",
+        "junior frontend developer",
+        "junior mobile developer"
+      ],
+      "include_keywords": [
+        "frontend",
+        "mobile",
+        "junior"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "ui components",
+        "javascript frameworks",
+        "browser performance",
+        "mobile screens"
+      ],
+      "specializations": [
+        "Frontend Development",
+        "Mobile Development"
+      ],
+      "description": "Junior full-time frontend or mobile developer role."
+    },
+    {
+      "role_id": "system_engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "canonical_role": "System Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "system engineer",
+        "assistant system engineer"
+      ],
+      "include_keywords": [
+        "system engineer"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years",
+        "network operations",
+        "incident response"
+      ],
+      "responsibility_cues": [
+        "software modules",
+        "enterprise applications",
+        "code maintenance",
+        "technical specifications"
+      ],
+      "specializations": [
+        "Application Engineering"
+      ],
+      "description": "Entry-level System Engineer / Assistant System Engineer software role."
+    },
+    {
+      "role_id": "ai_ml_intern",
+      "role_family": "AI_ML",
+      "canonical_role": "AI/ML Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "ai/ml intern",
+        "ai ml intern",
+        "machine learning intern",
+        "deep learning intern",
+        "nlp engineering intern",
+        "computer vision intern",
+        "ai evaluation intern"
+      ],
+      "include_keywords": [
+        "machine learning",
+        "deep learning",
+        "nlp",
+        "computer vision"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "train models",
+        "machine learning",
+        "deep learning",
+        "computer vision",
+        "model evaluation",
+        "pytorch"
+      ],
+      "specializations": [
+        "NLP",
+        "Computer Vision",
+        "Deep Learning",
+        "AI Evaluation"
+      ],
+      "description": "AI and Machine Learning engineering internship."
+    },
+    {
+      "role_id": "generative_ai_intern",
+      "role_family": "AI_ML",
+      "canonical_role": "Generative AI / Applied AI Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "generative ai intern",
+        "applied ai intern",
+        "llm engineering intern",
+        "rag engineering intern",
+        "agentic ai intern",
+        "genai intern"
+      ],
+      "include_keywords": [
+        "generative ai",
+        "llm",
+        "rag",
+        "agentic"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "generative ai",
+        "large language models",
+        "retrieval augmented generation",
+        "prompt engineering",
+        "ai agents"
+      ],
+      "specializations": [
+        "LLM Engineering",
+        "RAG Engineering",
+        "Agentic AI Engineering"
+      ],
+      "description": "Generative AI, LLM, RAG, and agentic AI internship."
+    },
+    {
+      "role_id": "ai_research_intern",
+      "role_family": "AI_ML",
+      "canonical_role": "AI Research Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "ai research intern",
+        "research assistant ai",
+        "research intern ai"
+      ],
+      "include_keywords": [
+        "research",
+        "ai"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "research papers",
+        "novel architectures",
+        "benchmark experiments",
+        "ablation studies"
+      ],
+      "specializations": [
+        "AI Research"
+      ],
+      "description": "AI research internship focused on experiments and model innovation."
+    },
+    {
+      "role_id": "applied_ai_engineer",
+      "role_family": "AI_ML",
+      "canonical_role": "Applied AI Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "applied ai engineer",
+        "junior ai engineer",
+        "ai automation engineer",
+        "ai solutions engineer"
+      ],
+      "include_keywords": [
+        "applied ai",
+        "ai automation"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "ai workflows",
+        "production ai systems",
+        "model integration",
+        "ai automation"
+      ],
+      "specializations": [
+        "AI Automation",
+        "Model Evaluation"
+      ],
+      "description": "Full-time Applied AI and AI automation engineering role."
+    },
+    {
+      "role_id": "generative_ai_engineer",
+      "role_family": "AI_ML",
+      "canonical_role": "Generative AI Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "generative ai engineer",
+        "llm engineer",
+        "rag engineer",
+        "agentic ai engineer",
+        "genai engineer"
+      ],
+      "include_keywords": [
+        "generative ai",
+        "llm",
+        "rag",
+        "agentic"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "llm pipelines",
+        "vector database",
+        "rag architecture",
+        "agentic workflows",
+        "prompt evaluation"
+      ],
+      "specializations": [
+        "LLM Engineering",
+        "RAG Engineering",
+        "Agentic AI Engineering"
+      ],
+      "description": "Full-time Generative AI, LLM, RAG, and Agentic AI engineer."
+    },
+    {
+      "role_id": "associate_ai_ml_engineer",
+      "role_family": "AI_ML",
+      "canonical_role": "Associate AI/ML Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "associate ai/ml engineer",
+        "associate ml engineer",
+        "junior ml engineer",
+        "nlp engineer",
+        "computer vision engineer",
+        "deep learning engineer"
+      ],
+      "include_keywords": [
+        "ai/ml",
+        "nlp",
+        "computer vision",
+        "deep learning"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "natural language processing",
+        "computer vision",
+        "feature engineering",
+        "model training"
+      ],
+      "specializations": [
+        "NLP",
+        "Computer Vision",
+        "Deep Learning"
+      ],
+      "description": "Associate full-time AI/ML, NLP, or Computer Vision engineering role."
+    },
+    {
+      "role_id": "machine_learning_engineer_1",
+      "role_family": "AI_ML",
+      "canonical_role": "Machine Learning Engineer I",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "machine learning engineer i",
+        "machine learning engineer 1",
+        "ml engineer i",
+        "model evaluation engineer"
+      ],
+      "include_keywords": [
+        "machine learning",
+        "model evaluation"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "machine learning",
+        "train models",
+        "llm",
+        "model evaluation",
+        "inference latency"
+      ],
+      "specializations": [
+        "AI Evaluation",
+        "Model Evaluation"
+      ],
+      "description": "Entry-level Machine Learning Engineer I and model evaluation role."
+    },
+    {
+      "role_id": "ai_research_engineer_new_grad",
+      "role_family": "AI_ML",
+      "canonical_role": "Research Engineer — New Grad",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "research engineer new grad",
+        "research engineer - new grad",
+        "ai research associate",
+        "ai research engineer"
+      ],
+      "include_keywords": [
+        "research engineer",
+        "research associate"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "deep learning",
+        "publications",
+        "experiments",
+        "benchmarking",
+        "research prototypes"
+      ],
+      "specializations": [
+        "Deep Learning",
+        "AI Research"
+      ],
+      "description": "New-grad AI Research Engineer or Research Associate role."
+    },
+    {
+      "role_id": "ai_platform_engineer",
+      "role_family": "AI_ML",
+      "canonical_role": "AI Platform Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "ai platform engineer",
+        "ai infrastructure engineer"
+      ],
+      "include_keywords": [
+        "ai platform",
+        "ai infrastructure"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "ai platform",
+        "model serving",
+        "gpu infrastructure",
+        "llm gateway"
+      ],
+      "specializations": [
+        "AI Platform Engineering"
+      ],
+      "description": "Full-time AI platform and AI infrastructure engineering role."
+    },
+    {
+      "role_id": "data_science_intern",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "canonical_role": "Data Science Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "data science intern",
+        "data scientist intern"
+      ],
+      "include_keywords": [
+        "data science"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "statistical modeling",
+        "predictive models",
+        "exploratory data analysis",
+        "hypothesis testing"
+      ],
+      "specializations": [
+        "Decision Science"
+      ],
+      "description": "Data Science internship role."
+    },
+    {
+      "role_id": "data_engineering_intern",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "canonical_role": "Data Engineering Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "data engineering intern",
+        "data engineer intern"
+      ],
+      "include_keywords": [
+        "data engineering",
+        "etl"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "etl pipelines",
+        "data warehouse",
+        "data ingestion",
+        "spark or airflow"
+      ],
+      "specializations": [
+        "ETL Engineering",
+        "Data Platform Engineering"
+      ],
+      "description": "Data Engineering and ETL pipeline internship."
+    },
+    {
+      "role_id": "data_analyst_intern",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "canonical_role": "Data Analyst Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "data analyst intern",
+        "analytics intern"
+      ],
+      "include_keywords": [
+        "data analyst",
+        "analytics"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "build dashboards",
+        "sql queries",
+        "reporting metrics",
+        "analyze datasets"
+      ],
+      "specializations": [
+        "Reporting Analytics"
+      ],
+      "description": "Data Analytics internship role."
+    },
+    {
+      "role_id": "mlops_intern",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "canonical_role": "MLOps Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "mlops intern",
+        "ai platform engineering intern"
+      ],
+      "include_keywords": [
+        "mlops",
+        "model deployment"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "model deployment",
+        "ml pipelines",
+        "feature store",
+        "experiment tracking"
+      ],
+      "specializations": [
+        "MLOps",
+        "AI Platform Engineering"
+      ],
+      "description": "MLOps and ML platform engineering internship."
+    },
+    {
+      "role_id": "junior_data_engineer",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "canonical_role": "Junior Data Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "junior data engineer",
+        "associate data engineer",
+        "data engineer i",
+        "etl developer",
+        "data integration engineer",
+        "big data engineer",
+        "data platform engineer",
+        "data quality engineer",
+        "data operations engineer"
+      ],
+      "include_keywords": [
+        "data engineer",
+        "etl",
+        "big data",
+        "data platform"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "etl pipelines",
+        "data pipelines",
+        "data quality",
+        "big data processing",
+        "data lakehouse"
+      ],
+      "specializations": [
+        "ETL Engineering",
+        "Big Data Engineering",
+        "Data Platform Engineering",
+        "Data Quality Engineering"
+      ],
+      "description": "Junior Data Engineer, ETL, Big Data, and Data Platform role."
+    },
+    {
+      "role_id": "junior_data_scientist",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "canonical_role": "Junior Data Scientist",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "junior data scientist",
+        "associate data scientist",
+        "data scientist i"
+      ],
+      "include_keywords": [
+        "data scientist"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "predictive modeling",
+        "statistical inference",
+        "a/b testing",
+        "decision science"
+      ],
+      "specializations": [
+        "Decision Science",
+        "Operations Research"
+      ],
+      "description": "Entry-level full-time Data Scientist role."
+    },
+    {
+      "role_id": "junior_mlops_engineer",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "canonical_role": "Junior MLOps Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "junior mlops engineer",
+        "associate mlops engineer"
+      ],
+      "include_keywords": [
+        "mlops"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "mlops pipelines",
+        "model monitoring",
+        "automated retraining",
+        "model registry"
+      ],
+      "specializations": [
+        "MLOps"
+      ],
+      "description": "Entry-level MLOps full-time engineering role."
+    },
+    {
+      "role_id": "junior_analytics_engineer",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "canonical_role": "Junior Analytics Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "junior analytics engineer",
+        "analytics engineer i"
+      ],
+      "include_keywords": [
+        "analytics engineer"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "dbt models",
+        "data modeling",
+        "analytics warehouse",
+        "clean datasets"
+      ],
+      "specializations": [
+        "Analytics Engineering"
+      ],
+      "description": "Entry-level Analytics Engineer role."
+    },
+    {
+      "role_id": "data_analyst",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "canonical_role": "Data Analyst",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "data analyst",
+        "associate data analyst",
+        "reporting analyst",
+        "decision science analyst",
+        "operations research analyst"
+      ],
+      "include_keywords": [
+        "data analyst",
+        "reporting",
+        "decision science"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "manager",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "sql reporting",
+        "ad-hoc analysis",
+        "kpi tracking",
+        "operations research"
+      ],
+      "specializations": [
+        "Reporting Analytics",
+        "Decision Science",
+        "Operations Research"
+      ],
+      "description": "Entry-level Data, Reporting, Decision Science, and Operations Research Analyst."
+    },
+    {
+      "role_id": "business_intelligence_analyst",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "canonical_role": "Business Intelligence Analyst",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "business intelligence analyst",
+        "bi developer",
+        "bi analyst"
+      ],
+      "include_keywords": [
+        "business intelligence",
+        "bi"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "bi dashboards",
+        "tableau or power bi",
+        "reporting layer",
+        "business metrics"
+      ],
+      "specializations": [
+        "BI Development",
+        "Reporting Analytics"
+      ],
+      "description": "Business Intelligence Analyst and BI Developer role."
+    },
+    {
+      "role_id": "cloud_devops_intern",
+      "role_family": "CLOUD_INFRASTRUCTURE",
+      "canonical_role": "Cloud / DevOps Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "cloud engineering intern",
+        "cloud intern",
+        "devops intern",
+        "infrastructure engineering intern",
+        "network engineering intern",
+        "database administrator intern"
+      ],
+      "include_keywords": [
+        "cloud",
+        "infrastructure",
+        "network",
+        "dba"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "cloud infrastructure",
+        "terraform",
+        "kubernetes",
+        "network configuration",
+        "database administration"
+      ],
+      "specializations": [
+        "Cloud Engineering",
+        "Infrastructure Engineering",
+        "Network Engineering"
+      ],
+      "description": "Cloud, Infrastructure, Network, and DBA internship."
+    },
+    {
+      "role_id": "cloud_engineer",
+      "role_family": "CLOUD_INFRASTRUCTURE",
+      "canonical_role": "Cloud Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "cloud engineer",
+        "associate cloud engineer",
+        "junior cloud engineer",
+        "cloud operations engineer"
+      ],
+      "include_keywords": [
+        "cloud engineer",
+        "cloud operations"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "aws or gcp",
+        "cloud provisioning",
+        "iam policies",
+        "cloud networking"
+      ],
+      "specializations": [
+        "Cloud Engineering"
+      ],
+      "description": "Entry-level Cloud Engineer and Cloud Operations role."
+    },
+    {
+      "role_id": "platform_infrastructure_engineer",
+      "role_family": "CLOUD_INFRASTRUCTURE",
+      "canonical_role": "Platform & Infrastructure Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "platform engineer",
+        "junior platform engineer",
+        "infrastructure engineer",
+        "infrastructure operations engineer",
+        "network engineer",
+        "junior network engineer",
+        "database administrator",
+        "technical operations engineer"
+      ],
+      "include_keywords": [
+        "platform",
+        "infrastructure",
+        "network",
+        "dba"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "infrastructure as code",
+        "platform tooling",
+        "network routing",
+        "database operations"
+      ],
+      "specializations": [
+        "Platform Engineering",
+        "Infrastructure Engineering",
+        "Network Engineering",
+        "Database Engineering"
+      ],
+      "description": "Entry-level Platform, Infrastructure, Network, and DBA engineering role."
+    },
+    {
+      "role_id": "sre_platform_intern",
+      "role_family": "DEVOPS_RELIABILITY",
+      "canonical_role": "SRE / Platform Engineering Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "sre intern",
+        "site reliability engineering intern",
+        "platform engineering intern",
+        "release engineering intern",
+        "build and tools engineering intern"
+      ],
+      "include_keywords": [
+        "sre",
+        "reliability",
+        "release",
+        "build"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "ci/cd pipelines",
+        "observability",
+        "incident response",
+        "release automation"
+      ],
+      "specializations": [
+        "SRE",
+        "DevOps",
+        "Release Engineering",
+        "Build Engineering"
+      ],
+      "description": "Site Reliability, Release, and Build engineering internship."
+    },
+    {
+      "role_id": "devops_engineer",
+      "role_family": "DEVOPS_RELIABILITY",
+      "canonical_role": "DevOps Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "devops engineer",
+        "junior devops engineer",
+        "release engineer",
+        "build engineer"
+      ],
+      "include_keywords": [
+        "devops",
+        "release",
+        "build"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "ci/cd pipelines",
+        "docker containers",
+        "release management",
+        "build automation"
+      ],
+      "specializations": [
+        "DevOps",
+        "Release Engineering",
+        "Build Engineering"
+      ],
+      "description": "Entry-level DevOps, Release, and Build engineering role."
+    },
+    {
+      "role_id": "site_reliability_engineer",
+      "role_family": "DEVOPS_RELIABILITY",
+      "canonical_role": "Site Reliability Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "site reliability engineer",
+        "sre i",
+        "sre 1",
+        "production engineer"
+      ],
+      "include_keywords": [
+        "sre",
+        "reliability",
+        "production"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "network operations",
+        "incident response",
+        "slo monitoring",
+        "reliability automation",
+        "production operations"
+      ],
+      "specializations": [
+        "SRE",
+        "Production Engineering"
+      ],
+      "description": "Site Reliability and Production Engineering role."
+    },
+    {
+      "role_id": "cybersecurity_intern",
+      "role_family": "CYBERSECURITY",
+      "canonical_role": "Cybersecurity / Security Engineering Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "cybersecurity intern",
+        "cloud security intern",
+        "application security intern",
+        "security engineering intern",
+        "soc analyst intern"
+      ],
+      "include_keywords": [
+        "security",
+        "cybersecurity",
+        "soc"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "vulnerability assessment",
+        "threat monitoring",
+        "security audits",
+        "penetration testing"
+      ],
+      "specializations": [
+        "Application Security",
+        "Cloud Security",
+        "SOC"
+      ],
+      "description": "Cybersecurity, Application Security, Cloud Security, and SOC internship."
+    },
+    {
+      "role_id": "associate_security_engineer",
+      "role_family": "CYBERSECURITY",
+      "canonical_role": "Associate Security Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "associate security engineer",
+        "junior security engineer",
+        "application security engineer",
+        "product security engineer",
+        "cloud security engineer"
+      ],
+      "include_keywords": [
+        "security engineer",
+        "appsec",
+        "cloud security"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "application security",
+        "cloud security posture",
+        "secure code review",
+        "threat modeling"
+      ],
+      "specializations": [
+        "Application Security",
+        "Cloud Security",
+        "Security Research"
+      ],
+      "description": "Associate Security, AppSec, Product Security, and Cloud Security role."
+    },
+    {
+      "role_id": "security_analyst",
+      "role_family": "CYBERSECURITY",
+      "canonical_role": "Security Analyst",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "security analyst",
+        "soc analyst",
+        "vulnerability analyst",
+        "security operations analyst"
+      ],
+      "include_keywords": [
+        "security analyst",
+        "soc",
+        "vulnerability"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "siem alerts",
+        "soc triage",
+        "vulnerability scanning",
+        "security monitoring"
+      ],
+      "specializations": [
+        "SOC",
+        "Security Research"
+      ],
+      "description": "Security Analyst, SOC Analyst, and Vulnerability Analyst role."
+    },
+    {
+      "role_id": "sdet_qa_intern",
+      "role_family": "QUALITY_ENGINEERING_TESTING",
+      "canonical_role": "SDET / QA Automation Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "sdet intern",
+        "qa automation intern",
+        "software testing intern",
+        "performance engineering intern"
+      ],
+      "include_keywords": [
+        "sdet",
+        "qa",
+        "testing",
+        "performance"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "automated tests",
+        "test frameworks",
+        "regression suite",
+        "performance testing"
+      ],
+      "specializations": [
+        "QA Automation",
+        "Performance Engineering"
+      ],
+      "description": "SDET, QA Automation, and Performance Engineering internship."
+    },
+    {
+      "role_id": "qa_automation_engineer",
+      "role_family": "QUALITY_ENGINEERING_TESTING",
+      "canonical_role": "QA Automation Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "qa engineer",
+        "quality assurance engineer",
+        "automation test engineer",
+        "sdet",
+        "software test engineer",
+        "performance test engineer",
+        "software quality engineer",
+        "software validation engineer",
+        "test automation engineer"
+      ],
+      "include_keywords": [
+        "qa",
+        "sdet",
+        "test automation",
+        "quality"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "manager",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "selenium or playwright",
+        "test automation",
+        "quality assurance",
+        "load testing"
+      ],
+      "specializations": [
+        "QA Automation",
+        "Performance Engineering"
+      ],
+      "description": "QA Automation, SDET, Software Validation, and Performance Test Engineer."
+    },
+    {
+      "role_id": "embedded_systems_intern",
+      "role_family": "EMBEDDED_SYSTEMS",
+      "canonical_role": "Embedded / Systems Software Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "embedded software intern",
+        "embedded systems intern",
+        "firmware engineering intern",
+        "systems programming intern"
+      ],
+      "include_keywords": [
+        "embedded",
+        "firmware",
+        "systems programming"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "embedded c",
+        "microcontroller firmware",
+        "rtos",
+        "device drivers"
+      ],
+      "specializations": [
+        "Firmware Engineering",
+        "Embedded Engineering",
+        "Systems Engineering"
+      ],
+      "description": "Embedded, Firmware, and Systems Programming internship."
+    },
+    {
+      "role_id": "embedded_software_engineer",
+      "role_family": "EMBEDDED_SYSTEMS",
+      "canonical_role": "Embedded Software Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "embedded software engineer",
+        "firmware engineer",
+        "embedded systems engineer",
+        "systems programming engineer",
+        "systems software engineer",
+        "systems engineer",
+        "associate systems engineer",
+        "hardware software engineer"
+      ],
+      "include_keywords": [
+        "embedded",
+        "firmware",
+        "systems software"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "firmware development",
+        "board bring-up",
+        "kernel drivers",
+        "embedded linux"
+      ],
+      "specializations": [
+        "Firmware Engineering",
+        "Embedded Engineering",
+        "Systems Engineering"
+      ],
+      "description": "Embedded, Firmware, and Systems Software full-time engineer."
+    },
+    {
+      "role_id": "robotics_iot_intern",
+      "role_family": "ROBOTICS_IOT",
+      "canonical_role": "Robotics / IoT Engineering Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "robotics software intern",
+        "iot engineering intern"
+      ],
+      "include_keywords": [
+        "robotics",
+        "iot"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "ros2",
+        "sensor fusion",
+        "iot telemetry",
+        "robotic control"
+      ],
+      "specializations": [
+        "Robotics",
+        "IoT"
+      ],
+      "description": "Robotics Software and IoT Engineering internship."
+    },
+    {
+      "role_id": "robotics_iot_engineer",
+      "role_family": "ROBOTICS_IOT",
+      "canonical_role": "Robotics & IoT Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "robotics software engineer",
+        "iot engineer"
+      ],
+      "include_keywords": [
+        "robotics",
+        "iot"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "autonomous navigation",
+        "mqtt telemetry",
+        "edge devices",
+        "motion planning"
+      ],
+      "specializations": [
+        "Robotics",
+        "IoT"
+      ],
+      "description": "Full-time Robotics Software and IoT Engineer."
+    },
+    {
+      "role_id": "forward_deployed_engineer_intern",
+      "role_family": "SOLUTIONS_FORWARD_DEPLOYED",
+      "canonical_role": "Forward Deployed Engineer Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "forward deployed engineer intern",
+        "forward deployed software engineer intern"
+      ],
+      "include_keywords": [
+        "forward deployed"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "customer deployment",
+        "prototype solutions",
+        "field engineering",
+        "client integration"
+      ],
+      "specializations": [
+        "Forward Deployed Engineering"
+      ],
+      "description": "Forward Deployed Software Engineer internship."
+    },
+    {
+      "role_id": "solutions_engineering_intern",
+      "role_family": "SOLUTIONS_FORWARD_DEPLOYED",
+      "canonical_role": "Solutions Engineering Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "solutions engineering intern",
+        "solutions engineer intern",
+        "implementation engineering intern"
+      ],
+      "include_keywords": [
+        "solutions",
+        "implementation"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "technical demos",
+        "customer onboarding",
+        "solution architecture",
+        "api integration"
+      ],
+      "specializations": [
+        "Solutions Engineering"
+      ],
+      "description": "Solutions and Implementation Engineering internship."
+    },
+    {
+      "role_id": "forward_deployed_engineer",
+      "role_family": "SOLUTIONS_FORWARD_DEPLOYED",
+      "canonical_role": "Forward Deployed Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "forward deployed engineer",
+        "forward deployed software engineer"
+      ],
+      "include_keywords": [
+        "forward deployed"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "embed with customers",
+        "production deployment",
+        "custom integrations",
+        "solve client problems"
+      ],
+      "specializations": [
+        "Forward Deployed Engineering"
+      ],
+      "description": "Full-time Forward Deployed Software Engineer role."
+    },
+    {
+      "role_id": "associate_solutions_engineer",
+      "role_family": "SOLUTIONS_FORWARD_DEPLOYED",
+      "canonical_role": "Associate Solutions Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "associate solutions engineer",
+        "junior solutions engineer",
+        "associate solutions architect",
+        "technical solutions engineer",
+        "implementation engineer",
+        "integration engineer"
+      ],
+      "include_keywords": [
+        "solutions",
+        "implementation",
+        "integration",
+        "customer"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "principal",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "deployment",
+        "customer",
+        "integration",
+        "proof of concept",
+        "customer technical support"
+      ],
+      "specializations": [
+        "Customer Engineer",
+        "Solutions Architecture"
+      ],
+      "description": "Associate Solutions, Implementation, Integration, and Customer Engineering role."
+    },
+    {
+      "role_id": "product_management_intern",
+      "role_family": "PRODUCT_MANAGEMENT",
+      "canonical_role": "Product Management / APM Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "product management intern",
+        "associate product manager intern",
+        "apm intern",
+        "technical product intern",
+        "technical program management intern"
+      ],
+      "include_keywords": [
+        "product management",
+        "apm",
+        "program management"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "director",
+        "vp",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "product roadmap",
+        "user research",
+        "product requirements",
+        "feature prioritization"
+      ],
+      "specializations": [
+        "Technical Product Management"
+      ],
+      "description": "Product Management, APM, and TPM internship."
+    },
+    {
+      "role_id": "associate_product_manager",
+      "role_family": "PRODUCT_MANAGEMENT",
+      "canonical_role": "Associate Product Manager",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "associate product manager",
+        "junior product manager",
+        "product operations analyst",
+        "technical program analyst"
+      ],
+      "include_keywords": [
+        "product manager",
+        "product operations",
+        "program analyst"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "director",
+        "vp",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "product strategy",
+        "product specs",
+        "cross-functional launch",
+        "product backlog"
+      ],
+      "specializations": [
+        "Associate Product Management"
+      ],
+      "description": "Associate and Junior Product Manager / Program Analyst role."
+    },
+    {
+      "role_id": "product_analyst",
+      "role_family": "PRODUCT_MANAGEMENT",
+      "canonical_role": "Product Analyst",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "product analyst",
+        "associate product analyst"
+      ],
+      "include_keywords": [
+        "product analyst"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "manager",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "funnel analysis",
+        "product metrics",
+        "user retention",
+        "experiment analysis"
+      ],
+      "specializations": [
+        "Product Analytics"
+      ],
+      "description": "Entry-level Product Analyst role."
+    },
+    {
+      "role_id": "business_analyst_intern",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "canonical_role": "Business / Technical Business Analyst Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "business analyst intern",
+        "technical business analyst intern"
+      ],
+      "include_keywords": [
+        "business analyst"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "manager",
+        "director",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "gather requirements",
+        "process mapping",
+        "business workflows",
+        "stakeholder documentation"
+      ],
+      "specializations": [
+        "Technical Business Analysis"
+      ],
+      "description": "Business Analyst and Technical Business Analyst internship."
+    },
+    {
+      "role_id": "business_technology_analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "canonical_role": "Business & Technology Analyst",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "technical business analyst",
+        "business analyst",
+        "technology operations analyst",
+        "systems analyst",
+        "it analyst",
+        "functional analyst"
+      ],
+      "include_keywords": [
+        "analyst",
+        "requirements",
+        "systems"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "manager",
+        "director",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "sql",
+        "application development",
+        "requirements",
+        "functional specifications",
+        "business requirements"
+      ],
+      "specializations": [
+        "Technology Analyst",
+        "Systems Analyst",
+        "IT Analyst",
+        "Functional Analyst"
+      ],
+      "description": "Business, Technology, Systems, IT, and Functional Analyst role."
+    },
+    {
+      "role_id": "technology_consulting_intern",
+      "role_family": "ENTERPRISE_TECHNOLOGY_CONSULTING",
+      "canonical_role": "Technology Consulting Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "technology consulting intern"
+      ],
+      "include_keywords": [
+        "consulting",
+        "enterprise"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "manager",
+        "partner",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "client consulting",
+        "enterprise transformation",
+        "solution workshops",
+        "erp implementation"
+      ],
+      "specializations": [
+        "Technology Consulting"
+      ],
+      "description": "Technology Consulting internship role."
+    },
+    {
+      "role_id": "graduate_engineer_trainee_new_grad",
+      "role_family": "ENTERPRISE_TECHNOLOGY_CONSULTING",
+      "canonical_role": "Graduate Engineer Trainee",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "graduate engineer trainee",
+        "programmer analyst trainee"
+      ],
+      "include_keywords": [
+        "trainee",
+        "graduate"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "manager",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "training program",
+        "enterprise delivery",
+        "software support",
+        "application testing"
+      ],
+      "specializations": [
+        "Campus Trainee Engineering"
+      ],
+      "description": "Entry-level Graduate Engineer Trainee and Programmer Analyst Trainee role."
+    },
+    {
+      "role_id": "enterprise_technology_consultant",
+      "role_family": "ENTERPRISE_TECHNOLOGY_CONSULTING",
+      "canonical_role": "Associate Technology Consultant",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "associate technology consultant",
+        "associate consultant technology",
+        "digital engineer",
+        "enterprise software engineer",
+        "erp technical consultant",
+        "sap technical associate",
+        "integration consultant",
+        "implementation consultant",
+        "application support engineer",
+        "production support engineer",
+        "technical support engineer",
+        "technical account associate"
+      ],
+      "include_keywords": [
+        "consultant",
+        "erp",
+        "sap",
+        "support"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "manager",
+        "director",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "erp configuration",
+        "sap modules",
+        "production support",
+        "enterprise integration"
+      ],
+      "specializations": [
+        "Technology Consultant",
+        "Digital Engineer",
+        "SAP Technical Associate",
+        "Application Support Engineering",
+        "Production Support Engineering",
+        "ERP Engineering"
+      ],
+      "description": "Enterprise Technology Consulting, SAP/ERP, Digital, and Support Engineering role."
+    },
+    {
+      "role_id": "developer_relations_intern",
+      "role_family": "DEVELOPER_RELATIONS_EXPERIENCE",
+      "canonical_role": "Developer Relations / Technical Writing Intern",
+      "employment_type": "INTERNSHIP",
+      "title_aliases": [
+        "developer relations intern",
+        "developer advocate intern",
+        "technical writing intern"
+      ],
+      "include_keywords": [
+        "developer relations",
+        "technical writing",
+        "advocate"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "manager",
+        "director",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "api documentation",
+        "developer tutorials",
+        "sample apps",
+        "developer community"
+      ],
+      "specializations": [
+        "Developer Relations",
+        "Technical Writing"
+      ],
+      "description": "Developer Relations, Advocacy, and Technical Writing internship."
+    },
+    {
+      "role_id": "developer_relations_engineer",
+      "role_family": "DEVELOPER_RELATIONS_EXPERIENCE",
+      "canonical_role": "Developer Relations Engineer",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "developer relations engineer",
+        "developer advocate",
+        "technical content engineer",
+        "developer experience engineer",
+        "developer tools engineer"
+      ],
+      "include_keywords": [
+        "developer experience",
+        "developer tools",
+        "developer relations"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ml",
+        "staff ai",
+        "staff data",
+        "staff security",
+        "staff analyst",
+        "staff scientist",
+        "director",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "sdk ergonomics",
+        "developer documentation",
+        "developer tools",
+        "technical workshops"
+      ],
+      "specializations": [
+        "Developer Experience",
+        "Developer Tools",
+        "Developer Relations",
+        "Technical Writing"
+      ],
+      "description": "Developer Relations, Advocacy, Developer Experience, and Developer Tools role."
+    },
+    {
+      "role_id": "other_technical_specialist",
+      "role_family": "OTHER_TECHNICAL",
+      "canonical_role": "Other Technical Specialist",
+      "employment_type": "FULL_TIME",
+      "title_aliases": [
+        "technical specialist"
+      ],
+      "include_keywords": [
+        "technical"
+      ],
+      "exclusion_keywords": [
+        "senior",
+        "director",
+        "vp",
+        "5+ years"
+      ],
+      "responsibility_cues": [
+        "technical troubleshooting",
+        "cross-functional engineering",
+        "tooling evaluation"
+      ],
+      "specializations": [
+        "General Technical"
+      ],
+      "description": "Catch-all taxonomy family for technical roles outside core engineering families."
+    }
+  ]
+}
