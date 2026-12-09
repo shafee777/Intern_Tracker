@@ -1,0 +1,194 @@
+"""Unit tests for Phase 3 Checkpoint 3 job normalization, provenance, and boundary rules."""
+
+from __future__ import annotations
+
+import ast
+import uuid
+from pathlib import Path
+
+from intern_tracker.normalization import (
+    NormalizedEmploymentType,
+    NormalizedExperienceLevel,
+    ProvenanceSourceType,
+    RawJobInput,
+    RemoteEligibility,
+    WorkplaceType,
+    normalize_employment_type,
+    normalize_experience_level,
+    normalize_job,
+    normalize_location,
+    normalize_title,
+)
+
+CID = uuid.UUID("77f19926-3322-5602-871d-febea455b335")
+
+
+def test_title_normalization_and_original_preservation() -> None:
+    raw = "  Software   Engineering   Intern!!  "
+    norm, prov = normalize_title(raw)
+    assert norm == "Software Engineering Intern"
+    assert prov.source_type == ProvenanceSourceType.INFERRED
+    assert prov.evidence == raw
+
+    job = normalize_job(
+        RawJobInput(
+            company_id=CID,
+            source_provider="Greenhouse",
+            connector_name="greenhouse_api",
+            external_job_id="123",
+            original_title=raw,
+            original_description="<p>Build <b>REST API</b> services and write code.</p>",
+            raw_payload={"id": "123", "title": raw, "custom": {"nested": True}},
+        )
+    )
+    assert job.original_title == raw
+    assert job.normalized_title == "Software Engineering Intern"
+    assert job.original_description == "<p>Build <b>REST API</b> services and write code.</p>"
+    assert job.description_text == "Build REST API services and write code."
+    assert job.raw_payload == {"id": "123", "title": raw, "custom": {"nested": True}}
+
+
+def test_employment_type_strict_extraction_rules() -> None:
+    t1, p1 = normalize_employment_type("Software Engineering Intern", "Join for a 6-month internship.")
+    assert t1 == NormalizedEmploymentType.INTERNSHIP
+    assert p1.source_type == ProvenanceSourceType.EXPLICIT
+
+    t2, p2 = normalize_employment_type("Full-time Software Engineer", "Work on backend systems.")
+    assert t2 == NormalizedEmploymentType.FULL_TIME
+    assert p2.source_type == ProvenanceSourceType.EXPLICIT
+
+    # Must NOT infer FULL_TIME merely because role is not an internship
+    t3, p3 = normalize_employment_type("Graduate Software Engineer", "Build distributed systems.")
+    assert t3 == NormalizedEmploymentType.UNKNOWN
+    assert p3.source_type == ProvenanceSourceType.UNKNOWN
+
+    t4, p4 = normalize_employment_type("Software Engineer", "6-month internship in Bengaluru.")
+    assert t4 == NormalizedEmploymentType.INTERNSHIP
+    assert p4.source_type == ProvenanceSourceType.EXPLICIT
+
+    t5, _ = normalize_employment_type("Graduate Trainee", "Rotational engineering program.")
+    assert t5 == NormalizedEmploymentType.UNKNOWN
+
+    t6, p6 = normalize_employment_type("Backend Developer", "Build APIs.", raw_employment_type="Contract")
+    assert t6 == NormalizedEmploymentType.CONTRACT
+    assert p6.source_type == ProvenanceSourceType.EXPLICIT
+
+
+def test_experience_level_extraction_rules() -> None:
+    e1, _, _, p1 = normalize_experience_level("Software Engineer", "New Graduate / University Graduate program.")
+    assert e1 == NormalizedExperienceLevel.GRADUATE
+    assert p1.source_type == ProvenanceSourceType.EXPLICIT
+
+    e2, _, _, p2 = normalize_experience_level("Junior Developer", "Fresh graduates welcome to apply.")
+    assert e2 == NormalizedExperienceLevel.FRESHER
+    assert p2.source_type == ProvenanceSourceType.EXPLICIT
+
+    e3, min3, max3, p3 = normalize_experience_level("Backend Engineer", "0–1 years of experience in Python.")
+    assert e3 == NormalizedExperienceLevel.ENTRY_LEVEL
+    assert min3 == 0.0 and max3 == 1.0
+    assert p3.source_type == ProvenanceSourceType.INFERRED
+
+    e4, min4, _, p4 = normalize_experience_level("Software Engineer", "3+ years required in Go or Java.")
+    assert e4 == NormalizedExperienceLevel.MID_LEVEL
+    assert min4 == 3.0
+    assert p4.source_type == ProvenanceSourceType.INFERRED
+
+    e5, min5, _, _ = normalize_experience_level("Platform Engineer", "5+ years of infrastructure experience.")
+    assert e5 == NormalizedExperienceLevel.SENIOR
+    assert min5 == 5.0
+
+    e6, min6, max6, p6 = normalize_experience_level("Software Engineer", "Build reliable cloud APIs.")
+    assert e6 == NormalizedExperienceLevel.UNKNOWN
+    assert min6 is None and max6 is None
+    assert p6.source_type == ProvenanceSourceType.UNKNOWN
+
+
+def test_location_and_remote_vs_remote_india_distinctions() -> None:
+    # Aliases + state/country
+    loc1, prov1 = normalize_location("Bangalore, India")
+    assert loc1.city == "Bengaluru"
+    assert loc1.state_region == "Karnataka"
+    assert loc1.country == "India"
+    assert loc1.workplace_type == WorkplaceType.UNKNOWN
+    assert loc1.remote_eligibility == RemoteEligibility.UNKNOWN
+    assert prov1["workplace_type"].source_type == ProvenanceSourceType.UNKNOWN
+
+    loc_ggn, _ = normalize_location("Gurgaon")
+    assert loc_ggn.city == "Gurugram"
+    assert loc_ggn.country == "India"
+
+    # Hybrid is NOT fully remote
+    loc_hyb, _ = normalize_location("Hybrid, Bengaluru")
+    assert loc_hyb.city == "Bengaluru"
+    assert loc_hyb.workplace_type == WorkplaceType.HYBRID
+    assert loc_hyb.remote_eligibility == RemoteEligibility.UNKNOWN
+
+    # Generic Remote does NOT mean Remote-India
+    loc_rem, prov_rem = normalize_location("Remote")
+    assert loc_rem.workplace_type == WorkplaceType.REMOTE
+    assert loc_rem.remote_eligibility == RemoteEligibility.UNKNOWN
+    assert prov_rem["remote_eligibility"].source_type == ProvenanceSourceType.UNKNOWN
+
+    # Explicit Remote - India
+    loc_in, prov_in = normalize_location("Remote - India")
+    assert loc_in.workplace_type == WorkplaceType.REMOTE
+    assert loc_in.remote_eligibility == RemoteEligibility.INDIA
+    assert loc_in.country == "India"
+    assert loc_in.db_workplace_type == "REMOTE"
+    assert loc_in.db_remote_eligibility == "REMOTE_INDIA"
+    assert prov_in["remote_eligibility"].source_type == ProvenanceSourceType.EXPLICIT
+
+    # Remote - US only must NOT be treated as India-eligible
+    loc_us, _ = normalize_location("Remote - US only")
+    assert loc_us.workplace_type == WorkplaceType.REMOTE
+    assert loc_us.remote_eligibility == RemoteEligibility.COUNTRY_RESTRICTED
+    assert loc_us.country == "United States"
+    assert loc_us.db_remote_eligibility == "REMOTE_RESTRICTED_OTHER"
+
+    # Remote - Worldwide
+    loc_ww, _ = normalize_location("Remote - Worldwide")
+    assert loc_ww.workplace_type == WorkplaceType.REMOTE
+    assert loc_ww.remote_eligibility == RemoteEligibility.WORLDWIDE
+
+    # Missing location stays UNKNOWN
+    loc_none, _ = normalize_location(None)
+    assert loc_none.city is None
+    assert loc_none.country is None
+    assert loc_none.workplace_type == WorkplaceType.UNKNOWN
+    assert loc_none.remote_eligibility == RemoteEligibility.UNKNOWN
+
+
+def test_missing_malformed_fields_and_determinism() -> None:
+    raw = RawJobInput(
+        company_id=CID,
+        source_provider=None,
+        connector_name="generic_html",
+        original_title="   ",
+        original_description=None,
+        original_location="",
+        published_at="not-a-valid-date",
+        original_job_url="not-a-url",
+    )
+    first = normalize_job(raw)
+    assert first.source_provider == "Unknown"
+    assert first.canonical_url is None
+    assert first.published_at is None
+    assert any("original_title" in w for w in first.normalization_warnings)
+    assert any("published_at" in w for w in first.normalization_warnings)
+    assert first.field_provenance["normalized_title"].source_type == ProvenanceSourceType.UNKNOWN
+
+    # Repeated normalization is strictly deterministic
+    for _ in range(10):
+        assert normalize_job(raw) == first
+
+
+def test_normalizer_does_not_import_candidate_profile() -> None:
+    norm_dir = Path("src/intern_tracker/normalization")
+    for py_file in norm_dir.glob("*.py"):
+        tree = ast.parse(py_file.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.module:
+                assert "candidate_profile" not in node.module
+            elif isinstance(node, ast.Import):
+                for alias in node.names:
+                    assert "candidate_profile" not in alias.name

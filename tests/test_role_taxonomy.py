@@ -26,9 +26,9 @@ def _raw_taxonomy() -> dict:
     return json.loads((DATA_DIR / "role_taxonomy.json").read_text(encoding="utf-8"))
 
 
-def test_taxonomy_covers_all_15_families_and_required_roles() -> None:
+def test_taxonomy_covers_all_15_families_and_role_independent_entries() -> None:
     tax = load_role_taxonomy()
-    assert tax.version == "1.0"
+    assert tax.version == "1.1"
     assert len(tax.families) == 15
     present_families = {r.role_family for r in tax.roles}
     assert present_families == {f for f in RoleFamily}
@@ -36,71 +36,47 @@ def test_taxonomy_covers_all_15_families_and_required_roles() -> None:
     role_ids = [r.role_id for r in tax.roles]
     assert len(role_ids) == len(set(role_ids))
 
-    # Required internship roles
-    for req_intern in (
-        "software_engineer_intern",
-        "sde_intern",
-        "full_stack_developer_intern",
-        "backend_engineer_intern",
-        "frontend_engineer_intern",
-        "mobile_engineer_intern",
-        "ai_ml_intern",
-        "generative_ai_intern",
-        "ai_research_intern",
-        "data_science_intern",
-        "data_engineering_intern",
-        "data_analyst_intern",
-        "mlops_intern",
-        "cloud_devops_intern",
-        "sre_platform_intern",
-        "cybersecurity_intern",
-        "sdet_qa_intern",
-        "embedded_systems_intern",
-        "forward_deployed_engineer_intern",
-        "solutions_engineering_intern",
-        "product_management_intern",
-    ):
-        entry = tax.by_id(req_intern)
-        assert entry.employment_type.value == "INTERNSHIP"
+    # Role definitions are independent of employment_type
+    for role in tax.roles:
+        assert role.employment_type is None
 
-    # Required full-time roles
-    for req_ft in (
-        "graduate_software_engineer_new_grad",
-        "software_engineer_1",
-        "software_engineer_new_grad",
-        "sde_1_new_grad",
-        "associate_software_engineer_new_grad",
-        "associate_product_engineer_new_grad",
-        "entry_level_full_stack_engineer",
-        "junior_backend_engineer",
-        "junior_frontend_engineer",
-        "system_engineer",
-        "forward_deployed_engineer",
-        "applied_ai_engineer",
+    for expected_id in (
+        "software_engineer",
+        "full_stack_engineer",
+        "backend_engineer",
+        "frontend_engineer",
+        "mobile_engineer",
+        "ai_ml_engineer",
         "generative_ai_engineer",
-        "associate_ai_ml_engineer",
-        "machine_learning_engineer_1",
-        "ai_research_engineer_new_grad",
-        "associate_solutions_engineer",
-        "junior_data_engineer",
-        "junior_data_scientist",
-        "junior_mlops_engineer",
-        "junior_analytics_engineer",
+        "ai_research_engineer",
+        "ai_platform_engineer",
+        "data_engineer",
+        "data_scientist",
+        "mlops_engineer",
+        "analytics_engineer",
         "data_analyst",
-        "product_analyst",
-        "business_intelligence_analyst",
+        "cloud_infrastructure_engineer",
+        "devops_sre_engineer",
+        "security_engineer",
+        "qa_automation_engineer",
+        "embedded_systems_engineer",
+        "robotics_iot_engineer",
+        "forward_deployed_solutions_engineer",
+        "product_management",
+        "business_technology_analyst",
+        "enterprise_technology_consultant",
+        "developer_relations_engineer",
+        "other_technical_specialist",
     ):
-        entry = tax.by_id(req_ft)
-        assert entry.employment_type.value == "FULL_TIME"
+        assert tax.by_id(expected_id) is not None
 
 
 def test_role_entries_closed_schema_and_normalized_unique_aliases() -> None:
     raw = _raw_taxonomy()
-    expected_keys = set(RoleEntry.model_fields.keys())
+    allowed_keys = set(RoleEntry.model_fields.keys()) - {"employment_type"}
     seen_aliases: set[str] = set()
     for raw_role in raw["roles"]:
-        assert set(raw_role.keys()) == expected_keys
-        assert isinstance(raw_role["employment_type"], str)
+        assert set(raw_role.keys()) == allowed_keys
         for alias in raw_role["title_aliases"]:
             assert alias == normalize_text_token(alias)
             assert alias not in seen_aliases
@@ -139,30 +115,33 @@ def test_missing_family_raises_taxonomy_error(tmp_path: Path) -> None:
         load_role_taxonomy(bad)
 
 
-def test_alias_exact_and_partial_and_cue_and_exclusion_matching() -> None:
+def test_classifier_never_infers_employment_type_and_matches_aliases_cues_exclusions() -> None:
     tax = load_role_taxonomy()
 
-    # 10+ ALIAS_EXACT cases
     exact_titles = [
-        ("Software Engineering Intern", "SOFTWARE_ENGINEERING"),
-        ("SDE Intern", "SOFTWARE_ENGINEERING"),
-        ("AI/ML Intern", "AI_ML"),
-        ("Data Engineering Intern", "DATA_ENGINEERING_ANALYTICS"),
-        ("Cloud Engineer", "CLOUD_INFRASTRUCTURE"),
-        ("DevOps Engineer", "DEVOPS_RELIABILITY"),
-        ("Cybersecurity Intern", "CYBERSECURITY"),
-        ("SDET", "QUALITY_ENGINEERING_TESTING"),
-        ("Embedded Software Engineer", "EMBEDDED_SYSTEMS"),
-        ("Forward Deployed Engineer", "SOLUTIONS_FORWARD_DEPLOYED"),
-        ("Associate Product Manager", "PRODUCT_MANAGEMENT"),
+        ("Software Engineering Intern", "SOFTWARE_ENGINEERING", "Software Engineer"),
+        ("SDE Intern", "SOFTWARE_ENGINEERING", "Software Engineer"),
+        ("Software Engineer", "SOFTWARE_ENGINEERING", "Software Engineer"),
+        ("AI/ML Intern", "AI_ML", "AI/ML Engineer"),
+        ("Data Engineering Intern", "DATA_ENGINEERING_ANALYTICS", "Data Engineer"),
+        ("Data Engineer", "DATA_ENGINEERING_ANALYTICS", "Data Engineer"),
+        ("Cloud Engineer", "CLOUD_INFRASTRUCTURE", "Cloud & Infrastructure Engineer"),
+        ("DevOps Engineer", "DEVOPS_RELIABILITY", "DevOps & Site Reliability Engineer"),
+        ("Cybersecurity Intern", "CYBERSECURITY", "Security Engineer"),
+        ("SDET", "QUALITY_ENGINEERING_TESTING", "QA & SDET Engineer"),
+        ("Embedded Software Engineer", "EMBEDDED_SYSTEMS", "Embedded & Systems Engineer"),
+        ("Forward Deployed Engineer", "SOLUTIONS_FORWARD_DEPLOYED", "Solutions & Forward Deployed Engineer"),
+        ("Associate Product Manager", "PRODUCT_MANAGEMENT", "Product Manager / Product Analyst"),
     ]
-    for title, family in exact_titles:
+    for title, family, canonical in exact_titles:
         res = classify_role(title, taxonomy=tax)
         assert res.confidence == "HIGH"
         assert res.classification_method == "ALIAS_EXACT"
         assert res.role_family == family
+        assert res.canonical_role == canonical
+        # Classifier must NEVER infer employment_type
+        assert res.employment_type is None
 
-    # 3+ ALIAS_PARTIAL cases
     partial_cases = [
         ("Backend Engineer Intern - Cloud Team (Bengaluru)", "SOFTWARE_ENGINEERING"),
         ("University Graduate Software Engineer — Core Infra", "SOFTWARE_ENGINEERING"),
@@ -173,8 +152,8 @@ def test_alias_exact_and_partial_and_cue_and_exclusion_matching() -> None:
         assert res.confidence == "HIGH"
         assert res.classification_method == "ALIAS_PARTIAL"
         assert res.role_family == family
+        assert res.employment_type is None
 
-    # 3+ DESCRIPTION_CUE MEDIUM cases (>=2 distinct cues)
     cue_medium = [
         ("Early Career Rotational Program", "You will build llm pipelines, use a vector database, and test rag architecture.", "AI_ML"),
         ("New Grad Rotational Track", "Focus on automated tests, test frameworks, and a regression suite.", "QUALITY_ENGINEERING_TESTING"),
@@ -186,8 +165,8 @@ def test_alias_exact_and_partial_and_cue_and_exclusion_matching() -> None:
         assert res.classification_method == "DESCRIPTION_CUE"
         assert res.role_family == family
         assert len(res.matched_cues) >= 2
+        assert res.employment_type is None
 
-    # 1 DESCRIPTION_CUE LOW case (exactly 1 cue)
     res_low = classify_role(
         "Technologist Fellow",
         "Collaborate with engineers to write code for internal tools.",
@@ -197,116 +176,106 @@ def test_alias_exact_and_partial_and_cue_and_exclusion_matching() -> None:
     assert res_low.classification_method == "DESCRIPTION_CUE"
     assert len(res_low.matched_cues) == 1
 
-    # Exclusion keyword triggers EXCLUDED
     res_ex = classify_role("Senior Software Engineer I", "Requires 5+ years experience.", taxonomy=tax)
     assert res_ex.confidence == "UNKNOWN"
     assert res_ex.classification_method == "EXCLUDED"
     assert "senior" in res_ex.matched_exclusions
 
-    # Unknown title with no description
     res_unk = classify_role("Chief Happiness Ninja", None, taxonomy=tax)
     assert res_unk.confidence == "UNKNOWN"
     assert res_unk.classification_method == "INSUFFICIENT_EVIDENCE"
     assert res_unk.canonical_role is None
 
 
-def test_all_14_ambiguous_title_cases() -> None:
+def test_reviewed_broad_and_ambiguous_titles() -> None:
     tax = load_role_taxonomy()
 
-    # 1. Member of Technical Staff (no desc) -> UNKNOWN
-    r1 = classify_role("Member of Technical Staff", None, taxonomy=tax)
-    assert r1.confidence == "UNKNOWN"
-    assert r1.classification_method == "INSUFFICIENT_EVIDENCE"
+    # Broad generic titles without description MUST return UNKNOWN
+    for broad_title in (
+        "Graduate Engineer Trainee",
+        "Product Engineer",
+        "System Engineer",
+        "Customer Engineer",
+        "Member of Technical Staff",
+        "Associate Member of Technical Staff",
+        "Technology Analyst",
+        "Research Engineer",
+    ):
+        r = classify_role(broad_title, None, taxonomy=tax)
+        assert r.confidence == "UNKNOWN", f"{broad_title} should be UNKNOWN without description"
+        assert r.classification_method == "INSUFFICIENT_EVIDENCE"
+        assert r.employment_type is None
 
-    # 2. Member of Technical Staff + backend/rest api/write code -> SOFTWARE_ENGINEERING, MEDIUM
-    r2 = classify_role(
+    # Disambiguated via description responsibilities -> MEDIUM
+    r_mts_swe = classify_role(
         "Member of Technical Staff",
         "Work on backend development, build REST API, and write code.",
         taxonomy=tax,
     )
-    assert r2.role_family == "SOFTWARE_ENGINEERING"
-    assert r2.confidence == "MEDIUM"
+    assert r_mts_swe.role_family == "SOFTWARE_ENGINEERING"
+    assert r_mts_swe.confidence == "MEDIUM"
 
-    # 3. Member of Technical Staff + machine learning/train models/llm -> AI_ML, MEDIUM
-    r3 = classify_role(
+    r_mts_ai = classify_role(
         "Member of Technical Staff",
         "Build machine learning pipelines, train models, and deploy LLM services.",
         taxonomy=tax,
     )
-    assert r3.role_family == "AI_ML"
-    assert r3.confidence == "MEDIUM"
+    assert r_mts_ai.role_family == "AI_ML"
+    assert r_mts_ai.confidence == "MEDIUM"
 
-    # 4. Associate Member of Technical Staff (no desc) -> UNKNOWN
-    r4 = classify_role("Associate Member of Technical Staff", None, taxonomy=tax)
-    assert r4.confidence == "UNKNOWN"
-
-    # 5. Technology Analyst + sql/application development/requirements -> BUSINESS_TECHNOLOGY_ANALYSIS or SOFTWARE_ENGINEERING, MEDIUM
-    r5 = classify_role(
+    r_tech_analyst = classify_role(
         "Technology Analyst",
         "Use SQL for application development and gather requirements.",
         taxonomy=tax,
     )
-    assert r5.role_family in {"BUSINESS_TECHNOLOGY_ANALYSIS", "SOFTWARE_ENGINEERING"}
-    assert r5.confidence == "MEDIUM"
+    assert r_tech_analyst.role_family in {"BUSINESS_TECHNOLOGY_ANALYSIS", "SOFTWARE_ENGINEERING"}
+    assert r_tech_analyst.confidence == "MEDIUM"
 
-    # 6. Associate Software Engineer (no desc) -> SOFTWARE_ENGINEERING, HIGH via ALIAS_EXACT
-    r6 = classify_role("Associate Software Engineer", None, taxonomy=tax)
-    assert r6.role_family == "SOFTWARE_ENGINEERING"
-    assert r6.confidence == "HIGH"
-    assert r6.classification_method == "ALIAS_EXACT"
-
-    # 7. Software Engineer I (no desc) -> SOFTWARE_ENGINEERING, HIGH via ALIAS_EXACT
-    r7 = classify_role("Software Engineer I", None, taxonomy=tax)
-    assert r7.role_family == "SOFTWARE_ENGINEERING"
-    assert r7.confidence == "HIGH"
-    assert r7.classification_method == "ALIAS_EXACT"
-
-    # 8. SDE-1 (no desc) -> SOFTWARE_ENGINEERING, HIGH via ALIAS_EXACT
-    r8 = classify_role("SDE-1", None, taxonomy=tax)
-    assert r8.role_family == "SOFTWARE_ENGINEERING"
-    assert r8.confidence == "HIGH"
-    assert r8.classification_method == "ALIAS_EXACT"
-
-    # 9. Graduate Engineer Trainee (no desc) -> ENTERPRISE_TECHNOLOGY_CONSULTING or SOFTWARE_ENGINEERING, HIGH
-    r9 = classify_role("Graduate Engineer Trainee", None, taxonomy=tax)
-    assert r9.role_family in {"ENTERPRISE_TECHNOLOGY_CONSULTING", "SOFTWARE_ENGINEERING"}
-    assert r9.confidence == "HIGH"
-
-    # 10. System Engineer + network operations/incident response -> DEVOPS_RELIABILITY or CLOUD_INFRASTRUCTURE, MEDIUM
-    r10 = classify_role(
+    r_sys_sre = classify_role(
         "System Engineer",
         "Manage network operations and incident response across production clusters.",
         taxonomy=tax,
     )
-    assert r10.role_family in {"DEVOPS_RELIABILITY", "CLOUD_INFRASTRUCTURE"}
-    assert r10.confidence == "MEDIUM"
+    assert r_sys_sre.role_family in {"DEVOPS_RELIABILITY", "CLOUD_INFRASTRUCTURE"}
+    assert r_sys_sre.confidence == "MEDIUM"
 
-    # 11. Customer Engineer + deployment/customer/integration -> SOLUTIONS_FORWARD_DEPLOYED, MEDIUM
-    r11 = classify_role(
+    r_cust = classify_role(
         "Customer Engineer",
         "Lead deployment, customer workshops, and technical integration.",
         taxonomy=tax,
     )
-    assert r11.role_family == "SOLUTIONS_FORWARD_DEPLOYED"
-    assert r11.confidence == "MEDIUM"
+    assert r_cust.role_family == "SOLUTIONS_FORWARD_DEPLOYED"
+    assert r_cust.confidence == "MEDIUM"
 
-    # 12. Product Engineer (no desc) -> SOFTWARE_ENGINEERING or PRODUCT_MANAGEMENT, HIGH or MEDIUM
-    r12 = classify_role("Product Engineer", None, taxonomy=tax)
-    assert r12.role_family in {"SOFTWARE_ENGINEERING", "PRODUCT_MANAGEMENT"}
-    assert r12.confidence in {"HIGH", "MEDIUM"}
+    r_prod_swe = classify_role(
+        "Product Engineer",
+        "Develop software features, build REST API endpoints, and write code.",
+        taxonomy=tax,
+    )
+    assert r_prod_swe.role_family == "SOFTWARE_ENGINEERING"
+    assert r_prod_swe.confidence == "MEDIUM"
 
-    # 13. Research Engineer + deep learning/publications/experiments -> AI_ML, MEDIUM
-    r13 = classify_role(
+    r_get_ent = classify_role(
+        "Graduate Engineer Trainee",
+        "Complete enterprise delivery rotation supporting ERP configuration and SAP modules.",
+        taxonomy=tax,
+    )
+    assert r_get_ent.role_family == "ENTERPRISE_TECHNOLOGY_CONSULTING"
+    assert r_get_ent.confidence == "MEDIUM"
+
+    r_res = classify_role(
         "Research Engineer",
         "Conduct deep learning research, author publications, and run experiments.",
         taxonomy=tax,
     )
-    assert r13.role_family == "AI_ML"
-    assert r13.confidence == "MEDIUM"
+    assert r_res.role_family == "AI_ML"
+    assert r_res.confidence == "MEDIUM"
 
-    # 14. Research Engineer (no desc) -> UNKNOWN
-    r14 = classify_role("Research Engineer", None, taxonomy=tax)
-    assert r14.confidence == "UNKNOWN"
+    # Associate Software Engineer classifies role family from explicit 'Software Engineer', without inferring employment/level
+    r_ase = classify_role("Associate Software Engineer", None, taxonomy=tax)
+    assert r_ase.role_family == "SOFTWARE_ENGINEERING"
+    assert r_ase.confidence == "HIGH"
+    assert r_ase.employment_type is None
 
 
 def test_determinism_original_title_preservation_and_fixtures() -> None:
@@ -327,6 +296,7 @@ def test_determinism_original_title_preservation_and_fixtures() -> None:
         assert res.original_title == item["title"]
         assert res.role_family == item["expected_family"], item
         assert res.confidence == item["expected_confidence"], item
+        assert res.employment_type is None
 
 
 def test_performance_bounds() -> None:
@@ -334,17 +304,14 @@ def test_performance_bounds() -> None:
     t0 = time.perf_counter()
     tax = get_role_taxonomy()
     load_ms = (time.perf_counter() - t0) * 1000
-    # Spec bound: < 200 ms with 3x CI headroom (< 600 ms)
     assert load_ms < 600.0, f"Taxonomy load took {load_ms:.2f} ms"
 
     desc_200_words = " ".join(
         ["We build scalable backend services using Python, FastAPI, PostgreSQL, and REST APIs."] * 16
     )
-    # Warm run + timed run
     classify_role("Early Career Engineering Fellow", desc_200_words, taxonomy=tax)
     t1 = time.perf_counter()
     for _ in range(20):
         classify_role("Early Career Engineering Fellow", desc_200_words, taxonomy=tax)
     avg_ms = ((time.perf_counter() - t1) * 1000) / 20
-    # Spec bound: < 5 ms with 3x CI headroom (< 15 ms)
     assert avg_ms < 15.0, f"classify_role averaged {avg_ms:.2f} ms"

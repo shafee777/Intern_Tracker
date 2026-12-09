@@ -57,14 +57,14 @@ def _compile_word_boundary_pattern(phrase: str) -> re.Pattern[str]:
 
 
 class RoleEntry(BaseModel):
-    """Closed schema for one (canonical_role, employment_type) taxonomy entry."""
+    """Closed schema for one canonical role taxonomy entry (independent of employment type)."""
 
     model_config = ConfigDict(extra="forbid")
 
     role_id: StrictStr
     role_family: RoleFamily
     canonical_role: StrictStr
-    employment_type: EmploymentType
+    employment_type: EmploymentType | None = None
     title_aliases: list[StrictStr]
     include_keywords: list[StrictStr]
     exclusion_keywords: list[StrictStr]
