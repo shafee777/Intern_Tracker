@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intern-tracker"
+version = "0.2.0"
+description = "Personal Internship Discovery & Application Engine — Company Verification & Enrichment Pipeline"
+requires-python = ">=3.12"
+dependencies = [
+    "SQLAlchemy>=2.0.38",
+    "psycopg2-binary>=2.9.13",
+    "pydantic>=2.9.2",
+    "httpx>=0.28.1",
+    "beautifulsoup4>=4.13.3",
+    "lxml>=5.3.1",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.49.0"]
+dev = ["pytest>=9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

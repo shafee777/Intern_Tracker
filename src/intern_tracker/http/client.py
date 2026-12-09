@@ -1,0 +1,196 @@
+"""Async HTTP client with per-domain concurrency caps, rate limiting, retries, and block detection."""
+
+from __future__ import annotations
+
+import asyncio
+import random
+import time
+from collections import defaultdict
+from dataclasses import dataclass
+from typing import Any
+from urllib.parse import urlparse
+
+import httpx
+
+from intern_tracker.config import Settings, get_settings
+from intern_tracker.logging_config import get_logger
+
+logger = get_logger("http_client")
+
+TRANSIENT_STATUS_CODES = {429, 500, 502, 503, 504}
+CAPTCHA_MARKERS = (
+    "cf-turnstile",
+    "g-recaptcha",
+    "hcaptcha",
+    "verify you are human",
+    "attention required! | cloudflare",
+    "captcha-delivery",
+    "are you a robot",
+)
+
+
+@dataclass
+class FetchResult:
+    """Normalized HTTP response wrapper."""
+
+    url: str
+    final_url: str
+    status_code: int | None
+    text: str = ""
+    content_type: str = ""
+    ok: bool = False
+    blocked_reason: str | None = None
+    error: str | None = None
+    elapsed_ms: int = 0
+
+
+def detect_access_block(status_code: int | None, body: str) -> str | None:
+    """Detect CAPTCHA, anti-bot challenge, or auth gate without attempting any bypass."""
+    lower = body[:25000].lower()
+    for marker in CAPTCHA_MARKERS:
+        if marker in lower:
+            return f"Anti-bot/CAPTCHA gate detected ({marker})"
+    if status_code in {401, 403}:
+        return f"Access restricted (HTTP {status_code})"
+    return None
+
+
+class AsyncHttpClient:
+    """Resilient async HTTP client respecting per-domain limits and backoff."""
+
+    def __init__(
+        self,
+        settings: Settings | None = None,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> None:
+        self.settings = settings or get_settings()
+        self._transport = transport
+        self._client: httpx.AsyncClient | None = None
+        self._global_sem = asyncio.Semaphore(self.settings.global_concurrency)
+        self._domain_sems: dict[str, asyncio.Semaphore] = defaultdict(
+            lambda: asyncio.Semaphore(self.settings.per_domain_concurrency)
+        )
+        self._domain_locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
+        self._last_request_ts: dict[str, float] = {}
+
+    async def __aenter__(self) -> AsyncHttpClient:
+        headers = {
+            "User-Agent": self.settings.user_agent,
+            "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+        }
+        self._client = httpx.AsyncClient(
+            timeout=httpx.Timeout(self.settings.http_timeout_seconds),
+            follow_redirects=True,
+            headers=headers,
+            transport=self._transport,
+        )
+        return self
+
+    async def __aexit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        if self._client is not None:
+            await self._client.aclose()
+            self._client = None
+
+    async def _throttle_domain(self, domain: str) -> None:
+        min_delay = self.settings.per_domain_min_delay_seconds
+        if min_delay <= 0:
+            return
+        async with self._domain_locks[domain]:
+            now = time.monotonic()
+            last = self._last_request_ts.get(domain)
+            if last is not None:
+                wait_for = min_delay - (now - last)
+                if wait_for > 0:
+                    await asyncio.sleep(wait_for)
+            self._last_request_ts[domain] = time.monotonic()
+
+    async def get(self, url: str) -> FetchResult:
+        """Fetch URL with per-domain concurrency cap, throttling, and exponential backoff."""
+        if self._client is None:
+            raise RuntimeError("AsyncHttpClient must be used inside 'async with'.")
+
+        domain = (urlparse(url).netloc or "unknown").lower()
+        start = time.monotonic()
+        last_error: str | None = None
+        last_status: int | None = None
+
+        async with self._global_sem, self._domain_sems[domain]:
+            for attempt in range(self.settings.http_max_retries + 1):
+                await self._throttle_domain(domain)
+                try:
+                    resp = await self._client.get(url)
+                    last_status = resp.status_code
+                    body = resp.text or ""
+                    ctype = resp.headers.get("content-type", "")
+                    final_url = str(resp.url)
+
+                    block = detect_access_block(resp.status_code, body)
+                    if block is not None:
+                        logger.warning(
+                            "Access blocked or gated; stopping without bypass",
+                            extra={"url": url, "final_url": final_url, "reason": block},
+                        )
+                        return FetchResult(
+                            url=url,
+                            final_url=final_url,
+                            status_code=resp.status_code,
+                            text=body,
+                            content_type=ctype,
+                            ok=False,
+                            blocked_reason=block,
+                            elapsed_ms=int((time.monotonic() - start) * 1000),
+                        )
+
+                    if resp.status_code in TRANSIENT_STATUS_CODES:
+                        last_error = f"Transient HTTP {resp.status_code}"
+                        if attempt < self.settings.http_max_retries:
+                            delay = self._compute_delay(attempt, resp.headers.get("retry-after"))
+                            await asyncio.sleep(delay)
+                            continue
+                        return FetchResult(
+                            url=url,
+                            final_url=final_url,
+                            status_code=resp.status_code,
+                            text=body,
+                            content_type=ctype,
+                            ok=False,
+                            error=last_error,
+                            elapsed_ms=int((time.monotonic() - start) * 1000),
+                        )
+
+                    return FetchResult(
+                        url=url,
+                        final_url=final_url,
+                        status_code=resp.status_code,
+                        text=body,
+                        content_type=ctype,
+                        ok=200 <= resp.status_code < 400,
+                        error=None if resp.status_code < 400 else f"HTTP {resp.status_code}",
+                        elapsed_ms=int((time.monotonic() - start) * 1000),
+                    )
+                except (httpx.TimeoutException, httpx.TransportError) as exc:
+                    last_error = f"{type(exc).__name__}: {exc}"
+                    logger.warning(
+                        "HTTP request failed",
+                        extra={"url": url, "attempt": attempt + 1, "error": last_error},
+                    )
+                    if attempt < self.settings.http_max_retries:
+                        await asyncio.sleep(self._compute_delay(attempt, None))
+                        continue
+
+        return FetchResult(
+            url=url,
+            final_url=url,
+            status_code=last_status,
+            ok=False,
+            error=last_error or "Unknown HTTP failure",
+            elapsed_ms=int((time.monotonic() - start) * 1000),
+        )
+
+    def _compute_delay(self, attempt: int, retry_after: str | None) -> float:
+        if retry_after and retry_after.strip().isdigit():
+            return min(float(retry_after.strip()), self.settings.http_backoff_max_seconds)
+        base = self.settings.http_backoff_base_seconds * (2**attempt)
+        jitter = random.uniform(0.0, 0.35 * base)
+        return min(base + jitter, self.settings.http_backoff_max_seconds)
