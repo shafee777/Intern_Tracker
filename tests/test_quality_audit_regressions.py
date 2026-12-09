@@ -305,3 +305,94 @@ async def test_dry_run_leaves_all_tables_immutable(session_factory, fast_setting
         assert enr.enrichment_status == "PENDING"
         assert session.scalar(select(func.count()).select_from(EnrichmentFieldEvidence)) == 0
         assert session.scalar(select(func.count()).select_from(EnrichmentAuditLog)) == 0
+
+
+@pytest.mark.anyio
+async def test_informational_careers_nav_and_linkedin_redirects_not_custom_ats(
+    fast_settings,
+) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if str(request.url) == "https://saasbilling.example/company/careers/join-us/":
+            return httpx.Response(
+                200,
+                text=(
+                    "<html><body>"
+                    '<a href="#explore-apply">Explore + Apply</a>'
+                    '<a href="https://www.linkedin.com/company/saasbilling/jobs/">Apply</a>'
+                    "</body></html>"
+                ),
+            )
+        return httpx.Response(404)
+
+    careers_html = (
+        "<html><head><title>Careers</title></head><body>"
+        "<nav>"
+        '<a href="/company/careers/how-we-work/">How we work</a>'
+        '<a href="/company/careers/life-at-saasbilling/">Life at SaaSBilling</a>'
+        '<a href="/company/careers/grow-with-saasbilling/">Grow with SaaSBilling</a>'
+        '<a href="/company/careers/join-us/">Join us. Do good work.</a>'
+        "</nav>"
+        "<main>"
+        '<a href="/company/careers/how-we-work/">How we work</a>'
+        '<a href="/company/careers/life-at-saasbilling/">Life at SaaSBilling</a>'
+        '<a href="/company/careers/grow-with-saasbilling/">Grow with SaaSBilling</a>'
+        '<a href="/company/careers/join-us/">Join us. Do good work.</a>'
+        '<a href="https://www.linkedin.com/company/saasbilling/jobs/?ref=site">Explore Opportunities</a>'
+        '<a href="https://in.linkedin.com/company/saasbilling/jobs/">Apply now</a>'
+        "</main>"
+        "</body></html>"
+    )
+    async with AsyncHttpClient(settings=fast_settings, transport=httpx.MockTransport(handler)) as http:
+        ats = await ATSDetectionService(http).detect(
+            "https://saasbilling.example/company/careers/",
+            careers_html,
+        )
+        assert ats.ats_provider == "Unknown"
+        assert ats.ats_label == "Unknown"
+        assert ats.ats_identifier is None
+        assert ats.job_source_type == "Unknown"
+        assert ats.needs_manual_review is True
+        assert "linkedin.com/company/saasbilling/jobs" in ats.notes
+
+
+@pytest.mark.anyio
+async def test_legitimate_custom_job_board_without_third_party_ats_still_detected(
+    fast_settings,
+) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(404)
+
+    html_board = (
+        "<html><body><main>"
+        '<div class="job-card">'
+        '<a href="/jobs/req-402-sde-intern">Software Engineering Intern</a>'
+        '<a href="/jobs/req-402-sde-intern/apply">Apply now</a>'
+        "</div>"
+        '<div class="job-card">'
+        '<a href="/jobs/req-405-ml-engineer">Graduate ML Engineer</a>'
+        '<a href="/jobs/req-405-ml-engineer/apply">Apply now</a>'
+        "</div>"
+        "</main></body></html>"
+    )
+    jsonld_board = (
+        '<html><script type="application/ld+json">'
+        '{"@context":"https://schema.org","@type":"JobPosting","title":"Backend Engineer Intern"}'
+        "</script><body><p>Open roles</p></body></html>"
+    )
+
+    async with AsyncHttpClient(settings=fast_settings, transport=httpx.MockTransport(handler)) as http:
+        ats_html = await ATSDetectionService(http).detect(
+            "https://productco.example/careers", html_board
+        )
+        assert ats_html.ats_provider == "Other"
+        assert ats_html.ats_label == "Custom careers platform"
+        assert ats_html.ats_identifier is None
+        assert ats_html.job_source_type == "HTML"
+
+        ats_jsonld = await ATSDetectionService(http).detect(
+            "https://productco.example/careers", jsonld_board
+        )
+        assert ats_jsonld.ats_provider == "Other"
+        assert ats_jsonld.ats_label == "Custom careers platform"
+        assert ats_jsonld.ats_identifier is None
+        assert ats_jsonld.job_source_type == "JSON"

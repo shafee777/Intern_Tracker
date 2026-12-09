@@ -106,23 +106,186 @@ def _has_job_posting_jsonld(html: str) -> bool:
     return False
 
 
+EXTERNAL_JOB_AGGREGATOR_HOSTS = (
+    "linkedin.com",
+    "glassdoor.",
+    "indeed.",
+    "naukri.com",
+    "wellfound.com",
+    "angel.co",
+    "monster.com",
+    "ziprecruiter.com",
+    "instahyre.com",
+    "hirist.",
+    "cutshort.io",
+)
+
+INFORMATIONAL_CAREER_EXACT_SLUGS = {
+    "about",
+    "about-us",
+    "all-jobs",
+    "benefits",
+    "blog",
+    "browse",
+    "campus",
+    "careers",
+    "company",
+    "contact",
+    "culture",
+    "departments",
+    "diversity",
+    "early-careers",
+    "events",
+    "explore",
+    "faq",
+    "faqs",
+    "graduates",
+    "hiring-process",
+    "inclusion",
+    "internships",
+    "interview-process",
+    "jobs",
+    "join-us",
+    "joinus",
+    "locations",
+    "login",
+    "news",
+    "offices",
+    "open-positions",
+    "open-roles",
+    "openings",
+    "opportunities",
+    "overview",
+    "perks",
+    "positions",
+    "privacy",
+    "search",
+    "sign-in",
+    "stories",
+    "story",
+    "students",
+    "team",
+    "teams",
+    "terms",
+    "university",
+    "values",
+    "work-with-us",
+}
+
+INFORMATIONAL_CAREER_PREFIXES = (
+    "about-",
+    "explore-",
+    "grow-with-",
+    "how-we-",
+    "life-at-",
+    "meet-",
+    "our-",
+    "why-",
+    "work-at-",
+    "working-at-",
+)
+
+ROLE_TITLE_HINT_RX = re.compile(
+    r"\b(?:"
+    r"engineer|developer|programmer|architect|scientist|analyst|designer|researcher|"
+    r"intern|internship|sde|sdet|devops|sre|qa|lead|manager|director|specialist|"
+    r"consultant|coordinator|administrator|associate|trainee|graduate|recruiter|"
+    r"product|software|backend|frontend|full[- ]?stack|data|machine learning|ml|ai|cloud|security"
+    r")\b",
+    re.I,
+)
+
+JOB_ID_TOKEN_RX = re.compile(
+    r"(?:req[-_]?[a-z0-9]+|jr[-_]?\d+|\d{2,}|[-_/]\d+\b)",
+    re.I,
+)
+
+JOB_QUERY_ID_KEYS = {"job", "job_id", "jobid", "gh_jid", "req", "reqid", "requisition", "posting", "role_id", "id"}
+
+
+def _is_external_job_aggregator_url(href: str) -> bool:
+    host = (urlparse(href).netloc or "").lower()
+    return any(agg in host for agg in EXTERNAL_JOB_AGGREGATOR_HOSTS)
+
+
+def _is_informational_career_path(path: str) -> bool:
+    segments = [seg.lower() for seg in path.split("/") if seg]
+    if not segments:
+        return True
+    last = segments[-1]
+    if last in INFORMATIONAL_CAREER_EXACT_SLUGS:
+        return True
+    if any(last.startswith(pref) for pref in INFORMATIONAL_CAREER_PREFIXES):
+        return True
+    return False
+
+
 def _has_verified_custom_job_listings(html: str) -> bool:
-    """Require actual job listing cards/links or Apply CTAs, not generic nav links."""
+    """Require genuine on-site job listing evidence, not culture subpages or LinkedIn redirects."""
     if _has_job_posting_jsonld(html):
         return True
     soup = BeautifulSoup(html, "lxml")
     if "no open roles" in soup.get_text(" ").lower():
         return False
-    job_detail_links = 0
-    apply_ctas = 0
+
+    # Exclude navigation header/footer links so site-wide menus don't masquerade as job cards
+    distinct_job_hrefs: set[str] = set()
+    distinct_apply_hrefs: set[str] = set()
+
     for a in soup.find_all("a", href=True):
-        href = str(a["href"]).lower()
+        if a.find_parent(["nav", "header", "footer"]) is not None:
+            # Skip purely informational header/footer links unless href has an explicit req/job ID
+            href_check = str(a["href"]).strip().lower()
+            if not JOB_ID_TOKEN_RX.search(href_check):
+                continue
+
+        href_raw = str(a["href"]).strip()
+        if not href_raw or href_raw.startswith(("#", "mailto:", "tel:", "javascript:")):
+            continue
+        if _is_external_job_aggregator_url(href_raw):
+            continue
+
+        parsed = urlparse(href_raw)
+        path_l = (parsed.path or "").lower()
+        query_l = (parsed.query or "").lower()
         text = " ".join(a.get_text(" ").split()).lower()
-        if re.search(r"/(?:jobs|careers|positions|openings|roles)/[a-z0-9_-]{4,}", href):
-            job_detail_links += 1
-        if text in {"apply", "apply now", "view role", "view job"}:
-            apply_ctas += 1
-    return job_detail_links >= 2 or apply_ctas >= 2
+
+        if _is_informational_career_path(path_l):
+            continue
+
+        is_apply_cta = text in {"apply", "apply now", "view role", "view job", "apply for this job"}
+        has_job_path = bool(
+            re.search(
+                r"/(?:jobs?|careers?|positions?|openings?|roles?|vacancies?|requisitions?)/[a-z0-9_.-]{3,}",
+                path_l,
+            )
+        )
+        has_query_job_id = any(f"{k}=" in query_l for k in JOB_QUERY_ID_KEYS)
+        has_id_token = bool(JOB_ID_TOKEN_RX.search(path_l)) or has_query_job_id
+        has_role_title = bool(ROLE_TITLE_HINT_RX.search(text))
+
+        if (has_job_path or has_query_job_id) and (has_id_token or has_role_title or is_apply_cta):
+            distinct_job_hrefs.add(href_raw)
+        if is_apply_cta and (has_job_path or has_id_token or not path_l.endswith("/")):
+            distinct_apply_hrefs.add(href_raw)
+
+    return (
+        len(distinct_job_hrefs) >= 2
+        or (len(distinct_job_hrefs) >= 1 and len(distinct_apply_hrefs) >= 1)
+        or len(distinct_apply_hrefs) >= 2
+    )
+
+
+def _find_external_job_board_links(pages_checked: list[tuple[str, str]]) -> list[str]:
+    found: list[str] = []
+    for _, page_html in pages_checked:
+        soup = BeautifulSoup(page_html, "lxml")
+        for a in soup.find_all("a", href=True):
+            href = str(a["href"]).strip()
+            if href.startswith(("http://", "https://")) and _is_external_job_aggregator_url(href):
+                if href not in found:
+                    found.append(href)
+    return found
 
 
 class ATSDetectionService:
@@ -312,6 +475,13 @@ class ATSDetectionService:
                     notes="Verified custom careers platform with HTML job postings (no third-party ATS detected)",
                 )
 
+        external_links = _find_external_job_board_links(pages_checked)
+        unknown_note = (
+            "Verified careers page did not expose identifiable on-site ATS markers or job listings; "
+            f"outbound external job links detected ({external_links[0]})"
+            if external_links
+            else "Verified careers page did not expose identifiable ATS markers or active job listings"
+        )
         return ATSDetectionResult(
             ats_provider="Unknown",
             ats_label="Unknown",
@@ -319,7 +489,7 @@ class ATSDetectionService:
             job_source_type="Unknown",
             job_source_label="Unknown",
             needs_manual_review=True,
-            notes="Verified careers page did not expose identifiable ATS markers or active job listings",
+            notes=unknown_note,
             evidence=[
                 FieldEvidenceRecord(
                     field_name="ats_provider",
@@ -328,7 +498,7 @@ class ATSDetectionService:
                     extraction_method="html_inspection",
                     confidence_level=ConfidenceLevel.LOW,
                     verification_status=VerificationStatus.UNVERIFIED,
-                    notes="No ATS markers or active job listings observed on careers pages",
+                    notes=unknown_note,
                 )
             ],
         )
