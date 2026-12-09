@@ -208,6 +208,15 @@ def _is_external_job_aggregator_url(href: str) -> bool:
     return any(agg in host for agg in EXTERNAL_JOB_AGGREGATOR_HOSTS)
 
 
+def _is_external_job_board_link(href: str) -> bool:
+    parsed = urlparse(href)
+    host = (parsed.netloc or "").lower()
+    path = (parsed.path or "").lower()
+    if "linkedin.com" in host:
+        return "/jobs" in path
+    return any(agg in host for agg in EXTERNAL_JOB_AGGREGATOR_HOSTS)
+
+
 def _is_informational_career_path(path: str) -> bool:
     segments = [seg.lower() for seg in path.split("/") if seg]
     if not segments:
@@ -282,7 +291,7 @@ def _find_external_job_board_links(pages_checked: list[tuple[str, str]]) -> list
         soup = BeautifulSoup(page_html, "lxml")
         for a in soup.find_all("a", href=True):
             href = str(a["href"]).strip()
-            if href.startswith(("http://", "https://")) and _is_external_job_aggregator_url(href):
+            if href.startswith(("http://", "https://")) and _is_external_job_board_link(href):
                 if href not in found:
                     found.append(href)
     return found

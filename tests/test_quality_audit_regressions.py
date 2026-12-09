@@ -337,6 +337,7 @@ async def test_informational_careers_nav_and_linkedin_redirects_not_custom_ats(
         '<a href="/company/careers/life-at-saasbilling/">Life at SaaSBilling</a>'
         '<a href="/company/careers/grow-with-saasbilling/">Grow with SaaSBilling</a>'
         '<a href="/company/careers/join-us/">Join us. Do good work.</a>'
+        '<a href="https://www.linkedin.com/newsletters/saasbilling-updates-1/">Newsletter</a>'
         '<a href="https://www.linkedin.com/company/saasbilling/jobs/?ref=site">Explore Opportunities</a>'
         '<a href="https://in.linkedin.com/company/saasbilling/jobs/">Apply now</a>'
         "</main>"
