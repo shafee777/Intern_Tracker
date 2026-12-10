@@ -24,6 +24,11 @@ from intern_tracker.schemas.enrichment import (
     FieldEvidenceRecord,
     VerificationStatus,
 )
+from intern_tracker.services.audit_diagnostics import (
+    redact_sensitive_text,
+    redact_sensitive_url,
+    summarize_diagnostics,
+)
 
 
 def utcnow() -> datetime:
@@ -151,19 +156,35 @@ class EnrichmentRepository:
         run_id: uuid.UUID,
         previous_status: str | None,
         dry_run: bool = False,
+        diagnostics: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Persist enrichment updates, field provenance, and audit log (or simulate in dry-run)."""
         now = utcnow()
         fields_updated: list[str] = []
         fields_skipped: list[str] = []
+        field_updates: list[dict[str, Any]] = []
+        fields_skipped_details: list[dict[str, Any]] = []
+
+        persisted_before: dict[str, Any] = {
+            "careers_url": company.careers_url,
+            "ats_provider": company.ats_provider,
+            "ats_identifier": company.ats_identifier,
+            "job_source_type": company.job_source_type,
+            "funding_stage": company.funding_stage,
+            "employee_range": company.employee_range,
+            "internship_eligible": company.internship_eligible,
+            "india_locations": list(company.india_locations or []),
+            "contact_source": list(company.contact_source or []),
+        }
+
+        all_bundle_evidence = (
+            bundle.careers.evidence
+            + bundle.ats.evidence
+            + bundle.research.evidence
+            + bundle.contacts.evidence
+        )
         evidence_map: dict[str, FieldEvidenceRecord] = {
-            ev.field_name: ev
-            for ev in (
-                bundle.careers.evidence
-                + bundle.ats.evidence
-                + bundle.research.evidence
-                + bundle.contacts.evidence
-            )
+            ev.field_name: ev for ev in all_bundle_evidence
         }
 
         candidate_scalars: dict[str, Any] = {
@@ -176,19 +197,65 @@ class EnrichmentRepository:
             "internship_eligible": bundle.research.internship_eligible,
         }
 
+        proposed_values: dict[str, Any] = {
+            "careers_url": redact_sensitive_url(bundle.careers.careers_url)
+            if bundle.careers.verified
+            else None,
+            "ats_provider": bundle.ats.ats_provider or "Unknown",
+            "ats_label": bundle.ats.ats_label or "Unknown",
+            "ats_identifier": bundle.ats.ats_identifier,
+            "job_source_type": bundle.ats.job_source_type or "Unknown",
+            "job_source_label": bundle.ats.job_source_label or "Unknown",
+            "funding_stage": bundle.research.funding_stage or "Unknown",
+            "employee_range": bundle.research.employee_range or "Unknown",
+            "internship_eligible": bundle.research.internship_eligible or "Unknown",
+            "india_locations": list(bundle.research.india_locations),
+            "contact_source": [c.model_dump() for c in bundle.contacts.contacts],
+            "endpoint_url": redact_sensitive_url(bundle.ats.endpoint_url)
+            if bundle.ats.endpoint_url
+            else None,
+            "endpoint_verified": bundle.ats.endpoint_verified,
+        }
+
         evidence_rows: list[EnrichmentFieldEvidence] = []
+        applied_field_set: set[str] = set()
 
         for field_name, candidate_val in candidate_scalars.items():
+            before_val = persisted_before[field_name]
             ev = evidence_map.get(field_name)
             should_apply, reason = _can_update_scalar_field(
                 session, company, field_name, candidate_val, ev
             )
             if should_apply and ev is not None:
                 fields_updated.append(field_name)
+                applied_field_set.add(field_name)
+                field_updates.append(
+                    {
+                        "field": field_name,
+                        "before": before_val,
+                        "after": redact_sensitive_url(candidate_val)
+                        if field_name == "careers_url"
+                        else candidate_val,
+                        "reason": reason,
+                        "source_url": redact_sensitive_url(ev.source_url),
+                        "confidence_level": ev.confidence_level.value,
+                        "verification_status": ev.verification_status.value,
+                    }
+                )
                 if not dry_run:
                     setattr(company, field_name, candidate_val)
             else:
                 fields_skipped.append(f"{field_name}: {reason}")
+                fields_skipped_details.append(
+                    {
+                        "field": field_name,
+                        "current_value": before_val,
+                        "proposed_value": redact_sensitive_url(candidate_val)
+                        if field_name == "careers_url"
+                        else candidate_val,
+                        "reason": reason,
+                    }
+                )
 
             if ev is not None:
                 evidence_rows.append(
@@ -219,10 +286,31 @@ class EnrichmentRepository:
             loc_changed = merged_locs != existing_locs
             if loc_changed:
                 fields_updated.append("india_locations")
+                applied_field_set.add("india_locations")
+                field_updates.append(
+                    {
+                        "field": "india_locations",
+                        "before": existing_locs,
+                        "after": merged_locs,
+                        "reason": "Merged newly discovered verified India locations",
+                        "source_url": redact_sensitive_url(loc_ev.source_url),
+                        "confidence_level": loc_ev.confidence_level.value,
+                        "verification_status": loc_ev.verification_status.value,
+                    }
+                )
                 if not dry_run:
                     company.india_locations = merged_locs
             else:
-                fields_skipped.append("india_locations: No new India locations discovered")
+                reason_loc = "No new India locations discovered"
+                fields_skipped.append(f"india_locations: {reason_loc}")
+                fields_skipped_details.append(
+                    {
+                        "field": "india_locations",
+                        "current_value": existing_locs,
+                        "proposed_value": list(bundle.research.india_locations),
+                        "reason": reason_loc,
+                    }
+                )
 
             evidence_rows.append(
                 EnrichmentFieldEvidence(
@@ -240,6 +328,15 @@ class EnrichmentRepository:
                     retrieved_at=loc_ev.retrieved_at,
                 )
             )
+        else:
+            fields_skipped_details.append(
+                {
+                    "field": "india_locations",
+                    "current_value": persisted_before["india_locations"],
+                    "proposed_value": [],
+                    "reason": "No India locations discovered in current run",
+                }
+            )
 
         # Merge verified public contact_source entries without overwriting existing verified contacts
         contact_ev = evidence_map.get("contact_source")
@@ -255,10 +352,31 @@ class EnrichmentRepository:
             contact_changed = merged_contacts != existing_contacts
             if contact_changed:
                 fields_updated.append("contact_source")
+                applied_field_set.add("contact_source")
+                field_updates.append(
+                    {
+                        "field": "contact_source",
+                        "before": existing_contacts,
+                        "after": merged_contacts,
+                        "reason": "Merged newly discovered verified public contacts",
+                        "source_url": redact_sensitive_url(contact_ev.source_url),
+                        "confidence_level": contact_ev.confidence_level.value,
+                        "verification_status": contact_ev.verification_status.value,
+                    }
+                )
                 if not dry_run:
                     company.contact_source = merged_contacts
             else:
-                fields_skipped.append("contact_source: Contacts unchanged")
+                reason_ct = "Contacts unchanged"
+                fields_skipped.append(f"contact_source: {reason_ct}")
+                fields_skipped_details.append(
+                    {
+                        "field": "contact_source",
+                        "current_value": existing_contacts,
+                        "proposed_value": new_dicts,
+                        "reason": reason_ct,
+                    }
+                )
 
             evidence_rows.append(
                 EnrichmentFieldEvidence(
@@ -275,6 +393,15 @@ class EnrichmentRepository:
                     notes=contact_ev.notes,
                     retrieved_at=contact_ev.retrieved_at,
                 )
+            )
+        else:
+            fields_skipped_details.append(
+                {
+                    "field": "contact_source",
+                    "current_value": persisted_before["contact_source"],
+                    "proposed_value": [],
+                    "reason": "No verified public contacts discovered in current run",
+                }
             )
 
         if not dry_run:
@@ -331,13 +458,60 @@ class EnrichmentRepository:
             )
             session.commit()
 
+        evidence_urls: list[str] = []
+        seen_urls: set[str] = set()
+        evidence_snippets: list[dict[str, Any]] = []
+        for ev in all_bundle_evidence:
+            clean_url = redact_sensitive_url(ev.source_url)
+            if clean_url and clean_url not in seen_urls:
+                seen_urls.add(clean_url)
+                evidence_urls.append(clean_url)
+            obs_val = ev.observed_value
+            if isinstance(obs_val, list) and len(obs_val) > 5:
+                obs_preview: Any = obs_val[:5] + [f"... ({len(obs_val) - 5} more)"]
+            else:
+                obs_preview = obs_val
+            raw_snippet = ev.notes or (f"Observed {ev.field_name}={obs_preview}")
+            clean_snippet = redact_sensitive_text(raw_snippet) or ""
+            if len(clean_snippet) > 240:
+                clean_snippet = clean_snippet[:237] + "..."
+            evidence_snippets.append(
+                {
+                    "field_name": ev.field_name,
+                    "observed_value": obs_preview,
+                    "source_url": clean_url,
+                    "extraction_method": ev.extraction_method,
+                    "confidence_level": ev.confidence_level.value,
+                    "verification_status": ev.verification_status.value,
+                    "was_applied": ev.field_name in applied_field_set,
+                    "snippet": clean_snippet,
+                }
+            )
+
+        resolved_diagnostics = (
+            diagnostics if diagnostics is not None else summarize_diagnostics(None, bundle)
+        )
+
         return {
             "company_id": str(company.company_id),
             "company_name": company.company_name,
+            "priority": company.priority,
+            "website": redact_sensitive_url(company.website),
+            "previous_status": previous_status,
             "status": bundle.status.value,
             "fields_updated": fields_updated,
+            "field_updates": field_updates,
             "fields_skipped": fields_skipped,
+            "fields_skipped_details": fields_skipped_details,
+            "persisted_before": persisted_before,
+            "proposed_values": proposed_values,
             "evidence_count": len(evidence_rows),
+            "evidence_urls": evidence_urls,
+            "evidence_snippets": evidence_snippets,
+            "diagnostics": resolved_diagnostics,
+            "error_message": redact_sensitive_text(bundle.error_message),
+            "needs_manual_review_reason": redact_sensitive_text(bundle.needs_manual_review_reason),
+            "duration_ms": bundle.duration_ms,
             "dry_run": dry_run,
         }
 

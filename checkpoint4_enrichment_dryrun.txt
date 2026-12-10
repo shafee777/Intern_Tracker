@@ -1,0 +1,316 @@
+{"timestamp": "2026-12-09T16:35:55.657114+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-9", "url": "https://www.coinbase.com", "final_url": "https://www.coinbase.com", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:35:58.294309+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-9", "url": "https://www.coinbase.com/about", "final_url": "https://www.coinbase.com/about", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:00.579436+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-9", "url": "https://www.coinbase.com/about", "final_url": "https://www.coinbase.com/about", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:00.900430+00:00", "level": "INFO", "logger": "intern_tracker.careers_discovery", "message": "Rejected candidate URL lacking recruitment evidence", "taskName": "Task-7", "company_name": "Cisco", "url": "https://careers.cisco.com/global/en/home", "reason": "Page lacks sufficient recruitment/careers evidence"}
+{"timestamp": "2026-12-09T16:36:02.795666+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-9", "url": "https://www.coinbase.com/team", "final_url": "https://www.coinbase.com/team", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:03.429718+00:00", "level": "INFO", "logger": "intern_tracker.careers_discovery", "message": "Rejected candidate URL lacking recruitment evidence", "taskName": "Task-7", "company_name": "Cisco", "url": "https://www.cisco.com/careers/", "reason": "Page lacks sufficient recruitment/careers evidence"}
+{"timestamp": "2026-12-09T16:36:18.430599+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "HTTP request failed", "taskName": "Task-7", "url": "https://www.cisco.com/jobs", "attempt": 1, "error": "ReadTimeout: "}
+{"timestamp": "2026-12-09T16:36:19.977463+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "HTTP request failed", "taskName": "Task-6", "url": "https://www.chargebee.com/company/careers/how-we-work/", "attempt": 1, "error": "ReadTimeout: "}
+{"timestamp": "2026-12-09T16:36:23.132708+00:00", "level": "INFO", "logger": "intern_tracker.careers_discovery", "message": "Rejected candidate URL lacking recruitment evidence", "taskName": "Task-7", "company_name": "Cisco", "url": "https://careers.cisco.com/global/en/home", "reason": "Page lacks sufficient recruitment/careers evidence"}
+{"timestamp": "2026-12-09T16:36:23.397315+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "HTTP request failed", "taskName": "Task-2", "url": "https://www.bnpparibas.bank.in/en/work-with-us/", "attempt": 1, "error": "ReadTimeout: "}
+{"timestamp": "2026-12-09T16:36:24.078904+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "HTTP request failed", "taskName": "Task-9", "url": "https://www.coinbase.com/company", "attempt": 1, "error": "ReadTimeout: "}
+{"timestamp": "2026-12-09T16:36:24.341713+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-8", "url": "https://www.citigroup.com/robots.txt", "final_url": "https://www.citigroup.com/robots.txt", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:25.613527+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-9", "url": "https://www.coinbase.com/company", "final_url": "https://www.coinbase.com/company", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:26.558085+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-9", "url": "https://www.coinbase.com/leadership", "final_url": "https://www.coinbase.com/leadership", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:27.489775+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-7", "url": "https://www.cisco.com/about", "final_url": "https://www.cisco.com/about/", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:27.661971+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-5", "company_id": "7ea137c7-d1ad-53e8-83b0-457e75db9179", "company_name": "BrowserStack", "status": "VERIFIED", "fields_updated": ["careers_url", "ats_provider", "ats_identifier", "job_source_type", "contact_source"], "fields_skipped": ["funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 5, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:28.085707+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-9", "url": "https://www.coinbase.com/contact", "final_url": "https://www.coinbase.com/contact", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:28.088064+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-9", "company_id": "a09d4103-8a59-5d3a-bcea-a36c316b6d31", "company_name": "Coinbase", "status": "NEEDS_MANUAL_REVIEW", "fields_updated": [], "fields_skipped": ["careers_url: Incoming value is Unknown/NULL", "ats_provider: Incoming value is Unknown/NULL", "ats_identifier: Incoming value is Unknown/NULL", "job_source_type: Incoming value is Unknown/NULL", "funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 0, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:28.770337+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-7", "url": "https://www.cisco.com/about", "final_url": "https://www.cisco.com/about/", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:29.780455+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-2", "url": "https://www.bnpparibas.bank.in/careers", "final_url": "https://contrib.territories.bnpparibas/app/uploads/sites/25/2024/08/careers-.jpg", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:31.853890+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-6", "company_id": "a91d2b37-258d-5132-bae5-d3990ebd4188", "company_name": "Chargebee", "status": "PARTIALLY_VERIFIED", "fields_updated": ["careers_url", "contact_source"], "fields_skipped": ["ats_provider: Incoming value is Unknown/NULL", "ats_identifier: Incoming value is Unknown/NULL", "job_source_type: Incoming value is Unknown/NULL", "funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 3, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:39.282850+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-7", "company_id": "849aab9d-b4ce-579f-aacb-5a941b90f614", "company_name": "Cisco", "status": "NEEDS_MANUAL_REVIEW", "fields_updated": [], "fields_skipped": ["careers_url: Incoming value is Unknown/NULL", "ats_provider: Incoming value is Unknown/NULL", "ats_identifier: Incoming value is Unknown/NULL", "job_source_type: Incoming value is Unknown/NULL", "funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 0, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:41.426961+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-8", "company_id": "2e914cf5-c160-5961-aa10-702209159ab9", "company_name": "Citi", "status": "NEEDS_MANUAL_REVIEW", "fields_updated": [], "fields_skipped": ["careers_url: Incoming value is Unknown/NULL", "ats_provider: Incoming value is Unknown/NULL", "ats_identifier: Incoming value is Unknown/NULL", "job_source_type: Incoming value is Unknown/NULL", "funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 0, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:41.641125+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-4", "company_id": "7271ec53-29ab-5887-aaa6-0d2f2cfb9f14", "company_name": "Barclays", "status": "NEEDS_MANUAL_REVIEW", "fields_updated": [], "fields_skipped": ["careers_url: Incoming value is Unknown/NULL", "ats_provider: Incoming value is Unknown/NULL", "ats_identifier: Incoming value is Unknown/NULL", "job_source_type: Incoming value is Unknown/NULL", "funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 0, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:42.175936+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-2", "url": "https://www.bnpparibas.co.in/team", "final_url": "https://contrib.territories.bnpparibas/app/uploads/sites/25/2021/06/team.jpg", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:45.408107+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-10", "company_id": "3a85a9ea-4c82-526f-8ebe-f6c8c1a757db", "company_name": "Composio", "status": "VERIFIED", "fields_updated": ["careers_url", "ats_provider", "ats_identifier", "job_source_type", "internship_eligible"], "fields_skipped": ["funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "india_locations: No new India locations discovered"], "evidence_count": 6, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:48.239243+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-16", "url": "https://www.epam.com", "final_url": "https://www.epam.com", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:49.221487+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-16", "url": "https://www.epam.com/about", "final_url": "https://www.epam.com/about", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:52.575797+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-14", "company_id": "edcd3c0c-ccfb-58e2-8f01-b083455bbe90", "company_name": "Detect Technologies", "status": "PARTIALLY_VERIFIED", "fields_updated": ["careers_url", "ats_provider", "job_source_type", "employee_range"], "fields_skipped": ["ats_identifier: Incoming value is Unknown/NULL", "funding_stage: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL", "india_locations: No new India locations discovered"], "evidence_count": 5, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:53.554642+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-2", "url": "https://www.bnpparibas.co.in/contact", "final_url": "https://contrib.territories.bnpparibas/app/uploads/sites/25/2013/07/contact.jpg", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:53.556536+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-2", "company_id": "5b08f022-2859-5732-b242-57917cddada0", "company_name": "BNP Paribas", "status": "NEEDS_MANUAL_REVIEW", "fields_updated": ["employee_range", "india_locations"], "fields_skipped": ["careers_url: Incoming value is Unknown/NULL", "ats_provider: Incoming value is Unknown/NULL", "ats_identifier: Incoming value is Unknown/NULL", "job_source_type: Incoming value is Unknown/NULL", "funding_stage: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 2, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:53.572781+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-16", "url": "https://www.epam.com/about", "final_url": "https://www.epam.com/about", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:54.847025+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-16", "url": "https://www.epam.com/team", "final_url": "https://www.epam.com/team", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:56.344208+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-16", "url": "https://www.epam.com/company", "final_url": "https://www.epam.com/company", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:57.503093+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-16", "url": "https://www.epam.com/leadership", "final_url": "https://www.epam.com/leadership", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:57.999986+00:00", "level": "WARNING", "logger": "intern_tracker.http_client", "message": "Access blocked or gated; stopping without bypass", "taskName": "Task-16", "url": "https://www.epam.com/contact", "final_url": "https://www.epam.com/contact", "reason": "Access restricted (HTTP 403)"}
+{"timestamp": "2026-12-09T16:36:58.000985+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-16", "company_id": "97257897-fcf3-5441-b538-799e990fa308", "company_name": "EPAM Systems", "status": "NEEDS_MANUAL_REVIEW", "fields_updated": [], "fields_skipped": ["careers_url: Incoming value is Unknown/NULL", "ats_provider: Incoming value is Unknown/NULL", "ats_identifier: Incoming value is Unknown/NULL", "job_source_type: Incoming value is Unknown/NULL", "funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 0, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:58.817774+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-13", "company_id": "a878c94e-185d-5512-8022-317b4062a965", "company_name": "DTCC", "status": "VERIFIED", "fields_updated": ["careers_url", "ats_provider", "ats_identifier", "job_source_type"], "fields_skipped": ["funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 4, "dry_run": true}
+{"timestamp": "2026-12-09T16:36:59.885593+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-12", "company_id": "8970b7cf-ad42-54bb-ab2c-83d1825fa53c", "company_name": "CrowdStrike", "status": "VERIFIED", "fields_updated": ["careers_url", "ats_provider", "ats_identifier", "job_source_type", "contact_source"], "fields_skipped": ["funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL", "india_locations: No new India locations discovered"], "evidence_count": 6, "dry_run": true}
+{"timestamp": "2026-12-09T16:37:03.845380+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-11", "company_id": "18263489-ab9b-50ea-8cda-dbd220932b00", "company_name": "Confluent", "status": "NEEDS_MANUAL_REVIEW", "fields_updated": ["contact_source"], "fields_skipped": ["careers_url: Incoming value is Unknown/NULL", "ats_provider: Incoming value is Unknown/NULL", "ats_identifier: Incoming value is Unknown/NULL", "job_source_type: Incoming value is Unknown/NULL", "funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 1, "dry_run": true}
+{"timestamp": "2026-12-09T16:37:09.181683+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-3", "company_id": "51a82004-95ee-5b15-a528-52a38020acca", "company_name": "Bank of America", "status": "VERIFIED", "fields_updated": ["careers_url", "ats_provider", "ats_identifier", "job_source_type", "employee_range"], "fields_skipped": ["funding_stage: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 5, "dry_run": true}
+{"timestamp": "2026-12-09T16:37:58.949745+00:00", "level": "INFO", "logger": "intern_tracker.enrichment_service", "message": "Company enrichment finished", "taskName": "Task-15", "company_id": "99c761b3-21b7-5ad4-9685-4230a7385f00", "company_name": "DevRev", "status": "FAILED", "fields_updated": [], "fields_skipped": ["careers_url: Incoming value is Unknown/NULL", "ats_provider: Incoming value is Unknown/NULL", "ats_identifier: Incoming value is Unknown/NULL", "job_source_type: Incoming value is Unknown/NULL", "funding_stage: Incoming value is Unknown/NULL", "employee_range: Incoming value is Unknown/NULL", "internship_eligible: Incoming value is Unknown/NULL"], "evidence_count": 0, "dry_run": true}
+[
+  {
+    "company_id": "5b08f022-2859-5732-b242-57917cddada0",
+    "company_name": "BNP Paribas",
+    "status": "NEEDS_MANUAL_REVIEW",
+    "fields_updated": [
+      "employee_range",
+      "india_locations"
+    ],
+    "fields_skipped": [
+      "careers_url: Incoming value is Unknown/NULL",
+      "ats_provider: Incoming value is Unknown/NULL",
+      "ats_identifier: Incoming value is Unknown/NULL",
+      "job_source_type: Incoming value is Unknown/NULL",
+      "funding_stage: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 2,
+    "dry_run": true
+  },
+  {
+    "company_id": "51a82004-95ee-5b15-a528-52a38020acca",
+    "company_name": "Bank of America",
+    "status": "VERIFIED",
+    "fields_updated": [
+      "careers_url",
+      "ats_provider",
+      "ats_identifier",
+      "job_source_type",
+      "employee_range"
+    ],
+    "fields_skipped": [
+      "funding_stage: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 5,
+    "dry_run": true
+  },
+  {
+    "company_id": "7271ec53-29ab-5887-aaa6-0d2f2cfb9f14",
+    "company_name": "Barclays",
+    "status": "NEEDS_MANUAL_REVIEW",
+    "fields_updated": [],
+    "fields_skipped": [
+      "careers_url: Incoming value is Unknown/NULL",
+      "ats_provider: Incoming value is Unknown/NULL",
+      "ats_identifier: Incoming value is Unknown/NULL",
+      "job_source_type: Incoming value is Unknown/NULL",
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 0,
+    "dry_run": true
+  },
+  {
+    "company_id": "7ea137c7-d1ad-53e8-83b0-457e75db9179",
+    "company_name": "BrowserStack",
+    "status": "VERIFIED",
+    "fields_updated": [
+      "careers_url",
+      "ats_provider",
+      "ats_identifier",
+      "job_source_type",
+      "contact_source"
+    ],
+    "fields_skipped": [
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 5,
+    "dry_run": true
+  },
+  {
+    "company_id": "a91d2b37-258d-5132-bae5-d3990ebd4188",
+    "company_name": "Chargebee",
+    "status": "PARTIALLY_VERIFIED",
+    "fields_updated": [
+      "careers_url",
+      "contact_source"
+    ],
+    "fields_skipped": [
+      "ats_provider: Incoming value is Unknown/NULL",
+      "ats_identifier: Incoming value is Unknown/NULL",
+      "job_source_type: Incoming value is Unknown/NULL",
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 3,
+    "dry_run": true
+  },
+  {
+    "company_id": "849aab9d-b4ce-579f-aacb-5a941b90f614",
+    "company_name": "Cisco",
+    "status": "NEEDS_MANUAL_REVIEW",
+    "fields_updated": [],
+    "fields_skipped": [
+      "careers_url: Incoming value is Unknown/NULL",
+      "ats_provider: Incoming value is Unknown/NULL",
+      "ats_identifier: Incoming value is Unknown/NULL",
+      "job_source_type: Incoming value is Unknown/NULL",
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 0,
+    "dry_run": true
+  },
+  {
+    "company_id": "2e914cf5-c160-5961-aa10-702209159ab9",
+    "company_name": "Citi",
+    "status": "NEEDS_MANUAL_REVIEW",
+    "fields_updated": [],
+    "fields_skipped": [
+      "careers_url: Incoming value is Unknown/NULL",
+      "ats_provider: Incoming value is Unknown/NULL",
+      "ats_identifier: Incoming value is Unknown/NULL",
+      "job_source_type: Incoming value is Unknown/NULL",
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 0,
+    "dry_run": true
+  },
+  {
+    "company_id": "a09d4103-8a59-5d3a-bcea-a36c316b6d31",
+    "company_name": "Coinbase",
+    "status": "NEEDS_MANUAL_REVIEW",
+    "fields_updated": [],
+    "fields_skipped": [
+      "careers_url: Incoming value is Unknown/NULL",
+      "ats_provider: Incoming value is Unknown/NULL",
+      "ats_identifier: Incoming value is Unknown/NULL",
+      "job_source_type: Incoming value is Unknown/NULL",
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 0,
+    "dry_run": true
+  },
+  {
+    "company_id": "3a85a9ea-4c82-526f-8ebe-f6c8c1a757db",
+    "company_name": "Composio",
+    "status": "VERIFIED",
+    "fields_updated": [
+      "careers_url",
+      "ats_provider",
+      "ats_identifier",
+      "job_source_type",
+      "internship_eligible"
+    ],
+    "fields_skipped": [
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "india_locations: No new India locations discovered"
+    ],
+    "evidence_count": 6,
+    "dry_run": true
+  },
+  {
+    "company_id": "18263489-ab9b-50ea-8cda-dbd220932b00",
+    "company_name": "Confluent",
+    "status": "NEEDS_MANUAL_REVIEW",
+    "fields_updated": [
+      "contact_source"
+    ],
+    "fields_skipped": [
+      "careers_url: Incoming value is Unknown/NULL",
+      "ats_provider: Incoming value is Unknown/NULL",
+      "ats_identifier: Incoming value is Unknown/NULL",
+      "job_source_type: Incoming value is Unknown/NULL",
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 1,
+    "dry_run": true
+  },
+  {
+    "company_id": "8970b7cf-ad42-54bb-ab2c-83d1825fa53c",
+    "company_name": "CrowdStrike",
+    "status": "VERIFIED",
+    "fields_updated": [
+      "careers_url",
+      "ats_provider",
+      "ats_identifier",
+      "job_source_type",
+      "contact_source"
+    ],
+    "fields_skipped": [
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL",
+      "india_locations: No new India locations discovered"
+    ],
+    "evidence_count": 6,
+    "dry_run": true
+  },
+  {
+    "company_id": "a878c94e-185d-5512-8022-317b4062a965",
+    "company_name": "DTCC",
+    "status": "VERIFIED",
+    "fields_updated": [
+      "careers_url",
+      "ats_provider",
+      "ats_identifier",
+      "job_source_type"
+    ],
+    "fields_skipped": [
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 4,
+    "dry_run": true
+  },
+  {
+    "company_id": "edcd3c0c-ccfb-58e2-8f01-b083455bbe90",
+    "company_name": "Detect Technologies",
+    "status": "PARTIALLY_VERIFIED",
+    "fields_updated": [
+      "careers_url",
+      "ats_provider",
+      "job_source_type",
+      "employee_range"
+    ],
+    "fields_skipped": [
+      "ats_identifier: Incoming value is Unknown/NULL",
+      "funding_stage: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL",
+      "india_locations: No new India locations discovered"
+    ],
+    "evidence_count": 5,
+    "dry_run": true
+  },
+  {
+    "company_id": "99c761b3-21b7-5ad4-9685-4230a7385f00",
+    "company_name": "DevRev",
+    "status": "FAILED",
+    "fields_updated": [],
+    "fields_skipped": [
+      "careers_url: Incoming value is Unknown/NULL",
+      "ats_provider: Incoming value is Unknown/NULL",
+      "ats_identifier: Incoming value is Unknown/NULL",
+      "job_source_type: Incoming value is Unknown/NULL",
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 0,
+    "dry_run": true
+  },
+  {
+    "company_id": "97257897-fcf3-5441-b538-799e990fa308",
+    "company_name": "EPAM Systems",
+    "status": "NEEDS_MANUAL_REVIEW",
+    "fields_updated": [],
+    "fields_skipped": [
+      "careers_url: Incoming value is Unknown/NULL",
+      "ats_provider: Incoming value is Unknown/NULL",
+      "ats_identifier: Incoming value is Unknown/NULL",
+      "job_source_type: Incoming value is Unknown/NULL",
+      "funding_stage: Incoming value is Unknown/NULL",
+      "employee_range: Incoming value is Unknown/NULL",
+      "internship_eligible: Incoming value is Unknown/NULL"
+    ],
+    "evidence_count": 0,
+    "dry_run": true
+  }
+]

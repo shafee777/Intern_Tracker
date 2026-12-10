@@ -10,6 +10,12 @@ from intern_tracker.services.job_discovery_service import JobDiscoveryService
 from intern_tracker.services.job_repository import JobDiscoveryRepository
 from intern_tracker.services.report_service import generate_enrichment_report
 from intern_tracker.services.seed_loader import load_companies_from_json
+from intern_tracker.services.validation_report_service import (
+    build_full_validation_report,
+    capture_persisted_snapshot,
+    run_full_validation_audit,
+    write_validation_report_files,
+)
 
 __all__ = [
     "ATSDetectionService",
@@ -20,6 +26,10 @@ __all__ = [
     "EnrichmentRepository",
     "JobDiscoveryRepository",
     "JobDiscoveryService",
+    "build_full_validation_report",
+    "capture_persisted_snapshot",
     "generate_enrichment_report",
     "load_companies_from_json",
+    "run_full_validation_audit",
+    "write_validation_report_files",
 ]

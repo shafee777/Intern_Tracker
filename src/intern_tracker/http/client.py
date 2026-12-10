@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import random
+import ssl
 import time
 from collections import defaultdict
 from dataclasses import dataclass
@@ -15,6 +16,11 @@ from urllib.parse import urlparse
 import httpx
 
 from intern_tracker.config import Settings, get_settings
+from intern_tracker.http.diagnostics import (
+    record_http_trace_event,
+    redact_sensitive_text,
+    redact_sensitive_url,
+)
 from intern_tracker.logging_config import get_logger
 
 logger = get_logger("http_client")
@@ -44,6 +50,20 @@ class FetchResult:
     blocked_reason: str | None = None
     error: str | None = None
     elapsed_ms: int = 0
+
+
+def _is_ssl_exception(exc: BaseException) -> bool:
+    cur: BaseException | None = exc
+    seen: set[int] = set()
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        if isinstance(cur, ssl.SSLError):
+            return True
+        msg = f"{type(cur).__name__}: {cur}".lower()
+        if "ssl" in msg or "certificate" in msg or "tls" in msg:
+            return True
+        cur = cur.__cause__ or cur.__context__
+    return False
 
 
 def detect_access_block(status_code: int | None, body: str) -> str | None:
@@ -127,11 +147,37 @@ class AsyncHttpClient:
                     ctype = resp.headers.get("content-type", "")
                     final_url = str(resp.url)
 
+                    if resp.history or final_url != url:
+                        record_http_trace_event(
+                            {
+                                "type": "redirect",
+                                "url": url,
+                                "final_url": final_url,
+                                "status_codes": [r.status_code for r in resp.history]
+                                + [resp.status_code],
+                            }
+                        )
+
                     block = detect_access_block(resp.status_code, body)
                     if block is not None:
+                        record_http_trace_event(
+                            {
+                                "type": "captcha"
+                                if ("CAPTCHA" in block or "Anti-bot" in block)
+                                else "blocked",
+                                "url": url,
+                                "final_url": final_url,
+                                "status_code": resp.status_code,
+                                "reason": block,
+                            }
+                        )
                         logger.warning(
                             "Access blocked or gated; stopping without bypass",
-                            extra={"url": url, "final_url": final_url, "reason": block},
+                            extra={
+                                "url": redact_sensitive_url(url),
+                                "final_url": redact_sensitive_url(final_url),
+                                "reason": redact_sensitive_text(block),
+                            },
                         )
                         return FetchResult(
                             url=url,
@@ -150,6 +196,15 @@ class AsyncHttpClient:
                             delay = self._compute_delay(attempt, resp.headers.get("retry-after"))
                             await asyncio.sleep(delay)
                             continue
+                        record_http_trace_event(
+                            {
+                                "type": "http_error",
+                                "url": url,
+                                "final_url": final_url,
+                                "status_code": resp.status_code,
+                                "error": last_error,
+                            }
+                        )
                         return FetchResult(
                             url=url,
                             final_url=final_url,
@@ -159,6 +214,17 @@ class AsyncHttpClient:
                             ok=False,
                             error=last_error,
                             elapsed_ms=int((time.monotonic() - start) * 1000),
+                        )
+
+                    if resp.status_code >= 400:
+                        record_http_trace_event(
+                            {
+                                "type": "http_error",
+                                "url": url,
+                                "final_url": final_url,
+                                "status_code": resp.status_code,
+                                "error": f"HTTP {resp.status_code}",
+                            }
                         )
 
                     return FetchResult(
@@ -175,11 +241,24 @@ class AsyncHttpClient:
                     last_error = f"{type(exc).__name__}: {exc}"
                     logger.warning(
                         "HTTP request failed",
-                        extra={"url": url, "attempt": attempt + 1, "error": last_error},
+                        extra={
+                            "url": redact_sensitive_url(url),
+                            "attempt": attempt + 1,
+                            "error": redact_sensitive_text(last_error),
+                        },
                     )
                     if attempt < self.settings.http_max_retries:
                         await asyncio.sleep(self._compute_delay(attempt, None))
                         continue
+                    record_http_trace_event(
+                        {
+                            "type": "ssl_failure" if _is_ssl_exception(exc) else "http_error",
+                            "url": url,
+                            "final_url": url,
+                            "status_code": last_status,
+                            "error": last_error,
+                        }
+                    )
 
         return FetchResult(
             url=url,

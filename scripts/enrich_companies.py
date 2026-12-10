@@ -11,10 +11,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from intern_tracker.config import DATA_DIR, get_settings
+from intern_tracker.config import DATA_DIR, PROJECT_ROOT, get_settings
 from intern_tracker.db import create_db_engine, create_session_factory, init_database
 from intern_tracker.logging_config import configure_logging
-from intern_tracker.services import CompanyEnrichmentService, generate_enrichment_report
+from intern_tracker.services import (
+    CompanyEnrichmentService,
+    generate_enrichment_report,
+    run_full_validation_audit,
+)
 from intern_tracker.services.seed_loader import load_companies_from_json
 
 
@@ -61,6 +65,32 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep = sub.add_parser("report", help="Generate Markdown enrichment report.")
     p_rep.add_argument("--output", type=Path, default=DATA_DIR / "enrichment_report.md")
     p_rep.add_argument("--database-url", default=None)
+
+    p_val = sub.add_parser(
+        "validate-registry",
+        help="Run full registry validation audit and emit JSON + TXT reports.",
+    )
+    p_val.add_argument("--database-url", default=None)
+    p_val.add_argument("--priority", choices=["P0", "P1", "P2"], default=None)
+    p_val.add_argument(
+        "--status",
+        action="append",
+        default=None,
+        help="Optional enrichment status filter (defaults to all registry companies).",
+    )
+    p_val.add_argument("--limit", type=int, default=None)
+    p_val.add_argument("--output-dir", type=Path, default=PROJECT_ROOT / "reports")
+    p_val.add_argument("--timestamp", default=None)
+    p_val.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Run validation without persisting any enrichment changes (default behavior).",
+    )
+    p_val.add_argument(
+        "--persist",
+        action="store_true",
+        help="Persist updates (ignored if --dry-run is set).",
+    )
 
     return parser
 
@@ -137,6 +167,41 @@ def main(argv: list[str] | None = None) -> int:
         with SessionFactory() as session:
             generate_enrichment_report(session, output_path=args.output)
         print(f"Report written to {args.output}")
+        return 0
+
+    if args.command == "validate-registry":
+        dry_run = True if args.dry_run or not args.persist else False
+        res = asyncio.run(
+            run_full_validation_audit(
+                SessionFactory,
+                settings=settings,
+                statuses=args.status,
+                priority=args.priority,
+                limit=args.limit,
+                dry_run=dry_run,
+                output_dir=args.output_dir,
+                timestamp=args.timestamp,
+            )
+        )
+        rep = res["report"]
+        summary = {
+            "json_path": res["json_path"],
+            "txt_path": res["txt_path"],
+            "dry_run": rep["dry_run"],
+            "dry_run_persisted": rep["dry_run_persisted"],
+            "persisted_db_unchanged": rep["persisted_db_unchanged"],
+            "total_registry_companies": rep["sections"]["B_current_dry_run_results"][
+                "total_registry_companies"
+            ],
+            "companies_attempted": rep["sections"]["B_current_dry_run_results"][
+                "companies_attempted"
+            ],
+            "companies_not_attempted": rep["sections"]["B_current_dry_run_results"][
+                "companies_not_attempted"
+            ],
+            "current_run_status_counts": rep["sections"]["E_current_run_status_counts"],
+        }
+        print(json.dumps(summary, indent=2))
         return 0
 
     return 1

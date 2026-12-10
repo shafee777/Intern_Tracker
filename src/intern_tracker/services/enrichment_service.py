@@ -24,6 +24,11 @@ from intern_tracker.schemas.enrichment import (
     ResearchEnrichmentResult,
 )
 from intern_tracker.services.ats_detection import ATSDetectionService
+from intern_tracker.services.audit_diagnostics import (
+    start_http_trace,
+    stop_http_trace,
+    summarize_diagnostics,
+)
 from intern_tracker.services.careers_discovery import CareersDiscoveryService
 from intern_tracker.services.company_research import CompanyResearchService
 from intern_tracker.services.contact_discovery import ContactDiscoveryService
@@ -131,6 +136,7 @@ class CompanyEnrichmentService:
                             return {"company_id": str(cid), "status": "NOT_FOUND"}
                         prev_status = self.repo.mark_in_progress(session, company, dry_run=dry_run)
 
+                    trace_token = start_http_trace()
                     try:
                         careers = await careers_svc.discover(cname, website)
                         ats = await ats_svc.detect(careers.careers_url, careers.html_content)
@@ -151,6 +157,8 @@ class CompanyEnrichmentService:
                         status = EnrichmentStatus.FAILED
                         err_msg = f"{type(exc).__name__}: {exc}"
                         manual_reason = None
+                    finally:
+                        trace_events = stop_http_trace(trace_token)
 
                     duration_ms = int((time.monotonic() - start) * 1000)
                     bundle = CompanyEnrichmentBundle(
@@ -165,6 +173,7 @@ class CompanyEnrichmentService:
                         needs_manual_review_reason=manual_reason,
                         duration_ms=duration_ms,
                     )
+                    diagnostics = summarize_diagnostics(trace_events, bundle)
 
                     with self.session_factory() as session:
                         company = self.repo.get_company(session, cid)
@@ -176,8 +185,21 @@ class CompanyEnrichmentService:
                             run_id=run_id,
                             previous_status=prev_status,
                             dry_run=dry_run,
+                            diagnostics=diagnostics,
                         )
-                        logger.info("Company enrichment finished", extra=outcome)
+                        logger.info(
+                            "Company enrichment finished",
+                            extra={
+                                "company_id": outcome["company_id"],
+                                "company_name": outcome["company_name"],
+                                "status": outcome["status"],
+                                "fields_updated": outcome["fields_updated"],
+                                "proposed_ats_provider": outcome["proposed_values"]["ats_provider"],
+                                "proposed_careers_url": outcome["proposed_values"]["careers_url"],
+                                "evidence_count": outcome["evidence_count"],
+                                "dry_run": outcome["dry_run"],
+                            },
+                        )
                         return outcome
 
             results = await asyncio.gather(
