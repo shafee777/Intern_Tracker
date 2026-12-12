@@ -1,0 +1,103 @@
+========================================================================================
+WORKBOOK CANDIDATE URLS — 93 PENDING COMPANIES DRY-RUN REPORT
+========================================================================================
+Generated at       : 2026-12-12T08:10:49.548439+00:00
+Targets evaluated  : 93
+DB unchanged       : True
+Proposed statuses  : {"NEEDS_MANUAL_REVIEW": 28, "VERIFIED": 23, "PARTIALLY_VERIFIED": 39, "FAILED": 3}
+ATS identified     : {"Workday (Workday)": 8, "Ashby (Ashby)": 4, "Greenhouse (Greenhouse)": 4, "SmartRecruiters (SmartRecruiters)": 1, "Other (Custom careers platform)": 11, "iCIMS (iCIMS)": 1, "Lever (Lever)": 2, "Other (Darwinbox)": 1, "Oracle (Oracle Recruiting)": 2, "Other (Eightfold)": 1}
+
+PER-COMPANY RESULTS:
+  - DevRev (P0): FAILED | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - MakeMyTrip (P1): FAILED | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Myntra (P1): FAILED | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Ather Energy (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Barclays (P0): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=False
+  - Broadcom (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - CleverTap (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Cohesity (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Confluent (P0): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Fidelity Investments (P0): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Flipkart (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=False
+  - Fractal Analytics (P0): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Goldman Sachs (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Graviton Research Capital (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Krutrim (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=False
+  - Meesho (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=False
+  - MoEngage (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=False
+  - Nutanix (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Philips (P0): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Rubrik (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - SAP Labs (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - ServiceNow (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Sprinto (P0): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=False
+  - Target in India (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=False
+  - Tiger Analytics (P0): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Tower Research Capital (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Uber (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Uniphore (P0): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Wells Fargo (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - WorldQuant (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Zepto (P1): NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Adobe (P1): PARTIALLY_VERIFIED | careers=https://careers.adobe.com/us/en | ats=Unknown (Unknown:None) | used_hint=True | hint_usable=True
+  - Atlan (P1): PARTIALLY_VERIFIED | careers=https://atlan.com/careers/ | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Bosch (P1): PARTIALLY_VERIFIED | careers=https://www.bosch.in/careers/ | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Chargebee (P0): PARTIALLY_VERIFIED | careers=https://www.chargebee.com/company/careers/ | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - D. E. Shaw (P1): PARTIALLY_VERIFIED | careers=https://www.deshawindia.com/careers/career-development | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - Databricks (P1): PARTIALLY_VERIFIED | careers=https://www.databricks.com/company/careers | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - Dream11 (P1): PARTIALLY_VERIFIED | careers=https://www.dreamsports.group/lifeatdreamsports | ats=Lever (Lever:dreamsports) | used_hint=False | hint_usable=True
+  - Elastic (P0): PARTIALLY_VERIFIED | careers=https://www.elastic.co/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Glean (P1): PARTIALLY_VERIFIED | careers=https://www.glean.com/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Groww (P1): PARTIALLY_VERIFIED | careers=https://groww.in/careers | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - Gupshup (P1): PARTIALLY_VERIFIED | careers=https://www.gupshup.ai/careers | ats=Unknown (Unknown:None) | used_hint=True | hint_usable=True
+  - Hasura (P0): PARTIALLY_VERIFIED | careers=https://promptql.io/careers | ats=Unknown (Unknown:None) | used_hint=True | hint_usable=True
+  - HighRadius (P1): PARTIALLY_VERIFIED | careers=https://www.highradius.com/about/career/ | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - InMobi (P1): PARTIALLY_VERIFIED | careers=https://www.inmobi.com/company/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Intuit (P1): PARTIALLY_VERIFIED | careers=https://www.intuit.com/careers/ | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - Kore.ai (P1): PARTIALLY_VERIFIED | careers=https://www.kore.ai/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - LinkedIn (P1): PARTIALLY_VERIFIED | careers=https://www.linkedin.com/jobs/search | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=False
+  - Lowe's India (P1): PARTIALLY_VERIFIED | careers=https://talent.lowes.com/in/en/home | ats=Unknown (Unknown:None) | used_hint=True | hint_usable=True
+  - MathCo (TheMathCompany) (P1): PARTIALLY_VERIFIED | careers=https://mathco.com/careers/ | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Meta (Facebook) (P2): PARTIALLY_VERIFIED | careers=https://www.metacareers.com/teams/technology/ai/ | ats=Unknown (Unknown:None) | used_hint=True | hint_usable=True
+  - MongoDB (P1): PARTIALLY_VERIFIED | careers=https://www.mongodb.com/company/careers | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - Neysa (P0): PARTIALLY_VERIFIED | careers=https://neysa.ai/careers/ | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - Observe.AI (P1): PARTIALLY_VERIFIED | careers=https://www.observe.ai/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - PhonePe (P1): PARTIALLY_VERIFIED | careers=https://www.phonepe.com/careers/ | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - Quadeye (P1): PARTIALLY_VERIFIED | careers=https://www.quadeye.com/jobs | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Qure.ai (P1): PARTIALLY_VERIFIED | careers=https://jobs.qure.ai/ | ats=Unknown (Unknown:None) | used_hint=True | hint_usable=True
+  - Rippling (P1): PARTIALLY_VERIFIED | careers=https://www.rippling.com/en-IN/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Salesforce (P1): PARTIALLY_VERIFIED | careers=https://www.salesforce.com/company/careers/locations/india/?bc=DB | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - ShareChat (P1): PARTIALLY_VERIFIED | careers=https://sharechat.com/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Siemens (P1): PARTIALLY_VERIFIED | careers=https://www.siemens.com/en-us/company/jobs/ | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - Stripe (P1): PARTIALLY_VERIFIED | careers=https://stripe.com/in/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - SuperOps (P0): PARTIALLY_VERIFIED | careers=https://superops.com/careers | ats=Other (Custom careers platform:None) | used_hint=False | hint_usable=True
+  - ThoughtSpot (P1): PARTIALLY_VERIFIED | careers=https://www.thoughtspot.com/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Tredence (P0): PARTIALLY_VERIFIED | careers=https://www.tredence.com/careers/greatest-of-ai | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - TrueFoundry (P0): PARTIALLY_VERIFIED | careers=https://www.truefoundry.com/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Whatfix (P1): PARTIALLY_VERIFIED | careers=https://whatfix.com/careers/ | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Yellow.ai (P1): PARTIALLY_VERIFIED | careers=https://yellow.ai/career/ | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Zomato (Eternal) (P1): PARTIALLY_VERIFIED | careers=https://www.eternal.com/careers/ | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - Zscaler (P1): PARTIALLY_VERIFIED | careers=https://www.zscaler.com/careers | ats=Unknown (Unknown:None) | used_hint=False | hint_usable=True
+  - AMD (P1): VERIFIED | careers=https://careers.amd.com/careers-home/jobs | ats=iCIMS (iCIMS:internal-amd) | used_hint=True | hint_usable=True
+  - BrowserStack (P0): VERIFIED | careers=https://www.browserstack.com/careers | ats=Workday (Workday:browserstack) | used_hint=False | hint_usable=True
+  - CRED (P1): VERIFIED | careers=https://careers.cred.club/openings | ats=Lever (Lever:cred) | used_hint=False | hint_usable=True
+  - Composio (P0): VERIFIED | careers=https://jobs.ashbyhq.com/composio | ats=Ashby (Ashby:composio) | used_hint=False | hint_usable=True
+  - CrowdStrike (P0): VERIFIED | careers=https://www.crowdstrike.com/en-us/careers/ | ats=Workday (Workday:crowdstrike) | used_hint=False | hint_usable=True
+  - Darwinbox (P1): VERIFIED | careers=https://darwinbox.com/careers | ats=Other (Darwinbox:explore) | used_hint=False | hint_usable=True
+  - Druva (P1): VERIFIED | careers=https://www.druva.com/why-druva/explore/careers | ats=Greenhouse (Greenhouse:druva) | used_hint=False | hint_usable=True
+  - Emergent (P0): VERIFIED | careers=https://job-boards.greenhouse.io/emergentlabsinc | ats=Greenhouse (Greenhouse:emergentlabsinc) | used_hint=True | hint_usable=True
+  - Freshworks (P0): VERIFIED | careers=https://www.freshworks.com/company/careers/ | ats=SmartRecruiters (SmartRecruiters:Freshworks) | used_hint=True | hint_usable=True
+  - Harness (P1): VERIFIED | careers=https://www.harness.io/company/careers | ats=Greenhouse (Greenhouse:harnessinc) | used_hint=False | hint_usable=True
+  - Honeywell (P1): VERIFIED | careers=https://www.honeywell.com/us/en/careers | ats=Oracle (Oracle Recruiting:Honeywell) | used_hint=False | hint_usable=True
+  - Icertis (P1): VERIFIED | careers=https://www.icertis.com/company/careers/ | ats=Oracle (Oracle Recruiting:iaaviz.fa.ocs) | used_hint=False | hint_usable=True
+  - Mastercard (P1): VERIFIED | careers=https://careers.mastercard.com/us/en | ats=Workday (Workday:mastercard) | used_hint=True | hint_usable=True
+  - Palo Alto Networks (P1): VERIFIED | careers=https://jobs.paloaltonetworks.com/en/ | ats=Workday (Workday:paloaltonetworks) | used_hint=False | hint_usable=True
+  - Razorpay (P1): VERIFIED | careers=https://razorpay.com/careers/ | ats=Greenhouse (Greenhouse:razorpaysoftwareprivatelimited) | used_hint=False | hint_usable=True
+  - Samsung R&D (P1): VERIFIED | careers=https://research.samsung.com/careers | ats=Workday (Workday:sec) | used_hint=False | hint_usable=True
+  - Sarvam AI (P1): VERIFIED | careers=https://www.sarvam.ai/careers | ats=Ashby (Ashby:sarvam) | used_hint=False | hint_usable=True
+  - Smallest.ai (P0): VERIFIED | careers=https://smallest.ai/careers | ats=Ashby (Ashby:smallest) | used_hint=False | hint_usable=True
+  - Snowflake (P1): VERIFIED | careers=https://careers.snowflake.com/us/en/india-jobs | ats=Ashby (Ashby:snowflake) | used_hint=True | hint_usable=True
+  - Sprinklr (P1): VERIFIED | careers=https://www.sprinklr.com/careers/ | ats=Workday (Workday:sprinklr) | used_hint=False | hint_usable=True
+  - Twilio (P1): VERIFIED | careers=https://www.twilio.com/en-us/careers | ats=Other (Eightfold:app) | used_hint=False | hint_usable=True
+  - Visa (P1): VERIFIED | careers=https://www.visa.co.in/careers.html | ats=Workday (Workday:visa) | used_hint=True | hint_usable=True
+  - Walmart Global Tech (P0): VERIFIED | careers=https://tech.walmart.com/content/walmart-global-tech/en_us/careers.html | ats=Workday (Workday:walmart) | used_hint=False | hint_usable=True
