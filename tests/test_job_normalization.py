@@ -157,6 +157,10 @@ def test_location_and_remote_vs_remote_india_distinctions() -> None:
     assert loc_none.workplace_type == WorkplaceType.UNKNOWN
     assert loc_none.remote_eligibility == RemoteEligibility.UNKNOWN
 
+    # Additional international countries like Malaysia are extracted
+    loc_my, _ = normalize_location("Malaysia")
+    assert loc_my.country == "Malaysia"
+
 
 def test_missing_malformed_fields_and_determinism() -> None:
     raw = RawJobInput(

@@ -186,6 +186,14 @@ def test_classifier_never_infers_employment_type_and_matches_aliases_cues_exclus
     assert res_unk.classification_method == "INSUFFICIENT_EVIDENCE"
     assert res_unk.canonical_role is None
 
+    # Generic 'customer' mention must not misclassify non-solutions roles as SOLUTIONS_FORWARD_DEPLOYED
+    res_pm = classify_role(
+        "Product Manager II",
+        "Partner with customer research and product analytics teams.",
+        taxonomy=tax,
+    )
+    assert res_pm.role_family != "SOLUTIONS_FORWARD_DEPLOYED"
+
 
 def test_reviewed_broad_and_ambiguous_titles() -> None:
     tax = load_role_taxonomy()

@@ -674,7 +674,6 @@
       "exclusion_keywords": ["senior", "staff engineer", "principal", "5+ years"],
       "responsibility_cues": [
         "deployment",
-        "customer",
         "integration",
         "customer deployment",
         "solution architecture"
