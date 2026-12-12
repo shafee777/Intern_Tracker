@@ -1,0 +1,155 @@
+========================================================================================
+DEEPSEEK DISCOVERY INTEGRATION REPORT (APPLIED)
+========================================================================================
+Generated at : 2026-12-12T06:26:48.434304+00:00
+Run ID       : 71bd7f90-1703-4684-bc57-358ad1a54902
+Dry-run      : False
+Backup Path  : C:\Users\shafe\Desktop\Projects\Intern_Tracker\data\backups\intern_tracker_pre_deepseek_20261212_061551.db
+
+1. INPUT PARSING & MATCHING SUMMARY
+  Metadata unique_companies      : 92
+  Actual parsed company entries  : 91
+  Actual parsed applications     : 98
+  Existing company matches       : 22
+  Genuinely new company inserts  : 65
+  Ambiguous overlaps skipped     : 4
+  URL categories                 : {"company_careers_url": 24, "ats_url": 17, "email_only": 8, "shortened_link": 21, "aggregator_or_social": 24, "form_or_doc": 4}
+
+2. VERIFICATION OUTCOMES (CURRENT RUN)
+  Proposed/run status counts     : {"NEEDS_MANUAL_REVIEW": 65, "PARTIALLY_VERIFIED": 15, "FAILED": 2, "VERIFIED": 9}
+  Live careers URLs verified     : 24
+  Live ATS identified            : 13
+
+3. PERSISTED DATABASE SNAPSHOT (BEFORE -> AFTER)
+  Total companies                : 241 -> 306
+  VERIFIED                       : 3 -> 12
+  PARTIALLY_VERIFIED             : 2 -> 17
+  PENDING                        : 236 -> 214
+  FAILED                         : 0 -> 2
+  NEEDS_MANUAL_REVIEW            : 0 -> 61
+  Evidence rows                  : 97 -> 287
+  Audit log rows                 : 20 -> 107
+  SQLite integrity passed        : True
+
+4. EXISTING COMPANY MATCHES
+  - Amazon (AWS) [VERIFIED_ALIAS]: PENDING -> NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (None)
+  - Apple [EXACT_NAME]: PENDING -> PARTIALLY_VERIFIED | careers=https://www.apple.com/careers/us/ | ats=Other (None)
+  - Cisco [EXACT_NAME]: PENDING -> NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (None)
+  - Dell [EXACT_NAME]: PENDING -> NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (None)
+  - Gameskraft [EXACT_NAME]: PENDING -> FAILED | careers=None | ats=Unknown (None)
+  - Google [EXACT_NAME]: PENDING -> PARTIALLY_VERIFIED | careers=https://www.google.com/about/careers/applications/ | ats=Unknown (None)
+  - IDfy [EXACT_NAME]: PENDING -> PARTIALLY_VERIFIED | careers=https://www.idfy.com/careers/ | ats=Unknown (None)
+  - Innovaccer [VERIFIED_DOMAIN]: PENDING -> PARTIALLY_VERIFIED | careers=https://innovaccer.com/careers | ats=Unknown (None)
+  - Intel [EXACT_NAME]: PENDING -> VERIFIED | careers=https://www.intel.com/content/www/us/en/jobs/life-at-intel.html | ats=Workday (intel)
+  - JPMorgan Chase [VERIFIED_ALIAS]: PENDING -> VERIFIED | careers=https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs | ats=Oracle (CX_1001)
+  - Jupiter [EXACT_NAME]: PENDING -> VERIFIED | careers=https://jupiter.money/careers/ | ats=Other (jupiter)
+  - Microsoft [EXACT_NAME]: PENDING -> PARTIALLY_VERIFIED | careers=https://careers.microsoft.com/v2/global/en/home.html | ats=Unknown (None)
+  - Morgan Stanley [EXACT_NAME]: PENDING -> FAILED | careers=None | ats=Unknown (None)
+  - Niramai [EXACT_NAME]: PENDING -> PARTIALLY_VERIFIED | careers=https://niramai.com/careers/ | ats=Unknown (None)
+  - NVIDIA [EXACT_NAME]: PENDING -> VERIFIED | careers=https://www.nvidia.com/en-in/about-nvidia/careers/ | ats=Workday (nvidia)
+  - Oracle [EXACT_NAME]: PENDING -> NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (None)
+  - PayPal [EXACT_NAME]: PENDING -> NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (None)
+  - Paytm [EXACT_NAME]: PENDING -> VERIFIED | careers=https://paytm.com/careers/ | ats=Lever (paytm)
+  - Postman [EXACT_NAME]: PENDING -> VERIFIED | careers=https://www.postman.com/company/careers/ | ats=Workday (postman)
+  - Qualcomm [EXACT_NAME]: PENDING -> NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (None)
+  - Swiggy [EXACT_NAME]: PENDING -> NEEDS_MANUAL_REVIEW | careers=None | ats=Unknown (None)
+  - Zoho [EXACT_NAME]: PENDING -> PARTIALLY_VERIFIED | careers=https://www.zoho.com/careers/ | ats=Unknown (None)
+
+5. NEWLY INSERTED / CANDIDATE COMPANIES
+  - Accenture: status=VERIFIED | website=https://www.accenture.com | careers=https://www.accenture.com/in-en/careers | ats=Workday (accenture)
+  - Adidas: status=PARTIALLY_VERIFIED | website=None | careers=https://jobs.adidas-group.com/ | ats=Other (None)
+  - Altair: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Apparel Group: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Aptiv: status=PARTIALLY_VERIFIED | website=https://www.aptiv.com | careers=https://www.aptiv.com/en/jobs | ats=Unknown (None)
+  - Atom: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Automattic: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Ayn Infotech: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Bank of India: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - BigTapp: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Capgemini: status=PARTIALLY_VERIFIED | website=https://www.capgemini.com | careers=https://www.capgemini.com/careers/ | ats=Unknown (None)
+  - Caterpillar: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - CDFD: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Celebal: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Cognizant: status=NEEDS_MANUAL_REVIEW | website=https://www.cognizant.com | careers=None | ats=Unknown (None)
+  - Dare2Compete: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Delta X Automotive: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Dolby Laboratories: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Emtec: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - EPI (Engineering Projects India Ltd): status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - EZE Soft: status=VERIFIED | website=None | careers=https://ezesoft.wd1.myworkdayjobs.com/EzeSoftCareers | ats=Workday (ezesoft)
+  - Fetch Rewards: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Flexera: status=VERIFIED | website=None | careers=https://flexerasoftware.wd1.myworkdayjobs.com/en-US/FlexeraSoftware | ats=Workday (flexerasoftware)
+  - Glimpse: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Globant: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Grofers: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - HCL: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Hitachi: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Hitachi Vantara: status=PARTIALLY_VERIFIED | website=https://www.hitachivantara.com | careers=https://www.hitachivantara.com/en-us/company/careers | ats=Unknown (None)
+  - HP: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - HP Labs: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - IBM: status=PARTIALLY_VERIFIED | website=https://www.ibm.com | careers=https://www.ibm.com/in-en/careers?lnk=hpii1in | ats=Unknown (None)
+  - IHS Markit: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Incedo: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - IndiaMart: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Indian Institute of Technology, Bombay: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Infilect: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Larsen & Toubro Infotech: status=PARTIALLY_VERIFIED | website=https://www.ltm.com | careers=https://www.ltm.com/careers | ats=Other (None)
+  - Litifer: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Lumiq: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Lunchclub: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Marketscope: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - NIRD: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - PCS Global: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Pingzee Technologies: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Principal Global Services: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Property.com: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - QuEST Global: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Rasa: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Redhat: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Remote Students: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Robinhood: status=PARTIALLY_VERIFIED | website=https://robinhood.com | careers=https://careers.robinhood.com | ats=Unknown (None)
+  - Saarthi.ai: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Scaler: status=PARTIALLY_VERIFIED | website=https://www.scaler.com | careers=https://www.scaler.com/careers/ | ats=Other (None)
+  - Silver Neuron: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Skoruz Technologies: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - TCS: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - The Placet: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Timescale: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Twimbit: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - UiPath: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Vamstar: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Verkada: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - wagr: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+  - Whitehat Jr: status=NEEDS_MANUAL_REVIEW | website=None | careers=None | ats=Unknown (None)
+
+6. SKIPPED AMBIGUOUS OVERLAPS
+  - Fractal (candidate=Fractal Analytics): Fractal Analytics: Truncated name 'Fractal' paired with shared aggregate bit.ly URL
+  - Hotstar (candidate=JioStar): JioStar: Historical 'Hotstar' entity vs merged 'JioStar' with unresolved bit.ly shortener
+  - OLA Cabs (candidate=Ola Electric): Ola Electric: Distinct Ola entity ('OLA Cabs' vs 'Ola Electric') with unresolved lnkd.in shortener
+  - Walmart (candidate=Walmart Global Tech): Walmart Global Tech: Parent entity 'Walmart' vs India GCC 'Walmart Global Tech' paired with shared aggregate bit.ly URL
+
+7. COMPARISON WITH PREVIOUS FULL-REGISTRY AUDIT (DRY-RUN)
+  Previous audit file     : C:\Users\shafe\Desktop\Projects\Intern_Tracker\reports\company_validation_full_20261210_100739.json
+  Previous dry-run counts : {"VERIFIED": 58, "PARTIALLY_VERIFIED": 85, "FAILED": 13, "NEEDS_MANUAL_REVIEW": 85, "NOT_ATTEMPTED": 0}
+  - Amazon (AWS): prev=NEEDS_MANUAL_REVIEW (ats=Unknown) -> current=NEEDS_MANUAL_REVIEW (ats=Unknown)
+  - Apple: prev=PARTIALLY_VERIFIED (ats=Other) -> current=PARTIALLY_VERIFIED (ats=Other)
+  - Cisco: prev=NEEDS_MANUAL_REVIEW (ats=Unknown) -> current=NEEDS_MANUAL_REVIEW (ats=Unknown)
+  - Dell: prev=NEEDS_MANUAL_REVIEW (ats=Unknown) -> current=NEEDS_MANUAL_REVIEW (ats=Unknown)
+  - Gameskraft: prev=FAILED (ats=Unknown) -> current=FAILED (ats=Unknown)
+  - Google: prev=PARTIALLY_VERIFIED (ats=Unknown) -> current=PARTIALLY_VERIFIED (ats=Unknown)
+  - IDfy: prev=PARTIALLY_VERIFIED (ats=Unknown) -> current=PARTIALLY_VERIFIED (ats=Unknown)
+  - Innovaccer: prev=PARTIALLY_VERIFIED (ats=Unknown) -> current=PARTIALLY_VERIFIED (ats=Unknown)
+  - Intel: prev=VERIFIED (ats=Workday) -> current=VERIFIED (ats=Workday)
+  - JPMorgan Chase: prev=VERIFIED (ats=Oracle) -> current=VERIFIED (ats=Oracle)
+  - Jupiter: prev=VERIFIED (ats=Other) -> current=VERIFIED (ats=Other)
+  - Microsoft: prev=PARTIALLY_VERIFIED (ats=Unknown) -> current=PARTIALLY_VERIFIED (ats=Unknown)
+  - Morgan Stanley: prev=FAILED (ats=Unknown) -> current=FAILED (ats=Unknown)
+  - Niramai: prev=PARTIALLY_VERIFIED (ats=Unknown) -> current=PARTIALLY_VERIFIED (ats=Unknown)
+  - NVIDIA: prev=VERIFIED (ats=Workday) -> current=VERIFIED (ats=Workday)
+  - Oracle: prev=NEEDS_MANUAL_REVIEW (ats=Unknown) -> current=NEEDS_MANUAL_REVIEW (ats=Unknown)
+  - PayPal: prev=NEEDS_MANUAL_REVIEW (ats=Unknown) -> current=NEEDS_MANUAL_REVIEW (ats=Unknown)
+  - Paytm: prev=VERIFIED (ats=Lever) -> current=VERIFIED (ats=Lever)
+  - Postman: prev=VERIFIED (ats=Workday) -> current=VERIFIED (ats=Workday)
+  - Qualcomm: prev=NEEDS_MANUAL_REVIEW (ats=Unknown) -> current=NEEDS_MANUAL_REVIEW (ats=Unknown)
+  - Swiggy: prev=NEEDS_MANUAL_REVIEW (ats=Unknown) -> current=NEEDS_MANUAL_REVIEW (ats=Unknown)
+  - Zoho: prev=PARTIALLY_VERIFIED (ats=Unknown) -> current=PARTIALLY_VERIFIED (ats=Unknown)

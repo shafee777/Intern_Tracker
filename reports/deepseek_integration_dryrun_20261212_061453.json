@@ -1,0 +1,2222 @@
+{
+  "run_id": "f704de7a-2199-45fd-ad60-56de245a1b1a",
+  "generated_at": "2026-12-12T06:14:53.365223+00:00",
+  "dry_run": true,
+  "backup_path": null,
+  "input_summary": {
+    "source_json_path": "C:\\Users\\shafe\\Desktop\\Projects\\Intern_Tracker\\data\\deepseek_discovery.json",
+    "metadata_unique_companies": 92,
+    "metadata_company_url_mappings": 92,
+    "metadata_unique_normalized_urls": 81,
+    "actual_parsed_company_entries": 91,
+    "actual_parsed_applications": 98,
+    "existing_company_matches": 22,
+    "genuinely_new_candidates": 65,
+    "ambiguous_existing_overlaps_skipped": 4,
+    "in_json_duplicate_names": [],
+    "url_category_counts": {
+      "company_careers_url": 24,
+      "ats_url": 17,
+      "email_only": 8,
+      "shortened_link": 21,
+      "aggregator_or_social": 24,
+      "form_or_doc": 4
+    }
+  },
+  "ambiguous_and_duplicate_records": [
+    {
+      "json_company_name": "Altair",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Taleo host=chu.tbe.taleo.net, org=ALTAENGI"
+      ],
+      "urls": [
+        "https://chu.tbe.taleo.net/chu01/ats/careers/v2/viewRequisition?org=ALTAENGI&cws=39&rid=38063&"
+      ]
+    },
+    {
+      "json_company_name": "Apparel Group",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Email-only application; no application URL"
+      ],
+      "urls": [
+        null
+      ]
+    },
+    {
+      "json_company_name": "Atom",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "Automattic",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://j.mp/39QCtuQ"
+      ]
+    },
+    {
+      "json_company_name": "Ayn Infotech",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Company inferred from email domain; email-only application; no URL"
+      ],
+      "urls": [
+        null
+      ]
+    },
+    {
+      "json_company_name": "Bank of India",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "http://www.freejobalert.com/bank-of-india-recruitment/15141/"
+      ]
+    },
+    {
+      "json_company_name": "BigTapp",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "CDFD",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/31IWi3C"
+      ]
+    },
+    {
+      "json_company_name": "Celebal",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "Cisco",
+      "match_kind": "EXACT_NAME",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://craydesi.com/cisco-is-hiring-business-analyst-job/",
+        "https://jobs.cisco.com/jobs/ProjectDetail/AppD-Software-Engineer-Test-I-Intern-India-UHR/1295499"
+      ]
+    },
+    {
+      "json_company_name": "Dare2Compete",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://craydesi.com/dare2compete-is-hiring-content-writing-internship/"
+      ]
+    },
+    {
+      "json_company_name": "Delta X Automotive",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.linkedin.com/jobs/view/1946856451"
+      ]
+    },
+    {
+      "json_company_name": "Dolby Laboratories",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.linkedin.com/jobs/view/1911188719/"
+      ]
+    },
+    {
+      "json_company_name": "Emtec",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/3fSQGJX"
+      ]
+    },
+    {
+      "json_company_name": "EPI (Engineering Projects India Ltd)",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "http://feedproxy.google.com/~r/FreeEasyOnlineJobs/~3/AucDJJnnhrc/EPI-Engineering-Projects-India-Ltd.html"
+      ]
+    },
+    {
+      "json_company_name": "Fetch Rewards",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.linkedin.com/jobs/view/1938100984/"
+      ]
+    },
+    {
+      "json_company_name": "Fractal",
+      "match_kind": "AMBIGUOUS_OVERLAP",
+      "reasons": [
+        "Ambiguous existing DB overlap: Fractal Analytics: Truncated name 'Fractal' paired with shared aggregate bit.ly URL",
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "Gameskraft",
+      "match_kind": "EXACT_NAME",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.instahyre.com/job-57273-data-engineer-at-gameskraft-technologies-bangalore/"
+      ]
+    },
+    {
+      "json_company_name": "Glimpse",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Google Form/Doc or Notion page is not an official ATS"
+      ],
+      "urls": [
+        "https://docs.google.com/document/d/10L6GHzjVLhKlVCDPIr3BcIYy7gtmFEJ9wp9WhUhzg4Q/edit"
+      ]
+    },
+    {
+      "json_company_name": "Globant",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Email-only application; no application URL"
+      ],
+      "urls": [
+        null
+      ]
+    },
+    {
+      "json_company_name": "Grofers",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.linkedin.com/jobs/search/?f_C=3561164&geoId=92000000"
+      ]
+    },
+    {
+      "json_company_name": "HCL",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://coursejoiner.com/onlinejob/hcl-hiring-15000-freshers-in-india-campus-in-this-lockdown-period/"
+      ]
+    },
+    {
+      "json_company_name": "Hitachi",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "Hitachi Vantara",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Greenhouse query param hint observed; board slug not guessed"
+      ],
+      "urls": [
+        "https://www.hitachivantara.com/en-us/company/careers/job-details.html?gh_src=ef275ae12#jobid=4808897002"
+      ]
+    },
+    {
+      "json_company_name": "Hotstar",
+      "match_kind": "AMBIGUOUS_OVERLAP",
+      "reasons": [
+        "Ambiguous existing DB overlap: JioStar: Historical 'Hotstar' entity vs merged 'JioStar' with unresolved bit.ly shortener",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/33JOm34"
+      ]
+    },
+    {
+      "json_company_name": "HP",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/35KUfxR"
+      ]
+    },
+    {
+      "json_company_name": "HP Labs",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "IBM",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://careers.ibm.com/ShowJob/Id/937917/Data-Engineer/?lang=en",
+        "https://edubard.in/full/ibm-summer-internship-2021-data-science",
+        "https://careers.ibm.com/ShowJob/Id/998999/Intern#?lang=en"
+      ]
+    },
+    {
+      "json_company_name": "IHS Markit",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.firstnaukri.com/careers/customised/landingpage/ihs-markit/15102020/index.html"
+      ]
+    },
+    {
+      "json_company_name": "Incedo",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Email-only application; no application URL"
+      ],
+      "urls": [
+        null
+      ]
+    },
+    {
+      "json_company_name": "IndiaMart",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.naukri.com/job-listings-Associate-Software-Programmer-Engineer-IndiaMART-InterMESH-Ltd-Noida-0-to-1-years-290820000841"
+      ]
+    },
+    {
+      "json_company_name": "Indian Institute of Technology, Bombay",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.linkedin.com/jobs/view/1951280757"
+      ]
+    },
+    {
+      "json_company_name": "Infilect",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Email-only application; no application URL"
+      ],
+      "urls": [
+        null
+      ]
+    },
+    {
+      "json_company_name": "Litifer",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://angel.co/company/litifer/jobs"
+      ]
+    },
+    {
+      "json_company_name": "Lumiq",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "Lunchclub",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Lever slug 'elliot' does not clearly match company 'Lunchclub'"
+      ],
+      "urls": [
+        "https://jobs.lever.co/elliot/7a020245-2d72-4758-8ceb-85177f5f14ff"
+      ]
+    },
+    {
+      "json_company_name": "Marketscope",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Company inferred from email domain; email-only application; no URL"
+      ],
+      "urls": [
+        null
+      ]
+    },
+    {
+      "json_company_name": "Microsoft",
+      "match_kind": "EXACT_NAME",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://careers.microsoft.com/us/en/job/865262/Software-Engineering-Role",
+        "https://craydesi.com/microsoft-is-hiring-software-engineer-internship/"
+      ]
+    },
+    {
+      "json_company_name": "Niramai",
+      "match_kind": "EXACT_NAME",
+      "reasons": [
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "NIRD",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "http://www.freejobalert.com/nird-recruitment/60682/"
+      ]
+    },
+    {
+      "json_company_name": "OLA Cabs",
+      "match_kind": "AMBIGUOUS_OVERLAP",
+      "reasons": [
+        "Ambiguous existing DB overlap: Ola Electric: Distinct Ola entity ('OLA Cabs' vs 'Ola Electric') with unresolved lnkd.in shortener",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://lnkd.in/ebZ8S34"
+      ]
+    },
+    {
+      "json_company_name": "Oracle",
+      "match_kind": "EXACT_NAME",
+      "reasons": [
+        "Taleo host=oracle.taleo.net"
+      ],
+      "urls": [
+        "https://oracle.taleo.net/careersection/2/jobdetail.ftl?job=20000193&tz=GMT-05:00&tzname=America/Chicago&src=JB-10145"
+      ]
+    },
+    {
+      "json_company_name": "PCS Global",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Email-only application; website link is not an application URL"
+      ],
+      "urls": [
+        null
+      ]
+    },
+    {
+      "json_company_name": "Pingzee Technologies",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/309rREi"
+      ]
+    },
+    {
+      "json_company_name": "Postman",
+      "match_kind": "EXACT_NAME",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.linkedin.com/jobs/view/2169950591"
+      ]
+    },
+    {
+      "json_company_name": "Principal Global Services",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.elitmus.com/jobs/32718-principal-global-trainee-apprentice-software-pune?jobs_evaluation=1895"
+      ]
+    },
+    {
+      "json_company_name": "Property.com",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Domain differs from company name; company-to-URL mapping uncertain"
+      ],
+      "urls": [
+        "https://propertyyy.com/internship/"
+      ]
+    },
+    {
+      "json_company_name": "QuEST Global",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Email-only application; no application URL"
+      ],
+      "urls": [
+        null
+      ]
+    },
+    {
+      "json_company_name": "Rasa",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "Redhat",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "bit.ly/3cbjV9Y"
+      ]
+    },
+    {
+      "json_company_name": "Remote Students",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Google Form/Doc or Notion page is not an official ATS"
+      ],
+      "urls": [
+        "https://docs.google.com/forms/d/e/1FAIpQLSf49Nih8l2Y3l-1oxp6_1PgKGA8ZTSBg9nMRIbdhsxjdMtPCw/viewform"
+      ]
+    },
+    {
+      "json_company_name": "Robinhood",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Greenhouse query param hint observed; board slug not guessed"
+      ],
+      "urls": [
+        "careers.robinhood.com/openings?gh_jid=2255039"
+      ]
+    },
+    {
+      "json_company_name": "Saarthi.ai",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "Silver Neuron",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Google Form/Doc or Notion page is not an official ATS"
+      ],
+      "urls": [
+        "https://docs.google.com/forms/d/e/1FAIpQLScYXmr8gHyXVegQDzGqD4LwZuGFeOGO2oCasA2RqwHgrxHV0w/viewform"
+      ]
+    },
+    {
+      "json_company_name": "Skoruz Technologies",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "The Placet",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.linkedin.com/jobs/view/2175651530"
+      ]
+    },
+    {
+      "json_company_name": "Timescale",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://j.mp/2Ce0K1M"
+      ]
+    },
+    {
+      "json_company_name": "Twimbit",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://geeksgod.com/twimbit-is-hiring-ml-data-science-intern/"
+      ]
+    },
+    {
+      "json_company_name": "UiPath",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.linkedin.com/jobs/view/1906716391/"
+      ]
+    },
+    {
+      "json_company_name": "Vamstar",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://www.linkedin.com/jobs/view/2023665187"
+      ]
+    },
+    {
+      "json_company_name": "wagr",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Google Form/Doc or Notion page is not an official ATS"
+      ],
+      "urls": [
+        "https://www.notion.so/withwagr/Freelance-Mobile-Designer-UI-UX-fbdf5e34b64c47e880fa1053c239f00b"
+      ]
+    },
+    {
+      "json_company_name": "Walmart",
+      "match_kind": "AMBIGUOUS_OVERLAP",
+      "reasons": [
+        "Ambiguous existing DB overlap: Walmart Global Tech: Parent entity 'Walmart' vs India GCC 'Walmart Global Tech' paired with shared aggregate bit.ly URL",
+        "Shared aggregate URL across 12 companies",
+        "Shortened link is not an official careers/ATS URL"
+      ],
+      "urls": [
+        "https://bit.ly/CLL_Active_Job_list"
+      ]
+    },
+    {
+      "json_company_name": "Whitehat Jr",
+      "match_kind": "NEW_COMPANY",
+      "reasons": [
+        "Third-party aggregator/LinkedIn URL is not an official ATS"
+      ],
+      "urls": [
+        "https://craydesi.com/whitehat-jr-is-hiring-marketing-internship/"
+      ]
+    }
+  ],
+  "url_ats_hints": [
+    {
+      "company_name": "Altair",
+      "ats_provider": "Taleo",
+      "ats_label": "Taleo",
+      "ats_identifier": "ALTAENGI",
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://chu.tbe.taleo.net/chu01/ats/careers/v2/viewRequisition?org=ALTAENGI&cws=39&rid=38063&"
+    },
+    {
+      "company_name": "Caterpillar",
+      "ats_provider": "Other",
+      "ats_label": "TTC Portals",
+      "ats_identifier": "caterpillarcareers",
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://caterpillarcareers.ttcportals.com/jobs/5480695-data-scientist-ii-slash-iii?tm_job=200003FI&tm_event=view&tm_company=2539&bid=326&src=JB-11460"
+    },
+    {
+      "company_name": "EZE Soft",
+      "ats_provider": "Workday",
+      "ats_label": "Workday",
+      "ats_identifier": "ezesoft",
+      "workday_tenant": "ezesoft",
+      "workday_site_id": "EzeSoftCareers",
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://ezesoft.wd1.myworkdayjobs.com/EzeSoftCareers/job/Hyderabad---Nanakramguda/Software-Developer_R0003595"
+    },
+    {
+      "company_name": "Flexera",
+      "ats_provider": "Workday",
+      "ats_label": "Workday",
+      "ats_identifier": "flexerasoftware",
+      "workday_tenant": "flexerasoftware",
+      "workday_site_id": "FlexeraSoftware",
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://flexerasoftware.wd1.myworkdayjobs.com/en-US/FlexeraSoftware/job/Bangalore/Software-Engineer---Trainee_11099-1"
+    },
+    {
+      "company_name": "IDfy",
+      "ats_provider": "Other",
+      "ats_label": "Klimb",
+      "ats_identifier": "IDfy",
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://jobs.klimb.io/IDfy/5f68f30463921c0c57d8c10a?department=technology&source=careers"
+    },
+    {
+      "company_name": "JPMorgan",
+      "ats_provider": "Oracle",
+      "ats_label": "Oracle Recruiting",
+      "ats_identifier": "CX_1001",
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": "jpmc.fa.oraclecloud.com",
+      "oracle_site_id": "CX_1001",
+      "public_api_endpoint": null,
+      "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210033535"
+    },
+    {
+      "company_name": "Jupiter",
+      "ats_provider": "Lever",
+      "ats_label": "Lever",
+      "ats_identifier": "jupiter",
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": "https://api.lever.co/v0/postings/jupiter?mode=json",
+      "url": "https://jobs.lever.co/jupiter/82572ed8-7aa1-409c-b10b-949a68584b58"
+    },
+    {
+      "company_name": "Lunchclub",
+      "ats_provider": "Lever",
+      "ats_label": "Lever",
+      "ats_identifier": null,
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": "https://api.lever.co/v0/postings/elliot?mode=json",
+      "url": "https://jobs.lever.co/elliot/7a020245-2d72-4758-8ceb-85177f5f14ff"
+    },
+    {
+      "company_name": "Morgan Stanley",
+      "ats_provider": "Other",
+      "ats_label": "Oleeo (tal.net)",
+      "ats_identifier": "morganstanley",
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/xf-fa7f31d70538/candidate/so/pm/1/pl/1/opp/10102-2021-Technology-Full-Time-Analyst-Program-Mumbai-Bangalore/en-GB"
+    },
+    {
+      "company_name": "Nvidia",
+      "ats_provider": "Workday",
+      "ats_label": "Workday",
+      "ats_identifier": "nvidia",
+      "workday_tenant": "nvidia",
+      "workday_site_id": "NVIDIAExternalCareerSite",
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Finance-Data-Intern---Fall-2020_JR1932338-1?source=remotestudents"
+    },
+    {
+      "company_name": "Nvidia",
+      "ats_provider": "Workday",
+      "ats_label": "Workday",
+      "ats_identifier": "nvidia",
+      "workday_tenant": "nvidia",
+      "workday_site_id": "NVIDIAExternalCareerSite",
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India---Bangalore/Intern_JR1932612-1"
+    },
+    {
+      "company_name": "Oracle",
+      "ats_provider": "Taleo",
+      "ats_label": "Taleo",
+      "ats_identifier": "oracle",
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://oracle.taleo.net/careersection/2/jobdetail.ftl?job=20000193&tz=GMT-05:00&tzname=America/Chicago&src=JB-10145"
+    },
+    {
+      "company_name": "Paytm",
+      "ats_provider": "Lever",
+      "ats_label": "Lever",
+      "ats_identifier": "paytm",
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": "https://api.lever.co/v0/postings/paytm?mode=json",
+      "url": "https://jobs.lever.co/paytm/44b96240-d12a-4e26-81d3-1f8e2eec49e1"
+    },
+    {
+      "company_name": "Qualcomm",
+      "ats_provider": "Workday",
+      "ats_label": "Workday",
+      "ats_identifier": "qualcomm",
+      "workday_tenant": "qualcomm",
+      "workday_site_id": "External",
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://qualcomm.wd5.myworkdayjobs.com/en-US/External/job/Bangalore/Machine-Learning-Software-Engineer--0-2yrs-Exp-only-_3003628?Job_Application_ID=8a48e0ff2628819b456755d3a301fd8a"
+    },
+    {
+      "company_name": "Swiggy",
+      "ats_provider": "Lever",
+      "ats_label": "Lever",
+      "ats_identifier": "swiggy",
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": "https://api.lever.co/v0/postings/swiggy?mode=json",
+      "url": "https://jobs.lever.co/swiggy/ef799d6b-de60-489c-8e69-3b0436487393"
+    },
+    {
+      "company_name": "Verkada",
+      "ats_provider": "Lever",
+      "ats_label": "Lever",
+      "ats_identifier": "verkada",
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": "https://api.lever.co/v0/postings/verkada?mode=json",
+      "url": "https://jobs.lever.co/verkada/f09d38f7-00d6-4c6f-96e5-29cf35a823b6"
+    },
+    {
+      "company_name": "Zoho",
+      "ats_provider": "Other",
+      "ats_label": "Zoho Recruit",
+      "ats_identifier": null,
+      "workday_tenant": null,
+      "workday_site_id": null,
+      "oracle_host": null,
+      "oracle_site_id": null,
+      "public_api_endpoint": null,
+      "url": "https://careers.zohorecruit.com/recruit/WebFormServeServlet?rid=30c916b3b12bded1a52d8da31e50ca32fdfe10eb4e671f0b1cb0ef84a31cf3d8gidf62d65585721aed69c3d0236e3a70183"
+    }
+  ],
+  "verification_summary": {
+    "proposed_status_counts": {
+      "NEEDS_MANUAL_REVIEW": 64,
+      "PARTIALLY_VERIFIED": 15,
+      "FAILED": 2,
+      "VERIFIED": 10
+    },
+    "live_careers_urls_verified_count": 25,
+    "live_ats_identified_count": 14
+  },
+  "updated_existing_companies": [
+    {
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "json_company_name": "Amazon",
+      "match_kind": "VERIFIED_ALIAS",
+      "previous_status": "PENDING",
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "proposed_careers_url": null,
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "9b4c99d2-2b87-56c4-8bca-e2030f64da64",
+      "company_name": "Apple",
+      "json_company_name": "Apple",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [
+        "careers_url",
+        "ats_provider",
+        "job_source_type"
+      ],
+      "proposed_careers_url": "https://www.apple.com/careers/us/",
+      "proposed_ats_provider": "Other",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "849aab9d-b4ce-579f-aacb-5a941b90f614",
+      "company_name": "Cisco",
+      "json_company_name": "Cisco",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "proposed_careers_url": null,
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "44214fc8-7c54-59d0-9ec8-c1d1fb72717e",
+      "company_name": "Dell",
+      "json_company_name": "Dell",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "proposed_careers_url": null,
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "4e77eb99-ddb8-53d1-af52-801aad130670",
+      "company_name": "Gameskraft",
+      "json_company_name": "Gameskraft",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "FAILED",
+      "fields_updated": [],
+      "proposed_careers_url": null,
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "77f19926-3322-5602-871d-febea455b335",
+      "company_name": "Google",
+      "json_company_name": "Google",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [
+        "careers_url"
+      ],
+      "proposed_careers_url": "https://www.google.com/about/careers/applications/",
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "9131c80a-6263-5318-9a9f-df7214319581",
+      "company_name": "IDfy",
+      "json_company_name": "IDfy",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [
+        "careers_url"
+      ],
+      "proposed_careers_url": "https://www.idfy.com/careers/",
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "f707220c-0ccb-53dd-a16d-13e4fe29cd9e",
+      "company_name": "Innovaccer",
+      "json_company_name": "Innovacer",
+      "match_kind": "VERIFIED_DOMAIN",
+      "previous_status": "PENDING",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [
+        "careers_url",
+        "contact_source"
+      ],
+      "proposed_careers_url": "https://innovaccer.com/careers",
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "2b267a96-d183-5eb4-93be-3e334114d7e0",
+      "company_name": "Intel",
+      "json_company_name": "Intel",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "VERIFIED",
+      "fields_updated": [
+        "careers_url",
+        "ats_provider",
+        "ats_identifier",
+        "job_source_type"
+      ],
+      "proposed_careers_url": "https://www.intel.com/content/www/us/en/jobs/life-at-intel.html",
+      "proposed_ats_provider": "Workday",
+      "proposed_ats_identifier": "intel"
+    },
+    {
+      "company_id": "2818dad0-1325-5d43-ad19-6bd6d0b79a4b",
+      "company_name": "JPMorgan Chase",
+      "json_company_name": "JPMorgan",
+      "match_kind": "VERIFIED_ALIAS",
+      "previous_status": "PENDING",
+      "status": "VERIFIED",
+      "fields_updated": [
+        "careers_url",
+        "ats_provider",
+        "ats_identifier",
+        "job_source_type"
+      ],
+      "proposed_careers_url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs",
+      "proposed_ats_provider": "Oracle",
+      "proposed_ats_identifier": "CX_1001"
+    },
+    {
+      "company_id": "21035301-a380-5892-9fef-556036b55b27",
+      "company_name": "Jupiter",
+      "json_company_name": "Jupiter",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "VERIFIED",
+      "fields_updated": [
+        "careers_url",
+        "ats_provider",
+        "ats_identifier",
+        "job_source_type"
+      ],
+      "proposed_careers_url": "https://jupiter.money/careers/",
+      "proposed_ats_provider": "Other",
+      "proposed_ats_identifier": "jupiter"
+    },
+    {
+      "company_id": "41c2aad3-404e-5b77-a4b0-e1617c7f2e1c",
+      "company_name": "Microsoft",
+      "json_company_name": "Microsoft",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [
+        "careers_url"
+      ],
+      "proposed_careers_url": "https://careers.microsoft.com/v2/global/en/home.html",
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "02afa2bf-e464-5049-bad5-76125d8ba7ea",
+      "company_name": "Morgan Stanley",
+      "json_company_name": "Morgan Stanley",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "FAILED",
+      "fields_updated": [],
+      "proposed_careers_url": null,
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "a7cfeebf-347c-5195-b698-0ec2490d9dd7",
+      "company_name": "Niramai",
+      "json_company_name": "Niramai",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [
+        "careers_url",
+        "funding_stage",
+        "internship_eligible",
+        "india_locations"
+      ],
+      "proposed_careers_url": "https://niramai.com/careers/",
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "13e71405-0bb2-5158-8011-9e1698dcab60",
+      "company_name": "NVIDIA",
+      "json_company_name": "Nvidia",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "VERIFIED",
+      "fields_updated": [
+        "careers_url",
+        "ats_provider",
+        "ats_identifier",
+        "job_source_type",
+        "contact_source"
+      ],
+      "proposed_careers_url": "https://www.nvidia.com/en-in/about-nvidia/careers/",
+      "proposed_ats_provider": "Workday",
+      "proposed_ats_identifier": "nvidia"
+    },
+    {
+      "company_id": "14ec6817-9742-5373-b42e-0f3911699d9a",
+      "company_name": "Oracle",
+      "json_company_name": "Oracle",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "proposed_careers_url": null,
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "8bd93f81-5fa1-56d5-b015-b94dfc273ef8",
+      "company_name": "PayPal",
+      "json_company_name": "PayPal",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "proposed_careers_url": null,
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "e78b7681-3a1f-5e49-9707-e98f62a65603",
+      "company_name": "Paytm",
+      "json_company_name": "Paytm",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "VERIFIED",
+      "fields_updated": [
+        "careers_url",
+        "ats_provider",
+        "ats_identifier",
+        "job_source_type",
+        "internship_eligible",
+        "india_locations"
+      ],
+      "proposed_careers_url": "https://paytm.com/careers/",
+      "proposed_ats_provider": "Lever",
+      "proposed_ats_identifier": "paytm"
+    },
+    {
+      "company_id": "b8e6167e-4312-52eb-b4d2-06ff3fc2d1f4",
+      "company_name": "Postman",
+      "json_company_name": "Postman",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "VERIFIED",
+      "fields_updated": [
+        "careers_url",
+        "ats_provider",
+        "ats_identifier",
+        "job_source_type",
+        "funding_stage"
+      ],
+      "proposed_careers_url": "https://www.postman.com/company/careers/",
+      "proposed_ats_provider": "Workday",
+      "proposed_ats_identifier": "postman"
+    },
+    {
+      "company_id": "83b27902-9620-5a14-8ff0-1366bbdd998d",
+      "company_name": "Qualcomm",
+      "json_company_name": "Qualcomm",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "VERIFIED",
+      "fields_updated": [
+        "careers_url",
+        "ats_provider",
+        "ats_identifier",
+        "job_source_type"
+      ],
+      "proposed_careers_url": "https://qualcomm.wd5.myworkdayjobs.com/en-US/External",
+      "proposed_ats_provider": "Workday",
+      "proposed_ats_identifier": "qualcomm"
+    },
+    {
+      "company_id": "4f631432-6110-54ff-b016-701d924d65ff",
+      "company_name": "Swiggy",
+      "json_company_name": "Swiggy",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "proposed_careers_url": null,
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    },
+    {
+      "company_id": "aa9b79af-586e-5a5c-a7e2-ee5716997bb3",
+      "company_name": "Zoho",
+      "json_company_name": "Zoho",
+      "match_kind": "EXACT_NAME",
+      "previous_status": "PENDING",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [
+        "careers_url"
+      ],
+      "proposed_careers_url": "https://www.zoho.com/careers/",
+      "proposed_ats_provider": "Unknown",
+      "proposed_ats_identifier": null
+    }
+  ],
+  "inserted_new_companies": [
+    {
+      "company_id": "be98d8bb-ee1b-55f8-9ed3-0c68a73a8eb8",
+      "company_name": "Accenture",
+      "website": "https://www.accenture.com",
+      "status": "VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://www.accenture.com/in-en/careers",
+      "ats_provider": "Workday",
+      "ats_identifier": "accenture",
+      "reason": null
+    },
+    {
+      "company_id": "d0458ac1-17b3-5b49-846b-139c1c9ff616",
+      "company_name": "Adidas",
+      "website": null,
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://jobs.adidas-group.com/",
+      "ats_provider": "Other",
+      "ats_identifier": null,
+      "reason": "Verified custom careers platform with HTML job postings (no third-party ATS detected)"
+    },
+    {
+      "company_id": "5bb76f4c-a1fd-5592-b075-104dde844f2e",
+      "company_name": "Altair",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "No official website or careers portal verified"
+    },
+    {
+      "company_id": "93797fec-5627-5bc3-a948-457b39a9aec8",
+      "company_name": "Apparel Group",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Email-only application; no application URL"
+    },
+    {
+      "company_id": "44b1db33-13f5-50be-984a-96925e77562e",
+      "company_name": "Aptiv",
+      "website": "https://www.aptiv.com",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://www.aptiv.com/en/jobs",
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Verified careers page did not expose identifiable ATS markers or active job listings"
+    },
+    {
+      "company_id": "108f6d5f-23b5-50a9-95c2-0a2b64d3da94",
+      "company_name": "Atom",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"
+    },
+    {
+      "company_id": "b1c589d8-3422-54da-a0fd-38ec24570b37",
+      "company_name": "Automattic",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Shortened URL; destination not resolved"
+    },
+    {
+      "company_id": "17e8258f-cdc2-540b-8f6c-c2a04df81c6c",
+      "company_name": "Ayn Infotech",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Company inferred from email domain; email-only application; no URL"
+    },
+    {
+      "company_id": "7cd3627c-7480-572a-80fe-5b1ef03f499a",
+      "company_name": "Bank of India",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Third-party aggregator, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "2a3e1fae-83ee-5d42-831c-7889c635ce93",
+      "company_name": "BigTapp",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"
+    },
+    {
+      "company_id": "21329e85-dd8a-55ee-b25c-1dd2f31b3cf9",
+      "company_name": "Capgemini",
+      "website": "https://www.capgemini.com",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://www.capgemini.com/careers/",
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Verified careers page did not expose identifiable on-site ATS markers or job listings; outbound external job links detected (https://www.glassdoor.com/Overview/Working-at-Capgemini-EI_IE3803.11,20.htm)"
+    },
+    {
+      "company_id": "132d3c61-8bc5-549f-8bc3-1d52ae4eac7e",
+      "company_name": "Caterpillar",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "No official website or careers portal verified"
+    },
+    {
+      "company_id": "cf2ac659-9315-52b0-b6a7-b39bcd1e6f88",
+      "company_name": "CDFD",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Shortened URL; destination not resolved"
+    },
+    {
+      "company_id": "82f534ab-3e15-522b-a27c-f69e483d422c",
+      "company_name": "Celebal",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"
+    },
+    {
+      "company_id": "d2297397-0cf9-5a46-b0d6-ebccf75e5bae",
+      "company_name": "Cognizant",
+      "website": "https://www.cognizant.com",
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Access restricted (HTTP 403)"
+    },
+    {
+      "company_id": "b9a1df0d-5db2-5ed1-8755-a8e6b273a74c",
+      "company_name": "Dare2Compete",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Third-party aggregator, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "f895bb66-e55f-5971-a487-c9ac80405c2f",
+      "company_name": "Delta X Automotive",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "LinkedIn job page, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "23720112-ff67-5d9e-96f9-5cc8f88f4d64",
+      "company_name": "Dolby Laboratories",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "LinkedIn job page, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "fce3be7b-ad14-58ee-8bd0-eff0cae25006",
+      "company_name": "Emtec",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Shortened URL; destination not resolved"
+    },
+    {
+      "company_id": "b2447504-fd2e-5b38-b555-ea78dc96c933",
+      "company_name": "EPI (Engineering Projects India Ltd)",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Feedproxy/aggregator URL, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "48073c58-c25f-5e0a-b11e-e1aebcbc5cd4",
+      "company_name": "EZE Soft",
+      "website": null,
+      "status": "VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://ezesoft.wd1.myworkdayjobs.com/EzeSoftCareers",
+      "ats_provider": "Workday",
+      "ats_identifier": "ezesoft",
+      "reason": null
+    },
+    {
+      "company_id": "239c7a47-21bb-5fa9-9ce1-d0ebd0eaa767",
+      "company_name": "Fetch Rewards",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "LinkedIn job page, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "f439d789-b3bb-593d-955e-096d97da0178",
+      "company_name": "Flexera",
+      "website": null,
+      "status": "VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://flexerasoftware.wd1.myworkdayjobs.com/en-US/FlexeraSoftware",
+      "ats_provider": "Workday",
+      "ats_identifier": "flexerasoftware",
+      "reason": null
+    },
+    {
+      "company_id": "f840048a-049b-5c2a-896e-869d77084042",
+      "company_name": "Glimpse",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Google Doc application page; not official careers/ATS"
+    },
+    {
+      "company_id": "df593db8-eb0e-5959-97e4-26ee0b7f3d7c",
+      "company_name": "Globant",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Email-only application; no application URL"
+    },
+    {
+      "company_id": "b9e18fe0-d3f8-5813-9423-c116ca82495e",
+      "company_name": "Grofers",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "LinkedIn search URL, not a specific job/ATS application URL"
+    },
+    {
+      "company_id": "53c3b704-8030-53f1-a989-d5e903484019",
+      "company_name": "HCL",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Third-party aggregator, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "663e275e-a631-5c00-b9fa-8a1c3fad52fb",
+      "company_name": "Hitachi",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"
+    },
+    {
+      "company_id": "9d3a3770-69f8-5cf5-a8d6-13d0afbbf46f",
+      "company_name": "Hitachi Vantara",
+      "website": "https://www.hitachivantara.com",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://www.hitachivantara.com/en-us/company/careers",
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Verified careers page did not expose identifiable ATS markers or active job listings"
+    },
+    {
+      "company_id": "9ca23695-b284-57b6-b785-53be3a9c7bf0",
+      "company_name": "HP",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Shortened URL; destination not resolved"
+    },
+    {
+      "company_id": "26394d81-0b88-52a2-b101-0d13a7385357",
+      "company_name": "HP Labs",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"
+    },
+    {
+      "company_id": "36d32ee5-e305-560b-903d-5bbfefa309fc",
+      "company_name": "IBM",
+      "website": "https://www.ibm.com",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://www.ibm.com/in-en/careers?lnk=hpii1in",
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Verified careers page did not expose identifiable ATS markers or active job listings"
+    },
+    {
+      "company_id": "7a17b82b-464b-523e-986b-91193b937da8",
+      "company_name": "IHS Markit",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Third-party job board, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "1a6718f7-ab8e-5446-87b7-f32848ba9cc9",
+      "company_name": "Incedo",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Email-only application; no application URL"
+    },
+    {
+      "company_id": "b92fd5da-988b-53d5-94fe-03d17386845c",
+      "company_name": "IndiaMart",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Third-party job board, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "bd097c75-e858-508d-a7d2-2432d9d74533",
+      "company_name": "Indian Institute of Technology, Bombay",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "LinkedIn job page, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "4b15a56d-9686-5481-9d1e-270868ecd465",
+      "company_name": "Infilect",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Email-only application; no application URL"
+    },
+    {
+      "company_id": "b2cfb445-5b92-515e-9454-9cd0b5504253",
+      "company_name": "Larsen & Toubro Infotech",
+      "website": "https://www.ltm.com",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://www.ltm.com/careers",
+      "ats_provider": "Other",
+      "ats_identifier": null,
+      "reason": "Verified custom careers platform with HTML job postings (no third-party ATS detected)"
+    },
+    {
+      "company_id": "de4171a2-0713-5b69-a857-4e0c2b1c5d86",
+      "company_name": "Litifer",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Company inferred from URL; link-only message"
+    },
+    {
+      "company_id": "0efbf53f-e529-5fd3-9ac4-c8e1791b0376",
+      "company_name": "Lumiq",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"
+    },
+    {
+      "company_id": "e4083439-2ec9-5be1-a36a-c59c3a5016fb",
+      "company_name": "Lunchclub",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "No official website or careers portal verified"
+    },
+    {
+      "company_id": "27370249-5ec3-524c-8e4e-ab1b7116debb",
+      "company_name": "Marketscope",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Company inferred from email domain; email-only application; no URL"
+    },
+    {
+      "company_id": "bc4461c6-bad2-5b19-a751-36e065a3a5e7",
+      "company_name": "NIRD",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Third-party aggregator, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "810b8b9b-4bdf-5b73-abfc-4d82f3063f30",
+      "company_name": "PCS Global",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Email-only application; website link is not an application URL"
+    },
+    {
+      "company_id": "72cfba6a-df63-50fb-8a50-54a34a887d80",
+      "company_name": "Pingzee Technologies",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Shortened URL; destination not resolved"
+    },
+    {
+      "company_id": "f2294c03-5c19-5e33-9114-aa3ae8f59110",
+      "company_name": "Principal Global Services",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Third-party job board, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "4f46d93b-3234-5048-990e-d16ac3e78db4",
+      "company_name": "Property.com",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Domain differs from company name; company-to-URL mapping uncertain"
+    },
+    {
+      "company_id": "0a4826ca-a9cd-5bb9-ba3e-818d18dea01a",
+      "company_name": "QuEST Global",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Email-only application; no application URL"
+    },
+    {
+      "company_id": "90468973-f66f-5bbf-816a-f99ab510a6d7",
+      "company_name": "Rasa",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"
+    },
+    {
+      "company_id": "c9681741-fd0f-55e1-9163-86adb51a905a",
+      "company_name": "Redhat",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Shortened URL; destination not resolved"
+    },
+    {
+      "company_id": "d5219db9-7191-5f89-bbb3-6222a3f8bef7",
+      "company_name": "Remote Students",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Google Form application page; not official careers/ATS"
+    },
+    {
+      "company_id": "e554f38b-206a-5b4b-a2f5-ddc19032db97",
+      "company_name": "Robinhood",
+      "website": "https://robinhood.com",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://careers.robinhood.com",
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Verified careers page did not expose identifiable ATS markers or active job listings"
+    },
+    {
+      "company_id": "c6848864-8007-5c2e-89d8-b79a713a1a9c",
+      "company_name": "Saarthi.ai",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"
+    },
+    {
+      "company_id": "47bf9298-eafb-521a-b028-d70984d12a72",
+      "company_name": "Scaler",
+      "website": "https://www.scaler.com",
+      "status": "PARTIALLY_VERIFIED",
+      "fields_updated": [],
+      "careers_url": "https://www.scaler.com/careers/",
+      "ats_provider": "Other",
+      "ats_identifier": null,
+      "reason": "Verified custom careers platform with HTML job postings (no third-party ATS detected)"
+    },
+    {
+      "company_id": "c4a8cf40-6a22-50ef-baab-6741a7706d89",
+      "company_name": "Silver Neuron",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Google Form application page; not official careers/ATS"
+    },
+    {
+      "company_id": "6fc5902c-a4aa-5e18-8147-66a34579a52b",
+      "company_name": "Skoruz Technologies",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"
+    },
+    {
+      "company_id": "00a440f4-4077-5e79-90f7-4bb0fc38c48f",
+      "company_name": "TCS",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "No official website or careers portal verified"
+    },
+    {
+      "company_id": "fe9a682a-c92e-5b92-ae35-5d3f102934d3",
+      "company_name": "The Placet",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "LinkedIn job page, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "ddf0feac-58db-5c94-8ed6-2c00a0854900",
+      "company_name": "Timescale",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Shortened URL; destination not resolved"
+    },
+    {
+      "company_id": "8e386108-4f61-51a5-941c-a4d429729528",
+      "company_name": "Twimbit",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Third-party aggregator, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "116864df-2334-5f02-9e75-c27815eb2ea8",
+      "company_name": "UiPath",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "LinkedIn job page, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "d553cfa7-df2a-52a1-9188-aa32f3733320",
+      "company_name": "Vamstar",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "LinkedIn job page, not confirmed official careers/ATS URL"
+    },
+    {
+      "company_id": "d3cf6f88-d2cb-5e08-89f4-689bf307c43b",
+      "company_name": "Verkada",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "No official website or careers portal verified"
+    },
+    {
+      "company_id": "f0ae3a39-ea26-559f-b0c0-b591ad4326b4",
+      "company_name": "wagr",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Notion page application; not official careers/ATS"
+    },
+    {
+      "company_id": "08f7e594-6903-510e-87dd-78b41cc2df91",
+      "company_name": "Whitehat Jr",
+      "website": null,
+      "status": "NEEDS_MANUAL_REVIEW",
+      "fields_updated": [],
+      "careers_url": null,
+      "ats_provider": "Unknown",
+      "ats_identifier": null,
+      "reason": "Third-party aggregator, not confirmed official careers/ATS URL"
+    }
+  ],
+  "skipped_ambiguous_overlaps": [
+    {
+      "json_company_name": "Fractal",
+      "candidate_existing_name": "Fractal Analytics",
+      "reason": "Fractal Analytics: Truncated name 'Fractal' paired with shared aggregate bit.ly URL"
+    },
+    {
+      "json_company_name": "Hotstar",
+      "candidate_existing_name": "JioStar",
+      "reason": "JioStar: Historical 'Hotstar' entity vs merged 'JioStar' with unresolved bit.ly shortener"
+    },
+    {
+      "json_company_name": "OLA Cabs",
+      "candidate_existing_name": "Ola Electric",
+      "reason": "Ola Electric: Distinct Ola entity ('OLA Cabs' vs 'Ola Electric') with unresolved lnkd.in shortener"
+    },
+    {
+      "json_company_name": "Walmart",
+      "candidate_existing_name": "Walmart Global Tech",
+      "reason": "Walmart Global Tech: Parent entity 'Walmart' vs India GCC 'Walmart Global Tech' paired with shared aggregate bit.ly URL"
+    }
+  ],
+  "persisted_snapshot_before": {
+    "stats": {
+      "total_companies": 241,
+      "pending": 236,
+      "in_progress": 0,
+      "verified": 3,
+      "partially_verified": 2,
+      "failed": 0,
+      "needs_manual_review": 0,
+      "careers_verified": 5,
+      "ats_identified": 3,
+      "internship_yes": 1
+    },
+    "persisted_ats_distribution": {
+      "Unknown": 238,
+      "Oracle": 1,
+      "Other": 1,
+      "iCIMS": 1
+    },
+    "evidence_records_total": 97,
+    "evidence_records_applied": 17,
+    "evidence_records_rejected": 55,
+    "audit_log_count": 20
+  },
+  "persisted_snapshot_after": {
+    "stats": {
+      "total_companies": 241,
+      "pending": 236,
+      "in_progress": 0,
+      "verified": 3,
+      "partially_verified": 2,
+      "failed": 0,
+      "needs_manual_review": 0,
+      "careers_verified": 5,
+      "ats_identified": 3,
+      "internship_yes": 1
+    },
+    "persisted_ats_distribution": {
+      "Unknown": 238,
+      "Oracle": 1,
+      "Other": 1,
+      "iCIMS": 1
+    },
+    "evidence_records_total": 97,
+    "evidence_records_applied": 17,
+    "evidence_records_rejected": 55,
+    "audit_log_count": 20
+  },
+  "database_unchanged": true,
+  "sqlite_integrity": {
+    "integrity_check": [
+      "ok"
+    ],
+    "integrity_ok": true,
+    "foreign_key_violations": 0,
+    "duplicate_company_names": 0,
+    "duplicate_websites": 0,
+    "passed": true
+  },
+  "previous_audit_comparison": {
+    "previous_audit_file": "C:\\Users\\shafe\\Desktop\\Projects\\Intern_Tracker\\reports\\company_validation_full_20261210_100739.json",
+    "previous_dryrun_persisted": false,
+    "previous_dryrun_status_counts": {},
+    "matched_company_comparisons": [
+      {
+        "company_name": "Amazon (AWS)",
+        "prev_dryrun_status": "NEEDS_MANUAL_REVIEW",
+        "prev_dryrun_careers": null,
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "NEEDS_MANUAL_REVIEW",
+        "current_careers": null,
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "Apple",
+        "prev_dryrun_status": "PARTIALLY_VERIFIED",
+        "prev_dryrun_careers": "https://www.apple.com/careers/us/",
+        "prev_dryrun_ats": "Other",
+        "current_status": "PARTIALLY_VERIFIED",
+        "current_careers": "https://www.apple.com/careers/us/",
+        "current_ats": "Other"
+      },
+      {
+        "company_name": "Cisco",
+        "prev_dryrun_status": "NEEDS_MANUAL_REVIEW",
+        "prev_dryrun_careers": null,
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "NEEDS_MANUAL_REVIEW",
+        "current_careers": null,
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "Dell",
+        "prev_dryrun_status": "NEEDS_MANUAL_REVIEW",
+        "prev_dryrun_careers": null,
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "NEEDS_MANUAL_REVIEW",
+        "current_careers": null,
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "Gameskraft",
+        "prev_dryrun_status": "FAILED",
+        "prev_dryrun_careers": null,
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "FAILED",
+        "current_careers": null,
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "Google",
+        "prev_dryrun_status": "PARTIALLY_VERIFIED",
+        "prev_dryrun_careers": "https://www.google.com/about/careers/applications/",
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "PARTIALLY_VERIFIED",
+        "current_careers": "https://www.google.com/about/careers/applications/",
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "IDfy",
+        "prev_dryrun_status": "PARTIALLY_VERIFIED",
+        "prev_dryrun_careers": "https://www.idfy.com/careers/",
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "PARTIALLY_VERIFIED",
+        "current_careers": "https://www.idfy.com/careers/",
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "Innovaccer",
+        "prev_dryrun_status": "PARTIALLY_VERIFIED",
+        "prev_dryrun_careers": "https://innovaccer.com/careers",
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "PARTIALLY_VERIFIED",
+        "current_careers": "https://innovaccer.com/careers",
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "Intel",
+        "prev_dryrun_status": "VERIFIED",
+        "prev_dryrun_careers": "https://www.intel.com/content/www/us/en/jobs/life-at-intel.html",
+        "prev_dryrun_ats": "Workday",
+        "current_status": "VERIFIED",
+        "current_careers": "https://www.intel.com/content/www/us/en/jobs/life-at-intel.html",
+        "current_ats": "Workday"
+      },
+      {
+        "company_name": "JPMorgan Chase",
+        "prev_dryrun_status": "VERIFIED",
+        "prev_dryrun_careers": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs",
+        "prev_dryrun_ats": "Oracle",
+        "current_status": "VERIFIED",
+        "current_careers": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs",
+        "current_ats": "Oracle"
+      },
+      {
+        "company_name": "Jupiter",
+        "prev_dryrun_status": "VERIFIED",
+        "prev_dryrun_careers": "https://jupiter.money/careers/",
+        "prev_dryrun_ats": "Other",
+        "current_status": "VERIFIED",
+        "current_careers": "https://jupiter.money/careers/",
+        "current_ats": "Other"
+      },
+      {
+        "company_name": "Microsoft",
+        "prev_dryrun_status": "PARTIALLY_VERIFIED",
+        "prev_dryrun_careers": "https://careers.microsoft.com/v2/global/en/home.html",
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "PARTIALLY_VERIFIED",
+        "current_careers": "https://careers.microsoft.com/v2/global/en/home.html",
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "Morgan Stanley",
+        "prev_dryrun_status": "FAILED",
+        "prev_dryrun_careers": null,
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "FAILED",
+        "current_careers": null,
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "Niramai",
+        "prev_dryrun_status": "PARTIALLY_VERIFIED",
+        "prev_dryrun_careers": "https://niramai.com/careers/",
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "PARTIALLY_VERIFIED",
+        "current_careers": "https://niramai.com/careers/",
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "NVIDIA",
+        "prev_dryrun_status": "VERIFIED",
+        "prev_dryrun_careers": "https://www.nvidia.com/en-in/about-nvidia/careers/",
+        "prev_dryrun_ats": "Workday",
+        "current_status": "VERIFIED",
+        "current_careers": "https://www.nvidia.com/en-in/about-nvidia/careers/",
+        "current_ats": "Workday"
+      },
+      {
+        "company_name": "Oracle",
+        "prev_dryrun_status": "NEEDS_MANUAL_REVIEW",
+        "prev_dryrun_careers": null,
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "NEEDS_MANUAL_REVIEW",
+        "current_careers": null,
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "PayPal",
+        "prev_dryrun_status": "NEEDS_MANUAL_REVIEW",
+        "prev_dryrun_careers": null,
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "NEEDS_MANUAL_REVIEW",
+        "current_careers": null,
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "Paytm",
+        "prev_dryrun_status": "VERIFIED",
+        "prev_dryrun_careers": "https://paytm.com/careers/",
+        "prev_dryrun_ats": "Lever",
+        "current_status": "VERIFIED",
+        "current_careers": "https://paytm.com/careers/",
+        "current_ats": "Lever"
+      },
+      {
+        "company_name": "Postman",
+        "prev_dryrun_status": "VERIFIED",
+        "prev_dryrun_careers": "https://www.postman.com/company/careers/",
+        "prev_dryrun_ats": "Workday",
+        "current_status": "VERIFIED",
+        "current_careers": "https://www.postman.com/company/careers/",
+        "current_ats": "Workday"
+      },
+      {
+        "company_name": "Qualcomm",
+        "prev_dryrun_status": "NEEDS_MANUAL_REVIEW",
+        "prev_dryrun_careers": null,
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "VERIFIED",
+        "current_careers": "https://qualcomm.wd5.myworkdayjobs.com/en-US/External",
+        "current_ats": "Workday"
+      },
+      {
+        "company_name": "Swiggy",
+        "prev_dryrun_status": "NEEDS_MANUAL_REVIEW",
+        "prev_dryrun_careers": null,
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "NEEDS_MANUAL_REVIEW",
+        "current_careers": null,
+        "current_ats": "Unknown"
+      },
+      {
+        "company_name": "Zoho",
+        "prev_dryrun_status": "PARTIALLY_VERIFIED",
+        "prev_dryrun_careers": "https://www.zoho.com/careers/",
+        "prev_dryrun_ats": "Unknown",
+        "current_status": "PARTIALLY_VERIFIED",
+        "current_careers": "https://www.zoho.com/careers/",
+        "current_ats": "Unknown"
+      }
+    ]
+  }
+}

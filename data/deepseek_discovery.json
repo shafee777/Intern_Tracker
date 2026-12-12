@@ -1,0 +1,572 @@
+{
+  "extraction_metadata": {
+    "source_file": "result.json",
+    "source_channel": "Jobs | Internships | Placement | Interviews",
+    "input_truncated": true,
+    "input_truncation_note": "Provided content ends mid-message id 109; only 98 visible message objects were processed.",
+    "total_messages_visible": 98,
+    "relevant_messages": 79,
+    "ignored_messages": 19,
+    "unique_companies": 92,
+    "unique_normalized_application_urls": 81,
+    "company_url_mappings": 92,
+    "duplicate_company_names_collapsed": 7,
+    "exact_duplicate_url_mappings_removed": 1,
+    "records_needing_review": 59
+  },
+  "companies": [
+    {
+      "company_name": "Accenture",
+      "applications": [
+        {"application_url_original": "https://www.accenture.com/in-en/careers/jobdetails?src=LINKEDINJP&id=149184_india_1", "application_url_normalized": "https://www.accenture.com/in-en/careers/jobdetails?src=LINKEDINJP&id=149184_india_1", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 31, "posted_at": "2020-08-01T20:02:47", "needs_review": false, "review_reason": null},
+        {"application_url_original": "https://www.accenture.com/in-en/careers/jobdetails?id=249274_india_1&title=Machine+Learning+Application+Developer", "application_url_normalized": "https://www.accenture.com/in-en/careers/jobdetails?id=249274_india_1&title=Machine+Learning+Application+Developer", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 99, "posted_at": "2020-10-10T12:46:09", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Adidas",
+      "applications": [
+        {"application_url_original": "https://jobs.adidas-group.com/adidas/job/Sr-Specialist-Digital-Analytics/622800101/?rx_campaign=indeed0&rx_group=116170&rx_job=622800101&rx_r=none&rx_source=Indeed&rx_ts=20201005T034917Z&rx_viewer=4b4bcde506d211ebafc3df829baf6241c420e3cb638c456b99c2c0fb3fd096b5", "application_url_normalized": "https://jobs.adidas-group.com/adidas/job/Sr-Specialist-Digital-Analytics/622800101/?rx_campaign=indeed0&rx_group=116170&rx_job=622800101&rx_r=none&rx_source=Indeed&rx_ts=20201005T034917Z&rx_viewer=4b4bcde506d211ebafc3df829baf6241c420e3cb638c456b99c2c0fb3fd096b5", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 96, "posted_at": "2020-10-05T20:04:37", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Altair",
+      "applications": [
+        {"application_url_original": "https://chu.tbe.taleo.net/chu01/ats/careers/v2/viewRequisition?org=ALTAENGI&cws=39&rid=38063&", "application_url_normalized": "https://chu.tbe.taleo.net/chu01/ats/careers/v2/viewRequisition?org=ALTAENGI&cws=39&rid=38063&", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 74, "posted_at": "2020-09-08T12:53:13", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Amazon",
+      "applications": [
+        {"application_url_original": "https://www.amazon.jobs/en/jobs/1239864/cloud-support-associate", "application_url_normalized": "https://www.amazon.jobs/en/jobs/1239864/cloud-support-associate", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 107, "posted_at": "2020-10-19T13:39:13", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Apple",
+      "applications": [
+        {"application_url_original": "https://jobs.apple.com/en-us/details/200168113/software-development-engineer", "application_url_normalized": "https://jobs.apple.com/en-us/details/200168113/software-development-engineer", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 59, "posted_at": "2020-08-18T18:37:37", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Apparel Group",
+      "applications": [
+        {"application_url_original": null, "application_url_normalized": null, "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 72, "posted_at": "2020-09-06T20:27:29", "needs_review": true, "review_reason": "Email-only application; no application URL"}
+      ]
+    },
+    {
+      "company_name": "Aptiv",
+      "applications": [
+        {"application_url_original": "https://www.aptiv.com/careers/posting/machine-learning-engineer-j000595908", "application_url_normalized": "https://www.aptiv.com/careers/posting/machine-learning-engineer-j000595908", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 78, "posted_at": "2020-09-16T10:06:44", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Atom",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Automattic",
+      "applications": [
+        {"application_url_original": "https://j.mp/39QCtuQ", "application_url_normalized": "https://j.mp/39QCtuQ", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 34, "posted_at": "2020-08-04T07:52:20", "needs_review": true, "review_reason": "Shortened URL; destination not resolved"}
+      ]
+    },
+    {
+      "company_name": "Ayn Infotech",
+      "applications": [
+        {"application_url_original": null, "application_url_normalized": null, "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 64, "posted_at": "2020-08-23T00:31:13", "needs_review": true, "review_reason": "Company inferred from email domain; email-only application; no URL"}
+      ]
+    },
+    {
+      "company_name": "Bank of India",
+      "applications": [
+        {"application_url_original": "http://www.freejobalert.com/bank-of-india-recruitment/15141/", "application_url_normalized": "http://www.freejobalert.com/bank-of-india-recruitment/15141/", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 36, "posted_at": "2020-08-04T08:01:32", "needs_review": true, "review_reason": "Third-party aggregator, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "BigTapp",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Capgemini",
+      "applications": [
+        {"application_url_original": "https://www.capgemini.com/in-en/jobs/data-science-4-to-6-years-bengaluru-pune/", "application_url_normalized": "https://www.capgemini.com/in-en/jobs/data-science-4-to-6-years-bengaluru-pune/", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 77, "posted_at": "2020-09-13T12:24:29", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Caterpillar",
+      "applications": [
+        {"application_url_original": "https://caterpillarcareers.ttcportals.com/jobs/5480695-data-scientist-ii-slash-iii?tm_job=200003FI&tm_event=view&tm_company=2539&bid=326&src=JB-11460", "application_url_normalized": "https://caterpillarcareers.ttcportals.com/jobs/5480695-data-scientist-ii-slash-iii?tm_job=200003FI&tm_event=view&tm_company=2539&bid=326&src=JB-11460", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 62, "posted_at": "2020-08-19T09:57:06", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "CDFD",
+      "applications": [
+        {"application_url_original": "https://bit.ly/31IWi3C", "application_url_normalized": "https://bit.ly/31IWi3C", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 48, "posted_at": "2020-08-13T11:55:14", "needs_review": true, "review_reason": "Shortened URL; destination not resolved"}
+      ]
+    },
+    {
+      "company_name": "Celebal",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Cisco",
+      "applications": [
+        {"application_url_original": "https://craydesi.com/cisco-is-hiring-business-analyst-job/", "application_url_normalized": "https://craydesi.com/cisco-is-hiring-business-analyst-job/", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 44, "posted_at": "2020-08-07T12:28:43", "needs_review": true, "review_reason": "Third-party aggregator, not confirmed official careers/ATS URL"},
+        {"application_url_original": "https://jobs.cisco.com/jobs/ProjectDetail/AppD-Software-Engineer-Test-I-Intern-India-UHR/1295499", "application_url_normalized": "https://jobs.cisco.com/jobs/ProjectDetail/AppD-Software-Engineer-Test-I-Intern-India-UHR/1295499", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 74, "posted_at": "2020-09-08T12:53:13", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Cognizant",
+      "applications": [
+        {"application_url_original": "https://careers.cognizant.com/global/en/job/000397140610/Programmer-Analyst-Trainee", "application_url_normalized": "https://careers.cognizant.com/global/en/job/000397140610/Programmer-Analyst-Trainee", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 104, "posted_at": "2020-10-17T01:58:37", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Dare2Compete",
+      "applications": [
+        {"application_url_original": "https://craydesi.com/dare2compete-is-hiring-content-writing-internship/", "application_url_normalized": "https://craydesi.com/dare2compete-is-hiring-content-writing-internship/", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 39, "posted_at": "2020-08-04T21:31:58", "needs_review": true, "review_reason": "Third-party aggregator, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Dell",
+      "applications": [
+        {"application_url_original": "https://jobs.dell.com/job/-/-/375/16557488", "application_url_normalized": "https://jobs.dell.com/job/-/-/375/16557488", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 57, "posted_at": "2020-08-18T12:50:33", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Delta X Automotive",
+      "applications": [
+        {"application_url_original": "https://www.linkedin.com/jobs/view/1946856451", "application_url_normalized": "https://www.linkedin.com/jobs/view/1946856451", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 33, "posted_at": "2020-08-03T13:28:03", "needs_review": true, "review_reason": "LinkedIn job page, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Dolby Laboratories",
+      "applications": [
+        {"application_url_original": "https://www.linkedin.com/jobs/view/1911188719/", "application_url_normalized": "https://www.linkedin.com/jobs/view/1911188719", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 15, "posted_at": "2020-07-28T15:49:27", "needs_review": true, "review_reason": "LinkedIn job page, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Emtec",
+      "applications": [
+        {"application_url_original": "https://bit.ly/3fSQGJX", "application_url_normalized": "https://bit.ly/3fSQGJX", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 12, "posted_at": "2020-07-27T13:50:12", "needs_review": true, "review_reason": "Shortened URL; destination not resolved"}
+      ]
+    },
+    {
+      "company_name": "EPI (Engineering Projects India Ltd)",
+      "applications": [
+        {"application_url_original": "http://feedproxy.google.com/~r/FreeEasyOnlineJobs/~3/AucDJJnnhrc/EPI-Engineering-Projects-India-Ltd.html", "application_url_normalized": "http://feedproxy.google.com/~r/FreeEasyOnlineJobs/~3/AucDJJnnhrc/EPI-Engineering-Projects-India-Ltd.html", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 40, "posted_at": "2020-08-04T21:35:46", "needs_review": true, "review_reason": "Feedproxy/aggregator URL, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "EZE Soft",
+      "applications": [
+        {"application_url_original": "https://ezesoft.wd1.myworkdayjobs.com/EzeSoftCareers/job/Hyderabad---Nanakramguda/Software-Developer_R0003595", "application_url_normalized": "https://ezesoft.wd1.myworkdayjobs.com/EzeSoftCareers/job/Hyderabad---Nanakramguda/Software-Developer_R0003595", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 85, "posted_at": "2020-09-24T12:33:43", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Fetch Rewards",
+      "applications": [
+        {"application_url_original": "https://www.linkedin.com/jobs/view/1938100984/", "application_url_normalized": "https://www.linkedin.com/jobs/view/1938100984", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 16, "posted_at": "2020-07-28T15:49:41", "needs_review": true, "review_reason": "LinkedIn job page, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Flexera",
+      "applications": [
+        {"application_url_original": "https://flexerasoftware.wd1.myworkdayjobs.com/en-US/FlexeraSoftware/job/Bangalore/Software-Engineer---Trainee_11099-1", "application_url_normalized": "https://flexerasoftware.wd1.myworkdayjobs.com/en-US/FlexeraSoftware/job/Bangalore/Software-Engineer---Trainee_11099-1", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 100, "posted_at": "2020-10-12T08:12:17", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Fractal",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Gameskraft",
+      "applications": [
+        {"application_url_original": "https://www.instahyre.com/job-57273-data-engineer-at-gameskraft-technologies-bangalore/", "application_url_normalized": "https://www.instahyre.com/job-57273-data-engineer-at-gameskraft-technologies-bangalore/", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 71, "posted_at": "2020-09-03T08:57:21", "needs_review": true, "review_reason": "Third-party job board, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Glimpse",
+      "applications": [
+        {"application_url_original": "https://docs.google.com/document/d/10L6GHzjVLhKlVCDPIr3BcIYy7gtmFEJ9wp9WhUhzg4Q/edit", "application_url_normalized": "https://docs.google.com/document/d/10L6GHzjVLhKlVCDPIr3BcIYy7gtmFEJ9wp9WhUhzg4Q/edit", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 18, "posted_at": "2020-07-28T15:51:34", "needs_review": true, "review_reason": "Google Doc application page; not official careers/ATS"}
+      ]
+    },
+    {
+      "company_name": "Globant",
+      "applications": [
+        {"application_url_original": null, "application_url_normalized": null, "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 105, "posted_at": "2020-10-17T15:28:46", "needs_review": true, "review_reason": "Email-only application; no application URL"}
+      ]
+    },
+    {
+      "company_name": "Google",
+      "applications": [
+        {"application_url_original": "https://careers.google.com/jobs/results/88346779726029510-software-engineering-intern-summer-2021/", "application_url_normalized": "https://careers.google.com/jobs/results/88346779726029510-software-engineering-intern-summer-2021", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 25, "posted_at": "2020-07-31T11:02:44", "needs_review": false, "review_reason": null},
+        {"application_url_original": "https://careers.google.com/jobs/results/75449425519878854-software-engineer-university-graduate-2021-start/", "application_url_normalized": "https://careers.google.com/jobs/results/75449425519878854-software-engineer-university-graduate-2021-start", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 74, "posted_at": "2020-09-08T12:53:13", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Grofers",
+      "applications": [
+        {"application_url_original": "https://www.linkedin.com/jobs/search/?f_C=3561164&geoId=92000000", "application_url_normalized": "https://www.linkedin.com/jobs/search/?f_C=3561164&geoId=92000000", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 106, "posted_at": "2020-10-18T13:57:00", "needs_review": true, "review_reason": "LinkedIn search URL, not a specific job/ATS application URL"}
+      ]
+    },
+    {
+      "company_name": "HCL",
+      "applications": [
+        {"application_url_original": "https://coursejoiner.com/onlinejob/hcl-hiring-15000-freshers-in-india-campus-in-this-lockdown-period/", "application_url_normalized": "https://coursejoiner.com/onlinejob/hcl-hiring-15000-freshers-in-india-campus-in-this-lockdown-period/", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 23, "posted_at": "2020-07-30T15:02:14", "needs_review": true, "review_reason": "Third-party aggregator, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Hitachi",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Hitachi Vantara",
+      "applications": [
+        {"application_url_original": "https://www.hitachivantara.com/en-us/company/careers/job-details.html?gh_src=ef275ae12#jobid=4808897002", "application_url_normalized": "https://www.hitachivantara.com/en-us/company/careers/job-details.html?gh_src=ef275ae12#jobid=4808897002", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 63, "posted_at": "2020-08-19T09:57:26", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Hotstar",
+      "applications": [
+        {"application_url_original": "https://bit.ly/33JOm34", "application_url_normalized": "https://bit.ly/33JOm34", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 81, "posted_at": "2020-09-18T18:39:10", "needs_review": true, "review_reason": "Shortened URL; destination not resolved"}
+      ]
+    },
+    {
+      "company_name": "HP",
+      "applications": [
+        {"application_url_original": "https://bit.ly/35KUfxR", "application_url_normalized": "https://bit.ly/35KUfxR", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 37, "posted_at": "2020-08-04T15:22:37", "needs_review": true, "review_reason": "Shortened URL; destination not resolved"}
+      ]
+    },
+    {
+      "company_name": "HP Labs",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "IBM",
+      "applications": [
+        {"application_url_original": "https://careers.ibm.com/ShowJob/Id/937917/Data-Engineer/?lang=en", "application_url_normalized": "https://careers.ibm.com/ShowJob/Id/937917/Data-Engineer/?lang=en", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 2, "posted_at": "2020-07-25T21:51:16", "needs_review": false, "review_reason": null},
+        {"application_url_original": "https://edubard.in/full/ibm-summer-internship-2021-data-science", "application_url_normalized": "https://edubard.in/full/ibm-summer-internship-2021-data-science", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 52, "posted_at": "2020-08-14T13:45:01", "needs_review": true, "review_reason": "Third-party aggregator, not confirmed official careers/ATS URL"},
+        {"application_url_original": "https://careers.ibm.com/ShowJob/Id/998999/Intern#?lang=en", "application_url_normalized": "https://careers.ibm.com/ShowJob/Id/998999/Intern#?lang=en", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 103, "posted_at": "2020-10-16T17:53:04", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "IDfy",
+      "applications": [
+        {"application_url_original": "https://jobs.klimb.io/IDfy/5f68f30463921c0c57d8c10a?department=technology&source=careers", "application_url_normalized": "https://jobs.klimb.io/IDfy/5f68f30463921c0c57d8c10a?department=technology&source=careers", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 91, "posted_at": "2020-09-30T10:25:55", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "IHS Markit",
+      "applications": [
+        {"application_url_original": "https://www.firstnaukri.com/careers/customised/landingpage/ihs-markit/15102020/index.html", "application_url_normalized": "https://www.firstnaukri.com/careers/customised/landingpage/ihs-markit/15102020/index.html", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 108, "posted_at": "2020-10-19T15:55:34", "needs_review": true, "review_reason": "Third-party job board, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Incedo",
+      "applications": [
+        {"application_url_original": null, "application_url_normalized": null, "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 84, "posted_at": "2020-09-24T09:13:13", "needs_review": true, "review_reason": "Email-only application; no application URL"}
+      ]
+    },
+    {
+      "company_name": "IndiaMart",
+      "applications": [
+        {"application_url_original": "https://www.naukri.com/job-listings-Associate-Software-Programmer-Engineer-IndiaMART-InterMESH-Ltd-Noida-0-to-1-years-290820000841", "application_url_normalized": "https://www.naukri.com/job-listings-Associate-Software-Programmer-Engineer-IndiaMART-InterMESH-Ltd-Noida-0-to-1-years-290820000841", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 102, "posted_at": "2020-10-16T17:52:15", "needs_review": true, "review_reason": "Third-party job board, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Indian Institute of Technology, Bombay",
+      "applications": [
+        {"application_url_original": "https://www.linkedin.com/jobs/view/1951280757", "application_url_normalized": "https://www.linkedin.com/jobs/view/1951280757", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 13, "posted_at": "2020-07-27T19:51:40", "needs_review": true, "review_reason": "LinkedIn job page, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Infilect",
+      "applications": [
+        {"application_url_original": null, "application_url_normalized": null, "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 73, "posted_at": "2020-09-06T20:28:44", "needs_review": true, "review_reason": "Email-only application; no application URL"}
+      ]
+    },
+    {
+      "company_name": "Innovacer",
+      "applications": [
+        {"application_url_original": "https://www.innovaccer.com/careers/4914023002", "application_url_normalized": "https://www.innovaccer.com/careers/4914023002", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 101, "posted_at": "2020-10-12T17:26:43", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Intel",
+      "applications": [
+        {"application_url_original": "https://jobs.intel.com/ShowJob/Id/2424387/Graduate%20Intern", "application_url_normalized": "https://jobs.intel.com/ShowJob/Id/2424387/Graduate%20Intern", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 65, "posted_at": "2020-08-25T11:49:51", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "JPMorgan",
+      "applications": [
+        {"application_url_original": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210033535", "application_url_normalized": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210033535", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 98, "posted_at": "2020-10-08T18:50:43", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Jupiter",
+      "applications": [
+        {"application_url_original": "https://jobs.lever.co/jupiter/82572ed8-7aa1-409c-b10b-949a68584b58", "application_url_normalized": "https://jobs.lever.co/jupiter/82572ed8-7aa1-409c-b10b-949a68584b58", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 88, "posted_at": "2020-09-29T11:36:28", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Larsen & Toubro Infotech",
+      "applications": [
+        {"application_url_original": "https://careers.lntinfotech.com/job/Big-Data-Developer/622232301/", "application_url_normalized": "https://careers.lntinfotech.com/job/Big-Data-Developer/622232301", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 92, "posted_at": "2020-09-30T10:26:35", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Litifer",
+      "applications": [
+        {"application_url_original": "https://angel.co/company/litifer/jobs", "application_url_normalized": "https://angel.co/company/litifer/jobs", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 8, "posted_at": "2020-07-26T15:56:59", "needs_review": true, "review_reason": "Company inferred from URL; link-only message"}
+      ]
+    },
+    {
+      "company_name": "Lumiq",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Lunchclub",
+      "applications": [
+        {"application_url_original": "https://jobs.lever.co/elliot/7a020245-2d72-4758-8ceb-85177f5f14ff", "application_url_normalized": "https://jobs.lever.co/elliot/7a020245-2d72-4758-8ceb-85177f5f14ff", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 18, "posted_at": "2020-07-28T15:51:34", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Marketscope",
+      "applications": [
+        {"application_url_original": null, "application_url_normalized": null, "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 83, "posted_at": "2020-09-20T11:29:02", "needs_review": true, "review_reason": "Company inferred from email domain; email-only application; no URL"}
+      ]
+    },
+    {
+      "company_name": "Microsoft",
+      "applications": [
+        {"application_url_original": "https://careers.microsoft.com/us/en/job/865262/Software-Engineering-Role", "application_url_normalized": "https://careers.microsoft.com/us/en/job/865262/Software-Engineering-Role", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 19, "posted_at": "2020-07-28T22:06:11", "needs_review": false, "review_reason": null},
+        {"application_url_original": "https://craydesi.com/microsoft-is-hiring-software-engineer-internship/", "application_url_normalized": "https://craydesi.com/microsoft-is-hiring-software-engineer-internship/", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 43, "posted_at": "2020-08-07T12:28:21", "needs_review": true, "review_reason": "Third-party aggregator, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Morgan Stanley",
+      "applications": [
+        {"application_url_original": "https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/xf-fa7f31d70538/candidate/so/pm/1/pl/1/opp/10102-2021-Technology-Full-Time-Analyst-Program-Mumbai-Bangalore/en-GB", "application_url_normalized": "https://morganstanley.tal.net/vx/lang-en-GB/mobile-0/brand-2/xf-fa7f31d70538/candidate/so/pm/1/pl/1/opp/10102-2021-Technology-Full-Time-Analyst-Program-Mumbai-Bangalore/en-GB", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 74, "posted_at": "2020-09-08T12:53:13", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Niramai",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "NIRD",
+      "applications": [
+        {"application_url_original": "http://www.freejobalert.com/nird-recruitment/60682/", "application_url_normalized": "http://www.freejobalert.com/nird-recruitment/60682/", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 46, "posted_at": "2020-08-08T21:34:09", "needs_review": true, "review_reason": "Third-party aggregator, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Nvidia",
+      "applications": [
+        {"application_url_original": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Finance-Data-Intern---Fall-2020_JR1932338-1?source=remotestudents", "application_url_normalized": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Finance-Data-Intern---Fall-2020_JR1932338-1?source=remotestudents", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 17, "posted_at": "2020-07-28T15:50:00", "needs_review": false, "review_reason": null},
+        {"application_url_original": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India---Bangalore/Intern_JR1932612-1", "application_url_normalized": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India---Bangalore/Intern_JR1932612-1", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 26, "posted_at": "2020-07-31T18:07:17", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "OLA Cabs",
+      "applications": [
+        {"application_url_original": "https://lnkd.in/ebZ8S34", "application_url_normalized": "https://lnkd.in/ebZ8S34", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 49, "posted_at": "2020-08-13T23:11:16", "needs_review": true, "review_reason": "Shortened URL; destination not resolved"}
+      ]
+    },
+    {
+      "company_name": "Oracle",
+      "applications": [
+        {"application_url_original": "https://oracle.taleo.net/careersection/2/jobdetail.ftl?job=20000193&tz=GMT-05:00&tzname=America/Chicago&src=JB-10145", "application_url_normalized": "https://oracle.taleo.net/careersection/2/jobdetail.ftl?job=20000193&tz=GMT-05:00&tzname=America/Chicago&src=JB-10145", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 66, "posted_at": "2020-08-27T17:44:34", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "PayPal",
+      "applications": [
+        {"application_url_original": "https://www.paypal.com/in/webapps/mpp/campus-challenge", "application_url_normalized": "https://www.paypal.com/in/webapps/mpp/campus-challenge", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 70, "posted_at": "2020-09-01T18:16:13", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Paytm",
+      "applications": [
+        {"application_url_original": "https://jobs.lever.co/paytm/44b96240-d12a-4e26-81d3-1f8e2eec49e1", "application_url_normalized": "https://jobs.lever.co/paytm/44b96240-d12a-4e26-81d3-1f8e2eec49e1", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 3, "posted_at": "2020-07-25T21:51:32", "needs_review": true, "review_reason": "Company inferred from URL; link-only message"}
+      ]
+    },
+    {
+      "company_name": "PCS Global",
+      "applications": [
+        {"application_url_original": null, "application_url_normalized": null, "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 90, "posted_at": "2020-09-29T11:41:09", "needs_review": true, "review_reason": "Email-only application; website link is not an application URL"}
+      ]
+    },
+    {
+      "company_name": "Pingzee Technologies",
+      "applications": [
+        {"application_url_original": "https://bit.ly/309rREi", "application_url_normalized": "https://bit.ly/309rREi", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 27, "posted_at": "2020-07-31T18:21:07", "needs_review": true, "review_reason": "Shortened URL; destination not resolved"}
+      ]
+    },
+    {
+      "company_name": "Postman",
+      "applications": [
+        {"application_url_original": "https://www.linkedin.com/jobs/view/2169950591", "application_url_normalized": "https://www.linkedin.com/jobs/view/2169950591", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 86, "posted_at": "2020-09-24T12:34:35", "needs_review": true, "review_reason": "LinkedIn job page, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Principal Global Services",
+      "applications": [
+        {"application_url_original": "https://www.elitmus.com/jobs/32718-principal-global-trainee-apprentice-software-pune?jobs_evaluation=1895", "application_url_normalized": "https://www.elitmus.com/jobs/32718-principal-global-trainee-apprentice-software-pune?jobs_evaluation=1895", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 74, "posted_at": "2020-09-08T12:53:13", "needs_review": true, "review_reason": "Third-party job board, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Property.com",
+      "applications": [
+        {"application_url_original": "https://propertyyy.com/internship/", "application_url_normalized": "https://propertyyy.com/internship", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 35, "posted_at": "2020-08-04T07:52:43", "needs_review": true, "review_reason": "Domain differs from company name; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Qualcomm",
+      "applications": [
+        {"application_url_original": "https://qualcomm.wd5.myworkdayjobs.com/en-US/External/job/Bangalore/Machine-Learning-Software-Engineer--0-2yrs-Exp-only-_3003628?Job_Application_ID=8a48e0ff2628819b456755d3a301fd8a", "application_url_normalized": "https://qualcomm.wd5.myworkdayjobs.com/en-US/External/job/Bangalore/Machine-Learning-Software-Engineer--0-2yrs-Exp-only-_3003628?Job_Application_ID=8a48e0ff2628819b456755d3a301fd8a", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 93, "posted_at": "2020-10-01T12:56:39", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "QuEST Global",
+      "applications": [
+        {"application_url_original": null, "application_url_normalized": null, "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 61, "posted_at": "2020-08-18T23:22:56", "needs_review": true, "review_reason": "Email-only application; no application URL"}
+      ]
+    },
+    {
+      "company_name": "Rasa",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Redhat",
+      "applications": [
+        {"application_url_original": "bit.ly/3cbjV9Y", "application_url_normalized": "https://bit.ly/3cbjV9Y", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 80, "posted_at": "2020-09-18T08:43:42", "needs_review": true, "review_reason": "Shortened URL; destination not resolved"}
+      ]
+    },
+    {
+      "company_name": "Remote Students",
+      "applications": [
+        {"application_url_original": "https://docs.google.com/forms/d/e/1FAIpQLSf49Nih8l2Y3l-1oxp6_1PgKGA8ZTSBg9nMRIbdhsxjdMtPCw/viewform", "application_url_normalized": "https://docs.google.com/forms/d/e/1FAIpQLSf49Nih8l2Y3l-1oxp6_1PgKGA8ZTSBg9nMRIbdhsxjdMtPCw/viewform", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 18, "posted_at": "2020-07-28T15:51:34", "needs_review": true, "review_reason": "Google Form application page; not official careers/ATS"}
+      ]
+    },
+    {
+      "company_name": "Robinhood",
+      "applications": [
+        {"application_url_original": "careers.robinhood.com/openings?gh_jid=2255039", "application_url_normalized": "https://careers.robinhood.com/openings?gh_jid=2255039", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 18, "posted_at": "2020-07-28T15:51:34", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Saarthi.ai",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Scaler",
+      "applications": [
+        {"application_url_original": "https://www.scaler.com/contest/scalerhiring?rcy=1&rce=7b43e58eaf12", "application_url_normalized": "https://www.scaler.com/contest/scalerhiring?rcy=1&rce=7b43e58eaf12", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 30, "posted_at": "2020-08-01T18:18:34", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "Silver Neuron",
+      "applications": [
+        {"application_url_original": "https://docs.google.com/forms/d/e/1FAIpQLScYXmr8gHyXVegQDzGqD4LwZuGFeOGO2oCasA2RqwHgrxHV0w/viewform", "application_url_normalized": "https://docs.google.com/forms/d/e/1FAIpQLScYXmr8gHyXVegQDzGqD4LwZuGFeOGO2oCasA2RqwHgrxHV0w/viewform", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 75, "posted_at": "2020-09-09T19:07:44", "needs_review": true, "review_reason": "Google Form application page; not official careers/ATS"}
+      ]
+    },
+    {
+      "company_name": "Skoruz Technologies",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Swiggy",
+      "applications": [
+        {"application_url_original": "https://jobs.lever.co/swiggy/ef799d6b-de60-489c-8e69-3b0436487393", "application_url_normalized": "https://jobs.lever.co/swiggy/ef799d6b-de60-489c-8e69-3b0436487393", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 97, "posted_at": "2020-10-08T18:47:15", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "TCS",
+      "applications": [
+        {"application_url_original": "https://nextstep.tcs.com/campus/", "application_url_normalized": "https://nextstep.tcs.com/campus", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 23, "posted_at": "2020-07-30T15:02:14", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "The Placet",
+      "applications": [
+        {"application_url_original": "https://www.linkedin.com/jobs/view/2175651530", "application_url_normalized": "https://www.linkedin.com/jobs/view/2175651530", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 87, "posted_at": "2020-09-29T11:35:24", "needs_review": true, "review_reason": "LinkedIn job page, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Timescale",
+      "applications": [
+        {"application_url_original": "https://j.mp/2Ce0K1M", "application_url_normalized": "https://j.mp/2Ce0K1M", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 47, "posted_at": "2020-08-08T21:36:04", "needs_review": true, "review_reason": "Shortened URL; destination not resolved"}
+      ]
+    },
+    {
+      "company_name": "Twimbit",
+      "applications": [
+        {"application_url_original": "https://geeksgod.com/twimbit-is-hiring-ml-data-science-intern/", "application_url_normalized": "https://geeksgod.com/twimbit-is-hiring-ml-data-science-intern/", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 28, "posted_at": "2020-07-31T18:21:32", "needs_review": true, "review_reason": "Third-party aggregator, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "UiPath",
+      "applications": [
+        {"application_url_original": "https://www.linkedin.com/jobs/view/1906716391/", "application_url_normalized": "https://www.linkedin.com/jobs/view/1906716391", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 18, "posted_at": "2020-07-28T15:51:34", "needs_review": true, "review_reason": "LinkedIn job page, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Vamstar",
+      "applications": [
+        {"application_url_original": "https://www.linkedin.com/jobs/view/2023665187", "application_url_normalized": "https://www.linkedin.com/jobs/view/2023665187", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 89, "posted_at": "2020-09-29T11:39:42", "needs_review": true, "review_reason": "LinkedIn job page, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Verkada",
+      "applications": [
+        {"application_url_original": "https://jobs.lever.co/verkada/f09d38f7-00d6-4c6f-96e5-29cf35a823b6", "application_url_normalized": "https://jobs.lever.co/verkada/f09d38f7-00d6-4c6f-96e5-29cf35a823b6", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 14, "posted_at": "2020-07-28T15:49:11", "needs_review": false, "review_reason": null}
+      ]
+    },
+    {
+      "company_name": "wagr",
+      "applications": [
+        {"application_url_original": "https://www.notion.so/withwagr/Freelance-Mobile-Designer-UI-UX-fbdf5e34b64c47e880fa1053c239f00b", "application_url_normalized": "https://www.notion.so/withwagr/Freelance-Mobile-Designer-UI-UX-fbdf5e34b64c47e880fa1053c239f00b", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 18, "posted_at": "2020-07-28T15:51:34", "needs_review": true, "review_reason": "Notion page application; not official careers/ATS"}
+      ]
+    },
+    {
+      "company_name": "Walmart",
+      "applications": [
+        {"application_url_original": "https://bit.ly/CLL_Active_Job_list", "application_url_normalized": "https://bit.ly/CLL_Active_Job_list", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 11, "posted_at": "2020-07-27T09:21:11", "needs_review": true, "review_reason": "Aggregate job-list URL shared by multiple companies; company-to-URL mapping uncertain"}
+      ]
+    },
+    {
+      "company_name": "Whitehat Jr",
+      "applications": [
+        {"application_url_original": "https://craydesi.com/whitehat-jr-is-hiring-marketing-internship/", "application_url_normalized": "https://craydesi.com/whitehat-jr-is-hiring-marketing-internship/", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 38, "posted_at": "2020-08-04T21:31:48", "needs_review": true, "review_reason": "Third-party aggregator, not confirmed official careers/ATS URL"}
+      ]
+    },
+    {
+      "company_name": "Zoho",
+      "applications": [
+        {"application_url_original": "https://careers.zohorecruit.com/recruit/WebFormServeServlet?rid=30c916b3b12bded1a52d8da31e50ca32fdfe10eb4e671f0b1cb0ef84a31cf3d8gidf62d65585721aed69c3d0236e3a70183", "application_url_normalized": "https://careers.zohorecruit.com/recruit/WebFormServeServlet?rid=30c916b3b12bded1a52d8da31e50ca32fdfe10eb4e671f0b1cb0ef84a31cf3d8gidf62d65585721aed69c3d0236e3a70183", "source_channel": "Jobs | Internships | Placement | Interviews", "source_message_id": 74, "posted_at": "2020-09-08T12:53:13", "needs_review": false, "review_reason": null}
+      ]
+    }
+  ]
+}

@@ -11,11 +11,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from intern_tracker.config import DATA_DIR, PROJECT_ROOT, get_settings
+from intern_tracker.config import DATA_DIR, DEFAULT_SQLITE_PATH, PROJECT_ROOT, get_settings
 from intern_tracker.db import create_db_engine, create_session_factory, init_database
 from intern_tracker.logging_config import configure_logging
 from intern_tracker.services import (
     CompanyEnrichmentService,
+    ManualVerificationItem,
+    apply_manual_verifications,
     generate_enrichment_report,
     run_full_validation_audit,
 )
@@ -91,6 +93,15 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Persist updates (ignored if --dry-run is set).",
     )
+
+    p_man = sub.add_parser(
+        "manual-verify",
+        help="Apply validated manual verification entries from a JSON file.",
+    )
+    p_man.add_argument("--input", type=Path, required=True, help="JSON list of ManualVerificationItem entries.")
+    p_man.add_argument("--database-url", default=None)
+    p_man.add_argument("--dry-run", action="store_true", help="Simulate without writing to DB (default).")
+    p_man.add_argument("--persist", action="store_true", help="Backup DB and persist manual verifications.")
 
     return parser
 
@@ -202,6 +213,22 @@ def main(argv: list[str] | None = None) -> int:
             "current_run_status_counts": rep["sections"]["E_current_run_status_counts"],
         }
         print(json.dumps(summary, indent=2))
+        return 0
+
+    if args.command == "manual-verify":
+        dry_run = True if args.dry_run or not args.persist else False
+        raw_items = json.loads(args.input.read_text(encoding="utf-8"))
+        items = [ManualVerificationItem(**row) for row in raw_items]
+        db_path = DEFAULT_SQLITE_PATH if settings.is_sqlite and args.database_url is None else None
+        if db_path is None and settings.is_sqlite and settings.database_url.startswith("sqlite:///"):
+            db_path = Path(settings.database_url.removeprefix("sqlite:///"))
+        res = apply_manual_verifications(
+            SessionFactory,
+            items,
+            dry_run=dry_run,
+            db_path_for_backup=db_path if not dry_run else None,
+        )
+        print(json.dumps(res, indent=2, default=str))
         return 0
 
     return 1
