@@ -1,0 +1,102 @@
+P0 | AgniKul Cosmos | https://agnikul.in/careers/
+P0 | Appsmith | https://www.appsmith.com/careers
+P0 | Barclays | https://search.jobs.barclays/
+P0 | Chargebee | https://jobs.chargebee.com/
+P0 | Confluent | https://www.ibm.com/careers/search?q=confluent
+P0 | EPAM Systems | https://careers.epam.com/en/jobs/india
+P0 | Elastic | https://jobs.elastic.co/jobs/country/india?size=n_20_n
+P0 | Everstage | https://www.everstage.com/careers
+P0 | FinBox | https://www.finbox.in/careers
+P0 | Hasura | https://promptql.io/careers
+P0 | Kissflow | https://careers.kissflow.com/
+P0 | M2P Fintech | https://careers.m2pfintech.com
+P0 | Maxim AI | https://www.getmaxim.ai/careers
+P0 | Rocket.new | https://www.rocket.new/careers
+P0 | Spendflo | https://www.spendflo.com/careers
+P0 | Thoughtworks | https://www.thoughtworks.com/careers
+P0 | Tredence | https://www.tredence.com/careers/greatest-of-ai
+P0 | TrueFoundry | https://www.truefoundry.com/careers
+P0 | UPS | https://www.jobs-ups.com/imea/en
+P0 | Virtusa | https://www.virtusa.com/careers
+P0 | Zoho | https://www.zoho.com/careers/
+P1 | Airbnb | https://careers.airbnb.com
+P1 | Amagi | https://www.amagi.com/careers
+P1 | Apparel Group | https://www.apparelgroup.in/careers/
+P1 | Aptiv | https://www.aptiv.com/en/jobs
+P1 | Atlan | https://atlan.com/careers/
+P1 | Bank of India | https://bankofindia.bank.in/
+P1 | Battery Smart | https://www.batterysmart.in/careers
+P1 | Bloomberg | https://www.bloomberg.com/company/careers/
+P1 | Bosch | https://www.bosch.in/careers/
+P1 | Capgemini | https://www.capgemini.com/careers/
+P1 | Cashfree Payments | https://www.cashfree.com/careers/
+P1 | Caterpillar | https://careers.caterpillar.com/
+P1 | Cognizant | https://careers.cognizant.com/india-en/
+P1 | Cohesity | https://www.cohesity.com/careers/
+P1 | Course5 Intelligence | https://www.c5i.ai/careers/
+P1 | Delhivery | https://www.delhivery.com/careers
+P1 | DeltaX | https://deltax.com/career/
+P1 | Dhruva Space | https://www.dhruvaspace.com/careers
+P1 | Dream11 | https://www.dreamsports.group/lifeatdreamsports
+P1 | Easebuzz | https://easebuzz.in/careers/
+P1 | Flipkart | https://www.flipkartcareers.com/
+P1 | Gameskraft | https://www.gameskraft.com/careers
+P1 | Glean | https://www.glean.com/careers
+P1 | Gnani.ai | https://www.gnani.ai/careers
+P1 | Graviton Research Capital | https://www.gravitontrading.com/careers
+P1 | Gupshup | https://www.gupshup.ai/careers
+P1 | HCL | https://www.hcltech.com/careers
+P1 | Hitachi Vantara | https://www.hitachivantara.com/en-us/company/careers
+P1 | Hyperswitch | https://hyperswitch.io/careers
+P1 | IBM | https://www.ibm.com/in-en/careers?lnk=hpii1in
+P1 | IDfy | https://www.idfy.com/careers/
+P1 | InMobi | https://www.inmobi.com/company/careers
+P1 | IndiaMart | https://careers.indiamart.com/
+P1 | Innovaccer | https://innovaccer.com/careers
+P1 | Jar | https://www.myjar.app/careers
+P1 | Jio Platforms | https://careers.jio.com/
+P1 | Juspay | https://juspay.io/careers
+P1 | Kore.ai | https://www.kore.ai/careers
+P1 | Leena AI | https://leena.ai/careers
+P1 | LinkedIn | https://www.linkedin.com/jobs/search
+P1 | Lowe's India | https://talent.lowes.com/in/en/home
+P1 | Magicpin | https://magicpin.in/careers
+P1 | MathCo (TheMathCompany) | https://mathco.com/careers/
+P1 | Morgan Stanley | https://www.morganstanley.com/careers
+P1 | Mu Sigma | https://www.mu-sigma.com/career/
+P1 | Nasdaq | https://www.nasdaq.com/about/careers
+P1 | Niramai | https://niramai.com/careers/
+P1 | Nutanix | https://careers.nutanix.com
+P1 | Observe.AI | https://www.observe.ai/careers
+P1 | Pine Labs | https://www.pinelabs.com/careers
+P1 | QuEST Global | https://careers.quest-global.com/global/en
+P1 | Quadeye | https://www.quadeye.com/jobs
+P1 | Qure.ai | https://jobs.qure.ai/
+P1 | Rippling | https://www.rippling.com/en-IN/careers
+P1 | Robinhood | https://careers.robinhood.com
+P1 | Rubrik | https://www.rubrik.com/company/careers
+P1 | SAP Labs | https://jobs.sap.com/
+P1 | ServiceNow | https://careers.servicenow.com/
+P1 | Setu | https://setu.co/careers
+P1 | ShareChat | https://sharechat.com/careers
+P1 | Skyroot Aerospace | https://www.skyroot.in/careers
+P1 | Slice | https://slice.bank.in/careers
+P1 | Snapmint | https://careers.snapmint.com/snapmint/
+P1 | Stripe | https://stripe.com/in/careers
+P1 | Swiggy | https://careers.swiggy.com/
+P1 | TCS | https://www.tcs.com/careers/india
+P1 | ThoughtSpot | https://www.thoughtspot.com/careers
+P1 | Tower Research Capital | https://www.tower-research.com/careers
+P1 | Uber | https://jobs.uber.com/
+P1 | Upstox | https://upstox.com/careers/
+P1 | Vamstar | https://vamstar.io/global-ai-careers/
+P1 | Wells Fargo | https://www.wellsfargojobs.com/
+P1 | Whatfix | https://whatfix.com/careers/
+P1 | Yellow.ai | https://yellow.ai/career/
+P1 | Zerodha | https://careers.zerodha.com
+P1 | Zeta | https://www.zeta.tech/in/careers/work-with-us?department=AllDepartments
+P1 | Zomato (Eternal) | https://www.eternal.com/careers/
+P1 | Zscaler | https://www.zscaler.com/careers
+P2 | Google | https://www.google.com/about/careers/applications/
+P2 | Meta (Facebook) | https://www.metacareers.com/teams/technology/ai/
+P2 | Microsoft | https://careers.microsoft.com/v2/global/en/home.html
