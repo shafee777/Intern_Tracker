@@ -1,0 +1,1952 @@
+[
+  {
+    "priority": "P0",
+    "company": "AgniKul Cosmos",
+    "current_ats": "Unknown",
+    "careers_url": "https://agnikul.in/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Appsmith",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.appsmith.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "BNP Paribas",
+    "current_ats": "Unknown",
+    "careers_url": "https://group.bnpparibas/en/careers/all-job-offers/india",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Coinbase",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.coinbase.com/en-in/careers/positions?location=remote+india",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "coinbase",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/coinbase",
+      "board_url": "https://boards.greenhouse.io/coinbase",
+      "job_count": 245,
+      "india_jobs": 6,
+      "name_seen": "Coinbase",
+      "sample_titles": [
+        "Acceleration Programs Intern",
+        "Accounting Intern",
+        "Analyst II, Treasury Operations"
+      ],
+      "sample_urls": [
+        "https://www.coinbase.com/careers/positions/8175363?gh_jid=8175363",
+        "https://www.coinbase.com/careers/positions/8173991?gh_jid=8173991"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Confluent",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.ibm.com/careers/search?q=confluent",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [
+      {
+        "provider": "Ashby",
+        "slug": "confluent",
+        "api_url": "https://api.ashbyhq.com/posting-api/job-board/confluent",
+        "board_url": "https://jobs.ashbyhq.com/confluent",
+        "job_count": 0,
+        "india_jobs": 0,
+        "name_seen": null,
+        "sample_titles": [],
+        "sample_urls": [],
+        "evidence": [
+          "slug_matches_company"
+        ],
+        "confidence": "REJECTED"
+      }
+    ],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Detect Technologies",
+    "current_ats": "Other",
+    "careers_url": "https://detecttechnologies.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "EPAM Systems",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.epam.com/en/jobs/india",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Elastic",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.elastic.co/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "elastic",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/elastic",
+      "board_url": "https://boards.greenhouse.io/elastic",
+      "job_count": 341,
+      "india_jobs": 11,
+      "name_seen": "Elastic",
+      "sample_titles": [
+        "Account Executive Public Sector",
+        "Analytics Engineer, HR Analytics",
+        "Area Vice President, SLED"
+      ],
+      "sample_urls": [
+        "https://jobs.elastic.co/jobs?gh_jid=7768040&gh_jid=7768040",
+        "https://jobs.elastic.co/jobs?gh_jid=8244449&gh_jid=8244449"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Everstage",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.everstage.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Facilio",
+    "current_ats": "Other",
+    "careers_url": "https://facilio.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Fidelity Investments",
+    "current_ats": "Unknown",
+    "careers_url": "https://jobs.fidelity.com/in/jobs/",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Ford",
+    "current_ats": "Other",
+    "careers_url": "https://www.careers.ford.com/en",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Kissflow",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.kissflow.com/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Lyzr",
+    "current_ats": "Other",
+    "careers_url": "https://careers.lyzr.ai/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Ashby",
+      "slug": "lyzr",
+      "api_url": "https://api.ashbyhq.com/posting-api/job-board/lyzr",
+      "board_url": "https://jobs.ashbyhq.com/lyzr",
+      "job_count": 23,
+      "india_jobs": 16,
+      "name_seen": null,
+      "sample_titles": [
+        "UI Designer",
+        "Enterprise Architect (Post Sales)",
+        "Finance Associate"
+      ],
+      "sample_urls": [
+        "https://jobs.ashbyhq.com/lyzr/f858661b-4c5a-4431-80e8-843b93fd9e92",
+        "https://jobs.ashbyhq.com/lyzr/d64d202e-5f6f-4d12-a3a6-570bc6b40faa"
+      ],
+      "evidence": [
+        "slug_matches_company"
+      ],
+      "confidence": "MEDIUM"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "M2P Fintech",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.m2pfintech.com",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Maxim AI",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.getmaxim.ai/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Neysa",
+    "current_ats": "Other",
+    "careers_url": "https://neysa.ai/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Oracle",
+    "current_ats": "Oracle",
+    "careers_url": "https://careers.oracle.com/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Predigle",
+    "current_ats": "Unknown",
+    "careers_url": "https://predigle.com/company/careers/job-search",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Rocket.new",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.rocket.new/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "SMBC",
+    "current_ats": "Other",
+    "careers_url": "https://www.smbcgroup.com/americas/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Simplismart",
+    "current_ats": "Other",
+    "careers_url": "https://jobs.pyjamahr.com/simplismart",
+    "page_status": 200,
+    "other_ats_hints": {
+      "PyjamaHR": "pyjamahr.com/simplismart"
+    },
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "SuperOps",
+    "current_ats": "Other",
+    "careers_url": "https://superops.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Thoughtworks",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.thoughtworks.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Ashby",
+      "slug": "thoughtworks",
+      "api_url": "https://api.ashbyhq.com/posting-api/job-board/thoughtworks",
+      "board_url": "https://jobs.ashbyhq.com/thoughtworks",
+      "job_count": 53,
+      "india_jobs": 0,
+      "name_seen": null,
+      "sample_titles": [
+        "Business Development Manager ",
+        "Graduate Developer (Associate)",
+        "Lead Business Analyst"
+      ],
+      "sample_urls": [
+        "https://jobs.ashbyhq.com/thoughtworks/8f564ed0-bc00-4f89-aad6-b012011cbadf",
+        "https://jobs.ashbyhq.com/thoughtworks/d15f06f2-0f05-4f31-8971-55f59f3da6b7"
+      ],
+      "evidence": [
+        "slug_matches_company"
+      ],
+      "confidence": "MEDIUM"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "TrueFoundry",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.truefoundry.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "truefoundry",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/truefoundry",
+      "board_url": "https://boards.greenhouse.io/truefoundry",
+      "job_count": 13,
+      "india_jobs": 4,
+      "name_seen": "TrueFoundry",
+      "sample_titles": [
+        " Account Executive (Focus on Enterprise Sales)",
+        "Account Executive (Focus on Enterprise Sales)",
+        "Account Executive (Focus on Enterprise Sales)"
+      ],
+      "sample_urls": [
+        "https://app.careerpuck.com/job-board/truefoundry/job/5475179008?gh_jid=5475179008",
+        "https://app.careerpuck.com/job-board/truefoundry/job/5069627008?gh_jid=5069627008"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "UPS",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.jobs-ups.com/imea/en",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P0",
+    "company": "Virtusa",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.virtusa.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "5C Network",
+    "current_ats": "Other",
+    "careers_url": "https://www.5cnetwork.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Adidas",
+    "current_ats": "Other",
+    "careers_url": "https://jobs.adidas-group.com/",
+    "page_status": 200,
+    "other_ats_hints": {
+      "SuccessFactors": "performancemanager5.successfactors.eu/verp/vmod_v1/ui/extlib/jquery_3.5.1/jquery.js"
+    },
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Airbnb",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.airbnb.com",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "airbnb",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/airbnb",
+      "board_url": "https://boards.greenhouse.io/airbnb",
+      "job_count": 178,
+      "india_jobs": 8,
+      "name_seen": "Airbnb",
+      "sample_titles": [
+        "Account Executive (Hotels)",
+        "AirCover Specialist, Claims Experience",
+        "Associate Legal Counsel, Japan"
+      ],
+      "sample_urls": [
+        "https://careers.airbnb.com/positions/8365363?gh_jid=8365363",
+        "https://careers.airbnb.com/positions/8345532?gh_jid=8345532"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Apparel Group",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.apparelgroup.in/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Aptiv",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.aptiv.com/en/jobs",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Ather Energy",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.atherenergy.com/",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Bank of India",
+    "current_ats": "Unknown",
+    "careers_url": "https://bankofindia.bank.in/",
+    "page_status": null,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "skipped: proprietary portal / non-careers URL",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Battery Smart",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.batterysmart.in/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Bloomberg",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.bloomberg.com/company/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Bosch",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.bosch.in/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Capgemini",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.capgemini.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Caterpillar",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.caterpillar.com/",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Cognizant",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.cognizant.com/india-en/",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Cohesity",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.cohesity.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Course5 Intelligence",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.c5i.ai/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "D. E. Shaw",
+    "current_ats": "Other",
+    "careers_url": "https://www.deshawindia.com/careers/career-development",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Databricks",
+    "current_ats": "Other",
+    "careers_url": "https://www.databricks.com/company/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "databricks",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/databricks",
+      "board_url": "https://boards.greenhouse.io/databricks",
+      "job_count": 801,
+      "india_jobs": 47,
+      "name_seen": "Databricks",
+      "sample_titles": [
+        "デリバリーソリューションアーキテクト",
+        "Account Executive ",
+        "Account Executive - Digital Native"
+      ],
+      "sample_urls": [
+        "https://databricks.com/company/careers/open-positions/job?gh_jid=8805655002",
+        "https://databricks.com/company/careers/open-positions/job?gh_jid=6918763002"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Decentro",
+    "current_ats": "Other",
+    "careers_url": "https://decentro.tech/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "DeltaX",
+    "current_ats": "Unknown",
+    "careers_url": "https://deltax.com/career/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Dhruva Space",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.dhruvaspace.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Dream11",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.dreamsports.group/lifeatdreamsports",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Gameskraft",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.gameskraft.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Gnani.ai",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.gnani.ai/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Goldman Sachs",
+    "current_ats": "Unknown",
+    "careers_url": "https://higher.gs.com/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Groww",
+    "current_ats": "Other",
+    "careers_url": "https://groww.in/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "groww",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/groww",
+      "board_url": "https://boards.greenhouse.io/groww",
+      "job_count": 11,
+      "india_jobs": 11,
+      "name_seen": "Groww",
+      "sample_titles": [
+        "Assistant Manager - Internal Audit",
+        "Associate - Influencer Marketing",
+        "Content - Intern"
+      ],
+      "sample_urls": [
+        "https://job-boards.eu.greenhouse.io/groww/jobs/4970739101",
+        "https://job-boards.eu.greenhouse.io/groww/jobs/5056757101"
+      ],
+      "evidence": [
+        "careers_page_reference",
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Gupshup",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.gupshup.ai/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "HighRadius",
+    "current_ats": "Other",
+    "careers_url": "https://www.highradius.com/about/career/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "highradius",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/highradius",
+      "board_url": "https://boards.greenhouse.io/highradius",
+      "job_count": 62,
+      "india_jobs": 34,
+      "name_seen": "HighRadius",
+      "sample_titles": [
+        "Account Executive - Enterprise Net-New",
+        "Account Manager",
+        "Account Manager - Mid-Market Expansion"
+      ],
+      "sample_urls": [
+        "https://www.highradius.com/about/careers-list/?gh_jid=6542907003",
+        "https://www.highradius.com/about/careers-list/?gh_jid=8070509003"
+      ],
+      "evidence": [
+        "careers_page_reference",
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Hitachi Vantara",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.hitachivantara.com/en-us/company/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "HyperVerge",
+    "current_ats": "Other",
+    "careers_url": "https://hyperverge.co/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Hyperswitch",
+    "current_ats": "Unknown",
+    "careers_url": "https://hyperswitch.io/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "IBM",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.ibm.com/in-en/careers?lnk=hpii1in",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "InMobi",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.inmobi.com/company/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "inmobi",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/inmobi",
+      "board_url": "https://boards.greenhouse.io/inmobi",
+      "job_count": 68,
+      "india_jobs": 38,
+      "name_seen": "InMobi ",
+      "sample_titles": [
+        "Account Manager - Microsoft Ads - Cairo - Egypt",
+        "AI Engineer",
+        "Applied Scientist III"
+      ],
+      "sample_urls": [
+        "https://job-boards.greenhouse.io/inmobi/jobs/7925318",
+        "https://job-boards.greenhouse.io/inmobi/jobs/8113314"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "IndiaMart",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.indiamart.com/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Intuit",
+    "current_ats": "Other",
+    "careers_url": "https://www.intuit.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Jio Platforms",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.jio.com/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Juspay",
+    "current_ats": "Unknown",
+    "careers_url": "https://juspay.io/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Larsen & Toubro Infotech",
+    "current_ats": "Other",
+    "careers_url": "https://www.ltm.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Leena AI",
+    "current_ats": "Unknown",
+    "careers_url": "https://leena.ai/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "LinkedIn",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.linkedin.com/jobs/search",
+    "page_status": null,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "skipped: proprietary portal / non-careers URL",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Magicpin",
+    "current_ats": "Unknown",
+    "careers_url": "https://magicpin.in/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "MathCo (TheMathCompany)",
+    "current_ats": "Unknown",
+    "careers_url": "https://mathco.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "MongoDB",
+    "current_ats": "Other",
+    "careers_url": "https://www.mongodb.com/company/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "mongodb",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/mongodb",
+      "board_url": "https://boards.greenhouse.io/mongodb",
+      "job_count": 450,
+      "india_jobs": 88,
+      "name_seen": "MongoDB",
+      "sample_titles": [
+        "2027 - AI and People Transformation Intern, NYC",
+        "2027 - Finance Intern, San Francisco",
+        "2027 - Software Engineering Intern, AMER"
+      ],
+      "sample_urls": [
+        "https://www.mongodb.com/careers/job/?gh_jid=8462940",
+        "https://www.mongodb.com/careers/job/?gh_jid=8462946"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Morgan Stanley",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.morganstanley.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Mu Sigma",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.mu-sigma.com/career/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Nasdaq",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.nasdaq.com/about/careers",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "nasdaq",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/nasdaq",
+      "board_url": "https://boards.greenhouse.io/nasdaq",
+      "job_count": 132,
+      "india_jobs": 15,
+      "name_seen": "Nasdaq",
+      "sample_titles": [
+        "Advisory Analyst",
+        "Analyst, Global Benefits Adminstration",
+        "Analyst - Sales Operations"
+      ],
+      "sample_urls": [
+        "https://job-boards.greenhouse.io/nasdaq/jobs/4536525009",
+        "https://job-boards.greenhouse.io/nasdaq/jobs/4536422009"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Niramai",
+    "current_ats": "Unknown",
+    "careers_url": "https://niramai.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Nutanix",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.nutanix.com",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Okta",
+    "current_ats": "Other",
+    "careers_url": "https://www.okta.com/company/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "okta",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/okta",
+      "board_url": "https://boards.greenhouse.io/okta",
+      "job_count": 337,
+      "india_jobs": 99,
+      "name_seen": "Okta",
+      "sample_titles": [
+        "AE, Okta & Auth0",
+        "AP & Expenses Projects Analyst",
+        "APJ Senior Sales Strategy & Operations Manager"
+      ],
+      "sample_urls": [
+        "https://www.okta.com/company/careers/job-listing/?gh_jid=7992071",
+        "https://www.okta.com/company/careers/job-listing/?gh_jid=7626222"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Ola Electric",
+    "current_ats": "Other",
+    "careers_url": "https://www.olaelectric.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "PhonePe",
+    "current_ats": "Other",
+    "careers_url": "https://www.phonepe.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Pine Labs",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.pinelabs.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "pine",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/pine",
+      "board_url": "https://boards.greenhouse.io/pine",
+      "job_count": 2,
+      "india_jobs": 0,
+      "name_seen": "Pine",
+      "sample_titles": [
+        "Licensed Real Estate Agent",
+        "Mortgage Specialist "
+      ],
+      "sample_urls": [
+        "https://job-boards.greenhouse.io/pine/jobs/5385175008",
+        "https://job-boards.greenhouse.io/pine/jobs/5013740008"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "QuEST Global",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.quest-global.com/global/en",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Quadeye",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.quadeye.com/jobs",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Qure.ai",
+    "current_ats": "Unknown",
+    "careers_url": "https://jobs.qure.ai/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Rippling",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.rippling.com/en-IN/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Rubrik",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.rubrik.com/company/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [
+      {
+        "provider": "Greenhouse",
+        "slug": "rubrik",
+        "api_url": "https://boards-api.greenhouse.io/v1/boards/rubrik",
+        "board_url": "https://boards.greenhouse.io/rubrik",
+        "job_count": 227,
+        "india_jobs": 35,
+        "name_seen": "Rubrik Job Board",
+        "sample_titles": [
+          "Account Executive, Denmark  ",
+          "Account Executive, Finland   ",
+          "Account Executive - France"
+        ],
+        "sample_urls": [
+          "https://www.rubrik.com/company/careers/departments/job.8230703?gh_jid=8230703",
+          "https://www.rubrik.com/company/careers/departments/job.8230710?gh_jid=8230710"
+        ],
+        "evidence": [
+          "api_name_mismatch",
+          "slug_matches_company"
+        ],
+        "confidence": "REJECTED"
+      }
+    ],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "SAP Labs",
+    "current_ats": "Unknown",
+    "careers_url": "https://jobs.sap.com/",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Salesforce",
+    "current_ats": "Other",
+    "careers_url": "https://www.salesforce.com/company/careers/locations/india/?bc=DB",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Scaler",
+    "current_ats": "Other",
+    "careers_url": "https://www.scaler.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Ashby",
+      "slug": "scaler",
+      "api_url": "https://api.ashbyhq.com/posting-api/job-board/scaler",
+      "board_url": "https://jobs.ashbyhq.com/scaler",
+      "job_count": 3,
+      "india_jobs": 0,
+      "name_seen": null,
+      "sample_titles": [
+        "Data & Insights Intern (AMS) ",
+        "GTM Engineer ",
+        "General Manager, Scaler Energy"
+      ],
+      "sample_urls": [
+        "https://jobs.ashbyhq.com/scaler/3f15210d-61dd-4962-9eed-3ff7cbabc8ed",
+        "https://jobs.ashbyhq.com/scaler/d33178e8-116e-476f-b767-41f36b008287"
+      ],
+      "evidence": [
+        "slug_matches_company"
+      ],
+      "confidence": "MEDIUM"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "ServiceNow",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.servicenow.com/",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Siemens",
+    "current_ats": "Other",
+    "careers_url": "https://www.siemens.com/en-us/company/jobs/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Snapmint",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.snapmint.com/snapmint/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Stripe",
+    "current_ats": "Unknown",
+    "careers_url": "https://stripe.com/in/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "stripe",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/stripe",
+      "board_url": "https://boards.greenhouse.io/stripe",
+      "job_count": 731,
+      "india_jobs": 50,
+      "name_seen": "Stripe",
+      "sample_titles": [
+        "Account Executive, AI Sales",
+        "Account Executive, AI Sales",
+        "Account Executive, Amer Platform (Growth Velocity)"
+      ],
+      "sample_urls": [
+        "https://stripe.com/jobs/search?gh_jid=8332467",
+        "https://stripe.com/jobs/search?gh_jid=8138044"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Swiggy",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.swiggy.com/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Synopsys",
+    "current_ats": "Other",
+    "careers_url": "https://careers.synopsys.com",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "TCS",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.tcs.com/careers/india",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [
+      {
+        "provider": "Greenhouse",
+        "slug": "tcs",
+        "api_url": "https://boards-api.greenhouse.io/v1/boards/tcs",
+        "board_url": "https://boards.greenhouse.io/tcs",
+        "job_count": 97,
+        "india_jobs": 0,
+        "name_seen": "Thornbury Community Services",
+        "sample_titles": [
+          "Clinical Lead - Harrogate",
+          "Clinical Lead - Leeds",
+          "Clinical Lead - North Yorkshire"
+        ],
+        "sample_urls": [
+          "https://job-boards.greenhouse.io/tcs/jobs/7903366003",
+          "https://job-boards.greenhouse.io/tcs/jobs/7903367003"
+        ],
+        "evidence": [
+          "api_name_mismatch",
+          "slug_matches_company"
+        ],
+        "confidence": "REJECTED"
+      }
+    ],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "ThoughtSpot",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.thoughtspot.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Tower Research Capital",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.tower-research.com/careers",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "towerresearchcapital",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/towerresearchcapital",
+      "board_url": "https://boards.greenhouse.io/towerresearchcapital",
+      "job_count": 90,
+      "india_jobs": 11,
+      "name_seen": "Tower Research Capital",
+      "sample_titles": [
+        "Agentic System Developer",
+        "AI Enablement Lead",
+        "Analyst, Business Management"
+      ],
+      "sample_urls": [
+        "https://www.tower-research.com/open-positions/?gh_jid=7583213",
+        "https://www.tower-research.com/open-positions/?gh_jid=8249131"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "UBS",
+    "current_ats": "Other",
+    "careers_url": "https://www.ubs.com/global/en/careers/professional-careers.html",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Upstox",
+    "current_ats": "Unknown",
+    "careers_url": "https://upstox.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Vamstar",
+    "current_ats": "Unknown",
+    "careers_url": "https://vamstar.io/global-ai-careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Verloop.io",
+    "current_ats": "Other",
+    "careers_url": "https://jobs.pyjamahr.com/verloop",
+    "page_status": 200,
+    "other_ats_hints": {
+      "PyjamaHR": "pyjamahr.com/verloop"
+    },
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Wells Fargo",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.wellsfargojobs.com/",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Whatfix",
+    "current_ats": "Unknown",
+    "careers_url": "https://whatfix.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "WorldQuant",
+    "current_ats": "Other",
+    "careers_url": "https://www.worldquant.com/careers/",
+    "page_status": 403,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "worldquant",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/worldquant",
+      "board_url": "https://boards.greenhouse.io/worldquant",
+      "job_count": 80,
+      "india_jobs": 7,
+      "name_seen": "WorldQuant",
+      "sample_titles": [
+        "AI Engineer ",
+        "AI Scientist",
+        "AI Software Developer"
+      ],
+      "sample_urls": [
+        "https://job-boards.greenhouse.io/worldquant/jobs/4734410006",
+        "https://job-boards.greenhouse.io/worldquant/jobs/4687291006"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Wysa",
+    "current_ats": "Other",
+    "careers_url": "https://www.wysa.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Zerodha",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.zerodha.com",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Zomato (Eternal)",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.eternal.com/careers/",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Lever",
+      "slug": "eternal",
+      "api_url": "https://api.lever.co/v0/postings/eternal?mode=json",
+      "board_url": "https://jobs.lever.co/eternal",
+      "job_count": 4,
+      "india_jobs": 0,
+      "name_seen": null,
+      "sample_titles": [
+        "Performance Team - Open Interest - NYC",
+        "Performance Team - Open Interest - SF",
+        "Performance Technician - Open Interest - NYC"
+      ],
+      "sample_urls": [
+        "https://jobs.lever.co/eternal/69e24776-7d20-4051-a03f-51a41aad53fa",
+        "https://jobs.lever.co/eternal/7e299aed-d77b-4357-82dc-24e53917f920"
+      ],
+      "evidence": [
+        "slug_matches_company"
+      ],
+      "confidence": "MEDIUM"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P1",
+    "company": "Zscaler",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.zscaler.com/careers",
+    "page_status": 200,
+    "other_ats_hints": {},
+    "best": {
+      "provider": "Greenhouse",
+      "slug": "zscaler",
+      "api_url": "https://boards-api.greenhouse.io/v1/boards/zscaler",
+      "board_url": "https://boards.greenhouse.io/zscaler",
+      "job_count": 348,
+      "india_jobs": 84,
+      "name_seen": "Zscaler",
+      "sample_titles": [
+        "Account Executive",
+        "Account Executive - Commercial",
+        "Account Executive, Commercial"
+      ],
+      "sample_urls": [
+        "https://job-boards.greenhouse.io/zscaler/jobs/5280084007",
+        "https://job-boards.greenhouse.io/zscaler/jobs/5306738007"
+      ],
+      "evidence": [
+        "api_name_match",
+        "slug_matches_company"
+      ],
+      "confidence": "HIGH"
+    },
+    "other_candidates": [],
+    "rejected": [],
+    "note": "",
+    "error": null
+  },
+  {
+    "priority": "P2",
+    "company": "Amazon (AWS)",
+    "current_ats": "Other",
+    "careers_url": "https://www.amazon.jobs",
+    "page_status": null,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "skipped: proprietary portal / non-careers URL",
+    "error": null
+  },
+  {
+    "priority": "P2",
+    "company": "Apple",
+    "current_ats": "Other",
+    "careers_url": "https://www.apple.com/careers/us/",
+    "page_status": null,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "skipped: proprietary portal / non-careers URL",
+    "error": null
+  },
+  {
+    "priority": "P2",
+    "company": "Google",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.google.com/about/careers/applications/",
+    "page_status": null,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "skipped: proprietary portal / non-careers URL",
+    "error": null
+  },
+  {
+    "priority": "P2",
+    "company": "Meta (Facebook)",
+    "current_ats": "Unknown",
+    "careers_url": "https://www.metacareers.com/teams/technology/ai/",
+    "page_status": null,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "skipped: proprietary portal / non-careers URL",
+    "error": null
+  },
+  {
+    "priority": "P2",
+    "company": "Microsoft",
+    "current_ats": "Unknown",
+    "careers_url": "https://careers.microsoft.com/v2/global/en/home.html",
+    "page_status": null,
+    "other_ats_hints": {},
+    "best": null,
+    "other_candidates": [],
+    "rejected": [],
+    "note": "skipped: proprietary portal / non-careers URL",
+    "error": null
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "company_name": "Coinbase",
+    "careers_url": "https://www.coinbase.com/en-in/careers/positions?location=remote+india",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "coinbase",
+    "ats_board_url": "https://boards.greenhouse.io/coinbase",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/coinbase",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 245 open jobs, 6 India-located"
+  },
+  {
+    "company_name": "Elastic",
+    "careers_url": "https://www.elastic.co/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "elastic",
+    "ats_board_url": "https://boards.greenhouse.io/elastic",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/elastic",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 341 open jobs, 11 India-located"
+  },
+  {
+    "company_name": "TrueFoundry",
+    "careers_url": "https://www.truefoundry.com/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "truefoundry",
+    "ats_board_url": "https://boards.greenhouse.io/truefoundry",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/truefoundry",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 13 open jobs, 4 India-located"
+  },
+  {
+    "company_name": "Airbnb",
+    "careers_url": "https://careers.airbnb.com",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "airbnb",
+    "ats_board_url": "https://boards.greenhouse.io/airbnb",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/airbnb",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 178 open jobs, 8 India-located"
+  },
+  {
+    "company_name": "Databricks",
+    "careers_url": "https://www.databricks.com/company/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "databricks",
+    "ats_board_url": "https://boards.greenhouse.io/databricks",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/databricks",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 801 open jobs, 47 India-located"
+  },
+  {
+    "company_name": "Groww",
+    "careers_url": "https://groww.in/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "groww",
+    "ats_board_url": "https://boards.greenhouse.io/groww",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/groww",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (careers_page_reference, api_name_match, slug_matches_company); 11 open jobs, 11 India-located"
+  },
+  {
+    "company_name": "HighRadius",
+    "careers_url": "https://www.highradius.com/about/career/",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "highradius",
+    "ats_board_url": "https://boards.greenhouse.io/highradius",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/highradius",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (careers_page_reference, api_name_match, slug_matches_company); 62 open jobs, 34 India-located"
+  },
+  {
+    "company_name": "InMobi",
+    "careers_url": "https://www.inmobi.com/company/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "inmobi",
+    "ats_board_url": "https://boards.greenhouse.io/inmobi",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/inmobi",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 68 open jobs, 38 India-located"
+  },
+  {
+    "company_name": "MongoDB",
+    "careers_url": "https://www.mongodb.com/company/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "mongodb",
+    "ats_board_url": "https://boards.greenhouse.io/mongodb",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/mongodb",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 450 open jobs, 88 India-located"
+  },
+  {
+    "company_name": "Nasdaq",
+    "careers_url": "https://www.nasdaq.com/about/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "nasdaq",
+    "ats_board_url": "https://boards.greenhouse.io/nasdaq",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/nasdaq",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 132 open jobs, 15 India-located"
+  },
+  {
+    "company_name": "Okta",
+    "careers_url": "https://www.okta.com/company/careers/",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "okta",
+    "ats_board_url": "https://boards.greenhouse.io/okta",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/okta",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 337 open jobs, 99 India-located"
+  },
+  {
+    "company_name": "Pine Labs",
+    "careers_url": "https://www.pinelabs.com/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "pine",
+    "ats_board_url": "https://boards.greenhouse.io/pine",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/pine",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 2 open jobs, 0 India-located"
+  },
+  {
+    "company_name": "Stripe",
+    "careers_url": "https://stripe.com/in/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "stripe",
+    "ats_board_url": "https://boards.greenhouse.io/stripe",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/stripe",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 731 open jobs, 50 India-located"
+  },
+  {
+    "company_name": "Tower Research Capital",
+    "careers_url": "https://www.tower-research.com/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "towerresearchcapital",
+    "ats_board_url": "https://boards.greenhouse.io/towerresearchcapital",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/towerresearchcapital",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 90 open jobs, 11 India-located"
+  },
+  {
+    "company_name": "WorldQuant",
+    "careers_url": "https://www.worldquant.com/careers/",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "worldquant",
+    "ats_board_url": "https://boards.greenhouse.io/worldquant",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/worldquant",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 80 open jobs, 7 India-located"
+  },
+  {
+    "company_name": "Zscaler",
+    "careers_url": "https://www.zscaler.com/careers",
+    "ats_provider": "Greenhouse",
+    "ats_identifier": "zscaler",
+    "ats_board_url": "https://boards.greenhouse.io/zscaler",
+    "evidence_url": "https://boards-api.greenhouse.io/v1/boards/zscaler",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (api_name_match, slug_matches_company); 348 open jobs, 84 India-located"
+  }
+]

@@ -1,33 +1,33 @@
 # Company Verification & Enrichment Report
 
-Generated at: `2026-12-12T15:34:25.584885+00:00`
+Generated at: `2026-12-14T06:57:12.314504+00:00`
 
 ## 1. Enrichment Status Summary
 
 | Metric | Count |
 |---|---:|
 | Total companies in registry | 248 |
-| `VERIFIED` | 128 |
-| `PARTIALLY_VERIFIED` | 111 |
+| `VERIFIED` | 146 |
+| `PARTIALLY_VERIFIED` | 93 |
 | `FAILED` | 9 |
 | `NEEDS_MANUAL_REVIEW` | 0 |
 | `PENDING` | 0 |
 | `IN_PROGRESS` | 0 |
 | Verified careers URLs | 239 |
-| Identified ATS providers (non-Unknown) | 161 |
+| Identified ATS providers (non-Unknown) | 171 |
 | Confirmed `internship_eligible = 'Yes'` | 26 |
-| Provenance evidence records logged | 1146 (839 active applied, 63 superseded/rejected) |
+| Provenance evidence records logged | 1218 (891 active applied, 63 superseded/rejected) |
 
 ## 2. ATS Provider Distribution
 
 | ATS Provider | Count |
 |---|---:|
-| Unknown | 87 |
-| Other | 83 |
-| Workday | 34 |
-| Greenhouse | 12 |
+| Unknown | 77 |
+| Other | 76 |
+| Workday | 35 |
+| Greenhouse | 27 |
 | Oracle | 10 |
-| Ashby | 8 |
+| Ashby | 9 |
 | Lever | 6 |
 | iCIMS | 6 |
 | SmartRecruiters | 2 |
@@ -46,7 +46,7 @@ Generated at: `2026-12-12T15:34:25.584885+00:00`
 - **Chargebee** (P0) — careers: `https://jobs.chargebee.com/` | ATS: `SAP SuccessFactors`
 - **Cisco** (P0) — careers: `https://careers.cisco.com/global/en/home` | ATS: `Workday (Phenom frontend)`
 - **Citi** (P0) — careers: `https://jobs.citi.com/` | ATS: `Workday`
-- **Coinbase** (P0) — careers: `https://www.coinbase.com/en-in/careers/positions?location=remote+india` | ATS: `Unknown`
+- **Coinbase** (P0) — careers: `https://www.coinbase.com/en-in/careers/positions?location=remote+india` | ATS: `Greenhouse`
 - **Composio** (P0) — careers: `https://jobs.ashbyhq.com/composio` | ATS: `Ashby`
 - **Confluent** (P0) — careers: `https://www.ibm.com/careers/search?q=confluent` | ATS: `Unknown`
 - **CrowdStrike** (P0) — careers: `https://www.crowdstrike.com/en-us/careers/` | ATS: `Workday`
@@ -54,7 +54,7 @@ Generated at: `2026-12-12T15:34:25.584885+00:00`
 - **Detect Technologies** (P0) — careers: `https://detecttechnologies.com/careers` | ATS: `Custom careers platform`
 - **EPAM Systems** (P0) — careers: `https://careers.epam.com/en/jobs/india` | ATS: `Unknown`
 - **EXL Analytics** (P0) — careers: `https://www.exlservice.com/careers` | ATS: `Oracle Recruiting`
-- **Elastic** (P0) — careers: `https://www.elastic.co/careers` | ATS: `Unknown`
+- **Elastic** (P0) — careers: `https://www.elastic.co/careers` | ATS: `Greenhouse`
 - **Emergent** (P0) — careers: `https://job-boards.greenhouse.io/emergentlabsinc` | ATS: `Greenhouse`
 - **Everstage** (P0) — careers: `https://www.everstage.com/careers` | ATS: `Unknown`
 - **Facilio** (P0) — careers: `https://facilio.com/careers/` | ATS: `Custom careers platform`
@@ -66,7 +66,7 @@ Generated at: `2026-12-12T15:34:25.584885+00:00`
 - **Hasura** (P0) — careers: `https://promptql.io/careers` | ATS: `Gem`
 - **Kissflow** (P0) — careers: `https://careers.kissflow.com/` | ATS: `Unknown`
 - **LatentView Analytics** (P0) — careers: `https://www.latentview.com/career/` | ATS: `Darwinbox`
-- **Lyzr** (P0) — careers: `https://careers.lyzr.ai/` | ATS: `Custom careers platform`
+- **Lyzr** (P0) — careers: `https://careers.lyzr.ai/` | ATS: `Ashby`
 - **M2P Fintech** (P0) — careers: `https://careers.m2pfintech.com` | ATS: `Unknown`
 - **Mad Street Den** (P0) — careers: `https://www.madstreetden.com/careers/` | ATS: `Darwinbox`
 - **Maxim AI** (P0) — careers: `https://www.getmaxim.ai/careers` | ATS: `Unknown`

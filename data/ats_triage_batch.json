@@ -1,0 +1,11 @@
+[
+  {
+    "company_name": "Lyzr",
+    "careers_url": "https://careers.lyzr.ai/",
+    "ats_provider": "Ashby",
+    "ats_identifier": "lyzr",
+    "ats_board_url": "https://jobs.ashbyhq.com/lyzr",
+    "evidence_url": "https://api.ashbyhq.com/posting-api/job-board/lyzr",
+    "evidence_note": "Live API probe 2026-12-14: HIGH (careers_page_reference, slug_matches_company); 23 open jobs, 16 India-located"
+  }
+]
