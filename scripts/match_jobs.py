@@ -39,6 +39,17 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Include REMOTE_GLOBAL roles in addition to India and REMOTE_INDIA.",
     )
+    parser.add_argument(
+        "--max-age-days",
+        type=int,
+        default=None,
+        help="Optional maximum posting age in days (excludes older postings).",
+    )
+    parser.add_argument(
+        "--exclude-evergreen",
+        action="store_true",
+        help="Exclude evergreen/continuous pipeline requisitions.",
+    )
     parser.add_argument("--company", default=None, help="Case-insensitive company name filter.")
     parser.add_argument("--role-family", default=None, help="Case-insensitive role family filter.")
     parser.add_argument("--json", action="store_true", help="Print full JSON MatchingReport.")
@@ -65,13 +76,22 @@ def _print_summary(report: MatchingReport) -> None:
         if len(skills) > 6:
             skill_preview += f" (+{len(skills) - 6} more)"
         loc = match.location or match.country or match.remote_eligibility
+        tags: list[str] = [match.freshness_status.value]
+        if match.published_age_days is not None:
+            tags[0] = f"{match.freshness_status.value} {match.published_age_days:.0f}d"
+        if match.is_evergreen:
+            tags.append("EVERGREEN")
+        if match.location_variant_count > 1:
+            tags.append(f"{match.location_variant_count} locations")
+        tag_str = ", ".join(tags)
         print(
             f"[{idx:02d}] {match.score:3d}/100 ({match.tier.value:6s}) | "
-            f"{match.company_name} - {match.title}"
+            f"{match.company_name} - {match.title} [{tag_str}]"
         )
         print(
             f"     role={match.role_family} | bucket={match.bucket.value} | "
-            f"emp={match.employment_type} | exp={match.experience_level} | loc={loc}"
+            f"cat={match.employment_category.value} | emp={match.employment_type} | "
+            f"exp={match.experience_level} | loc={loc}"
         )
         if skill_preview:
             print(f"     skills: {skill_preview}")
@@ -98,6 +118,8 @@ def main(argv: list[str] | None = None) -> int:
             include_unknown_exp=args.include_unknown_exp,
             include_non_tech=args.include_non_tech,
             include_remote_global=args.include_remote_global,
+            max_age_days=args.max_age_days,
+            exclude_evergreen=args.exclude_evergreen,
             min_score=args.min_score,
             company_filter=args.company,
             role_family_filter=args.role_family,

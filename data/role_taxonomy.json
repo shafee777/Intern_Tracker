@@ -131,6 +131,8 @@
         "back-end engineer",
         "backend engineering intern",
         "backend engineer intern",
+        "backend intern",
+        "backend interns",
         "backend developer intern",
         "back-end engineer intern",
         "python developer intern",
@@ -162,6 +164,8 @@
         "front-end engineer",
         "frontend engineering intern",
         "frontend engineer intern",
+        "frontend intern",
+        "frontend interns",
         "frontend developer intern",
         "front-end engineer intern",
         "react developer intern",
@@ -306,7 +310,7 @@
       "responsibility_cues": [
         "deep learning",
         "publications",
-        "experiments",
+        "ml experiments",
         "research papers",
         "ablation studies"
       ],

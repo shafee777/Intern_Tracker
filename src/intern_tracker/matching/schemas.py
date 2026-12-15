@@ -1,4 +1,4 @@
-"""Pydantic schemas for deterministic Phase 4 candidate-to-job matching."""
+"""Pydantic schemas for deterministic Phase 4 / 4.1 candidate-to-job matching."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ class MatchBucket(str, Enum):
 
 
 class MatchTier(str, Enum):
-    """Qualitative fit tier derived from the normalized 0-100 score."""
+    """Qualitative fit tier derived from the normalized 0-100 suitability score."""
 
     STRONG = "STRONG"
     GOOD = "GOOD"
@@ -25,8 +25,30 @@ class MatchTier(str, Enum):
     LOW = "LOW"
 
 
+class EmploymentCategory(str, Enum):
+    """Candidate-facing employment and seniority classification."""
+
+    INTERNSHIP = "Internship"
+    NEW_GRAD_FULL_TIME = "New Grad Full-time"
+    FRESHER_FULL_TIME = "Fresher Full-time"
+    APPRENTICESHIP = "Apprenticeship"
+    EXPERIENCED_FULL_TIME = "Experienced Full-time"
+    CONTRACT = "Contract"
+    UNKNOWN = "Unknown"
+
+
+class FreshnessStatus(str, Enum):
+    """Posting age bucket based on published_at timestamp."""
+
+    FRESH = "FRESH"
+    RECENT = "RECENT"
+    AGING = "AGING"
+    STALE = "STALE"
+    UNKNOWN = "UNKNOWN"
+
+
 class ScoreBreakdown(BaseModel):
-    """Component-level score breakdown summing to total (0-100)."""
+    """Component-level suitability score breakdown summing to total (0-100)."""
 
     geography: int = 0
     early_career: int = 0
@@ -45,6 +67,7 @@ class JobMatchResult(BaseModel):
     canonical_role: str
     role_family: str
     employment_type: str
+    employment_category: EmploymentCategory = EmploymentCategory.UNKNOWN
     experience_level: str
     min_experience_years: float | None = None
     location: str | None = None
@@ -53,6 +76,13 @@ class JobMatchResult(BaseModel):
     remote_eligibility: str
     apply_url: str | None = None
     published_at: datetime | None = None
+    published_age_days: float | None = None
+    freshness_status: FreshnessStatus = FreshnessStatus.UNKNOWN
+    is_evergreen: bool = False
+    location_variant_count: int = 1
+    alternate_locations: list[str] = Field(default_factory=list)
+    is_technical_role: bool = True
+    technical_classification_reason: str | None = None
     eligible: bool
     bucket: MatchBucket
     tier: MatchTier
@@ -74,5 +104,8 @@ class MatchingReport(BaseModel):
     early_career_count: int = 0
     unknown_experience_count: int = 0
     excluded_count: int = 0
+    evergreen_count: int = 0
+    multi_location_groups: int = 0
+    freshness_summary: dict[str, int] = Field(default_factory=dict)
     exclusion_summary: dict[str, int] = Field(default_factory=dict)
     matches: list[JobMatchResult] = Field(default_factory=list)

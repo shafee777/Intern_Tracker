@@ -12,7 +12,19 @@ from intern_tracker.normalization.schemas import (
 )
 
 EXPLICIT_INTERNSHIP_RX = re.compile(
-    r"\b(?:internship|intern|summer intern|winter intern|spring intern|fall intern|\d+[- ]month internship)\b",
+    r"\b(?:internship|internships|intern|interns|summer intern|winter intern|spring intern|fall intern|\d+[- ]month internship)\b",
+    re.I,
+)
+PRIOR_INTERNSHIP_CONTEXT_RX = re.compile(
+    r"\b(?:"
+    r"excluding\s+(?:any\s+|prior\s+|past\s+|previous\s+)?intern(?:ship)?s?|"
+    r"(?:previous|prior|past|earlier|completed|former)\s+intern(?:ship)?s?|"
+    r"intern(?:ship)?\s+experience|"
+    r"from\s+(?:either\s+)?(?:previous|prior|past)?\s*intern(?:ship)?s?|"
+    r"mentor(?:ing)?\s+interns?|"
+    r"supervis(?:e|ing)\s+interns?|"
+    r"work(?:ing)?\s+with\s+interns?"
+    r")\b",
     re.I,
 )
 COOP_RX = re.compile(r"\bco-?op\b", re.I)
@@ -38,13 +50,39 @@ WORD_NUMBERS: dict[str, float] = {
 _NUM_TOKEN = r"(?:\d+(?:\.\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten)"
 
 YEARS_RANGE_RX = re.compile(
-    rf"\b({_NUM_TOKEN})\s*(?:-|–|to)\s*({_NUM_TOKEN})\s*\+?\s*(?:years?|yrs?)\b",
+    rf"\bbetween\s+({_NUM_TOKEN})\s+and\s+({_NUM_TOKEN})\s*\+?\s*(?:years?|yrs?)\b"
+    rf"|\b({_NUM_TOKEN})\s*(?:-|–|—|to)\s*({_NUM_TOKEN})\s*\+?\s*(?:years?|yrs?)\b",
     re.I,
 )
 YEARS_MIN_RX = re.compile(
-    rf"\b({_NUM_TOKEN})\s*\+\s*(?:years?|yrs?)\b"
-    rf"|\b(?:minimum(?:\s+of)?|at\s+least)\s+({_NUM_TOKEN})\s*(?:years?|yrs?)\b"
-    rf"|\b(0|zero)\s+(?:years?|yrs?)(?:\s+(?:of\s+)?experience)?\b",
+    rf"\b({_NUM_TOKEN})\s*(?:\+|plus)\s*(?:years?|yrs?)\b"
+    rf"|\b(?:minimum(?:\s+of)?|at\s+least|min\.?)\s+({_NUM_TOKEN})\s*\+?\s*(?:years?|yrs?)\b"
+    rf"|\b(0|zero)\s+(?:years?|yrs?)(?:\s+(?:of\s+)?(?:[\w-]+\s+){{0,3}}experience)?\b"
+    rf"|\b({_NUM_TOKEN})\s+(?:years?|yrs?)\s+(?:of\s+)?(?:[\w/-]+\s+){{0,4}}(?:experience|background)\b",
+    re.I,
+)
+
+BOILERPLATE_YEARS_CONTEXT_RX = re.compile(
+    r"\b(?:track record|in business|founded|established|history|heritage|"
+    r"years ago|years old|years running|consecutive quarters|for over \d+ years serving)\b",
+    re.I,
+)
+PREFERRED_CLAUSE_PREFIX_RX = re.compile(
+    r"(?:\[\s*preferred\s*\]|\b(?:preferred|nice[- ]to[- ]have|bonus|desired|optional)\s*:\s*[^.;\n]*$)",
+    re.I,
+)
+PREFERRED_CLAUSE_SUFFIX_RX = re.compile(
+    r"^[^.;\n]{0,35}\b(?:preferred|is a plus|a plus|nice to have|desired)\b",
+    re.I,
+)
+EXTENSIVE_EXP_RX = re.compile(
+    r"\b(?:"
+    r"extensive\s+years\s+of(?:\s+[\w-]+){0,5}\s+experience|"
+    r"extensive\s+(?:hands-on|industry|professional|relevant|commercial|work)(?:\s+[\w-]+){0,4}\s+experience|"
+    r"significant\s+(?:industry|professional|relevant|work)(?:\s+[\w-]+){0,3}\s+experience|"
+    r"seasoned\s+(?:software|ai|ml|data|engineer|developer|professional)|"
+    r"deep\s+(?:industry|production|hands-on)\s+experience"
+    r")\b",
     re.I,
 )
 
@@ -82,33 +120,82 @@ def _level_from_years(min_yrs: float, max_yrs: float | None) -> NormalizedExperi
     return NormalizedExperienceLevel.ENTRY_LEVEL
 
 
+def _is_boilerplate_year_match(text: str, start: int, end: int) -> bool:
+    left = text[max(0, start - 65) : start]
+    right = text[end : min(len(text), end + 50)]
+    clause_left = re.split(r"[.!?\n;]", left)[-1]
+    clause_right = re.split(r"[.!?\n;]", right)[0]
+    snippet = f"{clause_left} {text[start:end]} {clause_right}"
+    return bool(BOILERPLATE_YEARS_CONTEXT_RX.search(snippet))
+
+
+def _is_preferred_year_match(text: str, start: int, end: int) -> bool:
+    left = text[max(0, start - 90) : start]
+    right = text[end : min(len(text), end + 45)]
+    clause_left = re.split(r"[.!?\n;]", left)[-1]
+    clause_right = re.split(r"[.!?\n;]", right)[0]
+    return bool(
+        PREFERRED_CLAUSE_PREFIX_RX.search(clause_left)
+        or PREFERRED_CLAUSE_SUFFIX_RX.search(clause_right)
+    )
+
+
+def _find_non_prior_internship(text: str) -> re.Match[str] | None:
+    for m in EXPLICIT_INTERNSHIP_RX.finditer(text):
+        window = text[max(0, m.start() - 45) : min(len(text), m.end() + 30)]
+        if PRIOR_INTERNSHIP_CONTEXT_RX.search(window):
+            continue
+        return m
+    return None
+
+
 def _extract_experience_clauses(
     text: str,
-) -> list[tuple[float, float | None, str, NormalizedExperienceLevel]]:
-    clauses: list[tuple[int, int, float, float | None, str, NormalizedExperienceLevel]] = []
+) -> tuple[
+    list[tuple[float, float | None, str, NormalizedExperienceLevel]],
+    list[tuple[float, float | None, str, NormalizedExperienceLevel]],
+]:
+    mandatory: list[tuple[int, int, float, float | None, str, NormalizedExperienceLevel]] = []
+    preferred: list[tuple[int, int, float, float | None, str, NormalizedExperienceLevel]] = []
     covered_spans: list[tuple[int, int]] = []
 
     for m in YEARS_RANGE_RX.finditer(text):
-        low = _parse_num_token(m.group(1))
-        high = _parse_num_token(m.group(2))
+        if _is_boilerplate_year_match(text, m.start(), m.end()):
+            continue
+        raw_low = m.group(1) or m.group(3)
+        raw_high = m.group(2) or m.group(4)
+        if raw_low is None or raw_high is None:
+            continue
+        low = _parse_num_token(raw_low)
+        high = _parse_num_token(raw_high)
         if low <= high:
             covered_spans.append((m.start(), m.end()))
-            clauses.append(
-                (m.start(), m.end(), low, high, m.group(0), _level_from_years(low, high))
-            )
+            item = (m.start(), m.end(), low, high, m.group(0), _level_from_years(low, high))
+            if _is_preferred_year_match(text, m.start(), m.end()):
+                preferred.append(item)
+            else:
+                mandatory.append(item)
 
     for m in YEARS_MIN_RX.finditer(text):
-        if any(s <= m.start() and m.end() <= e for s, e in covered_spans):
+        if any(not (m.end() <= s or e <= m.start()) for s, e in covered_spans):
             continue
-        raw_num = m.group(1) or m.group(2) or m.group(3)
+        if _is_boilerplate_year_match(text, m.start(), m.end()):
+            continue
+        raw_num = m.group(1) or m.group(2) or m.group(3) or m.group(4)
         if raw_num is not None:
             val = _parse_num_token(raw_num)
-            clauses.append(
-                (m.start(), m.end(), val, None, m.group(0), _level_from_years(val, None))
-            )
+            item = (m.start(), m.end(), val, None, m.group(0), _level_from_years(val, None))
+            if _is_preferred_year_match(text, m.start(), m.end()):
+                preferred.append(item)
+            else:
+                mandatory.append(item)
 
-    clauses.sort(key=lambda item: item[0])
-    return [(mn, mx, ev, lvl) for _, _, mn, mx, ev, lvl in clauses]
+    mandatory.sort(key=lambda item: item[0])
+    preferred.sort(key=lambda item: item[0])
+    return (
+        [(mn, mx, ev, lvl) for _, _, mn, mx, ev, lvl in mandatory],
+        [(mn, mx, ev, lvl) for _, _, mn, mx, ev, lvl in preferred],
+    )
 
 
 def normalize_employment_type(
@@ -160,49 +247,91 @@ def normalize_employment_type(
                 reason="Explicit contract value in structured employment field",
             )
 
-    # 2. Explicit evidence in title/description
-    combined = f"{title}\n{description_text}"
-    if m := EXPLICIT_INTERNSHIP_RX.search(combined):
+    # 2. Explicit evidence in title first, then description (ignoring prior internship references)
+    if m := _find_non_prior_internship(title):
         return NormalizedEmploymentType.INTERNSHIP, FieldProvenance(
             value=NormalizedEmploymentType.INTERNSHIP.value,
             source_type=ProvenanceSourceType.EXPLICIT,
             evidence=m.group(0),
-            reason="Explicit internship phrasing in title or description",
+            reason="Explicit internship phrasing in job title",
         )
-    if m := COOP_RX.search(combined):
+    if m := COOP_RX.search(title):
         return NormalizedEmploymentType.INTERNSHIP, FieldProvenance(
             value=NormalizedEmploymentType.INTERNSHIP.value,
             source_type=ProvenanceSourceType.INFERRED,
             evidence=m.group(0),
-            reason="Mapped explicit co-op phrasing to INTERNSHIP",
+            reason="Mapped explicit co-op phrasing in job title to INTERNSHIP",
         )
-    if m := APPRENTICE_RX.search(combined):
+    if m := APPRENTICE_RX.search(title):
         return NormalizedEmploymentType.APPRENTICESHIP, FieldProvenance(
             value=NormalizedEmploymentType.APPRENTICESHIP.value,
             source_type=ProvenanceSourceType.EXPLICIT,
             evidence=m.group(0),
-            reason="Explicit apprenticeship phrasing in title or description",
+            reason="Explicit apprenticeship phrasing in job title",
         )
-    if m := FULL_TIME_RX.search(combined):
+    if m := FULL_TIME_RX.search(title):
         return NormalizedEmploymentType.FULL_TIME, FieldProvenance(
             value=NormalizedEmploymentType.FULL_TIME.value,
             source_type=ProvenanceSourceType.EXPLICIT,
             evidence=m.group(0),
-            reason="Explicit full-time wording in title or description",
+            reason="Explicit full-time wording in job title",
         )
-    if m := PART_TIME_RX.search(combined):
+    if m := PART_TIME_RX.search(title):
         return NormalizedEmploymentType.PART_TIME, FieldProvenance(
             value=NormalizedEmploymentType.PART_TIME.value,
             source_type=ProvenanceSourceType.EXPLICIT,
             evidence=m.group(0),
-            reason="Explicit part-time wording in title or description",
+            reason="Explicit part-time wording in job title",
         )
-    if m := CONTRACT_RX.search(combined):
+    if m := CONTRACT_RX.search(title):
         return NormalizedEmploymentType.CONTRACT, FieldProvenance(
             value=NormalizedEmploymentType.CONTRACT.value,
             source_type=ProvenanceSourceType.EXPLICIT,
             evidence=m.group(0),
-            reason="Explicit contract wording in title or description",
+            reason="Explicit contract wording in job title",
+        )
+
+    if m := _find_non_prior_internship(description_text):
+        return NormalizedEmploymentType.INTERNSHIP, FieldProvenance(
+            value=NormalizedEmploymentType.INTERNSHIP.value,
+            source_type=ProvenanceSourceType.EXPLICIT,
+            evidence=m.group(0),
+            reason="Explicit internship phrasing in description (excluding prior-experience references)",
+        )
+    if m := COOP_RX.search(description_text):
+        return NormalizedEmploymentType.INTERNSHIP, FieldProvenance(
+            value=NormalizedEmploymentType.INTERNSHIP.value,
+            source_type=ProvenanceSourceType.INFERRED,
+            evidence=m.group(0),
+            reason="Mapped explicit co-op phrasing in description to INTERNSHIP",
+        )
+    if m := APPRENTICE_RX.search(description_text):
+        return NormalizedEmploymentType.APPRENTICESHIP, FieldProvenance(
+            value=NormalizedEmploymentType.APPRENTICESHIP.value,
+            source_type=ProvenanceSourceType.EXPLICIT,
+            evidence=m.group(0),
+            reason="Explicit apprenticeship phrasing in description",
+        )
+    if m := FULL_TIME_RX.search(description_text):
+        return NormalizedEmploymentType.FULL_TIME, FieldProvenance(
+            value=NormalizedEmploymentType.FULL_TIME.value,
+            source_type=ProvenanceSourceType.EXPLICIT,
+            evidence=m.group(0),
+            reason="Explicit full-time wording in description",
+        )
+    if m := PART_TIME_RX.search(description_text):
+        return NormalizedEmploymentType.PART_TIME, FieldProvenance(
+            value=NormalizedEmploymentType.PART_TIME.value,
+            source_type=ProvenanceSourceType.EXPLICIT,
+            evidence=m.group(0),
+            reason="Explicit part-time wording in description",
+        )
+    if m := CONTRACT_RX.search(description_text):
+        return NormalizedEmploymentType.CONTRACT, FieldProvenance(
+            value=NormalizedEmploymentType.CONTRACT.value,
+            source_type=ProvenanceSourceType.EXPLICIT,
+            evidence=m.group(0),
+            reason="Explicit contract wording in description",
         )
 
     return NormalizedEmploymentType.UNKNOWN, FieldProvenance(
@@ -220,12 +349,20 @@ def normalize_experience_level(
 ) -> tuple[NormalizedExperienceLevel, float | None, float | None, FieldProvenance]:
     """Normalize experience level independently of employment type and eligibility."""
     combined = f"{raw_experience or ''}\n{title}\n{description_text}"
-    clauses = _extract_experience_clauses(combined)
+    clauses, preferred_clauses = _extract_experience_clauses(combined)
 
     senior_hit = SENIOR_RX.search(combined)
+    extensive_exp_hit = next(
+        (
+            m
+            for m in EXTENSIVE_EXP_RX.finditer(combined)
+            if not _is_preferred_year_match(combined, m.start(), m.end())
+        ),
+        None,
+    )
     fresher_hit = FRESHER_RX.search(combined)
     graduate_hit = GRADUATE_RX.search(combined)
-    intern_hit = EXPLICIT_INTERNSHIP_RX.search(combined)
+    intern_hit = _find_non_prior_internship(combined)
     student_hit = STUDENT_RX.search(combined)
     entry_kw_hit = ENTRY_LEVEL_RX.search(combined)
     entry_side_hit = fresher_hit or graduate_hit or intern_hit or student_hit
@@ -289,6 +426,24 @@ def normalize_experience_level(
             source_type=ProvenanceSourceType.EXPLICIT,
             evidence=senior_hit.group(0),
             reason="Explicit senior/staff/principal level indicator",
+        )
+
+    if extensive_exp_hit:
+        if opposing_entry:
+            return NormalizedExperienceLevel.UNKNOWN, None, None, FieldProvenance(
+                value=NormalizedExperienceLevel.UNKNOWN.value,
+                source_type=ProvenanceSourceType.UNKNOWN,
+                evidence=f"{extensive_exp_hit.group(0)} vs {opposing_entry.group(0)}",
+                reason=(
+                    f"Conflicting experience signals: '{extensive_exp_hit.group(0)}' contradicts "
+                    f"'{opposing_entry.group(0)}'; resolved conservatively to UNKNOWN"
+                ),
+            )
+        return NormalizedExperienceLevel.SENIOR, None, None, FieldProvenance(
+            value=NormalizedExperienceLevel.SENIOR.value,
+            source_type=ProvenanceSourceType.INFERRED,
+            evidence=extensive_exp_hit.group(0),
+            reason="Inferred SENIOR from explicit extensive/seasoned industry experience requirement",
         )
 
     if fresher_hit:

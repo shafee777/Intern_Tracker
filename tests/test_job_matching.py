@@ -15,6 +15,8 @@ from uuid import UUID, uuid4
 from intern_tracker.config.candidate_profile import get_candidate_profile
 from intern_tracker.db.models import Company, Job
 from intern_tracker.matching import (
+    EmploymentCategory,
+    FreshnessStatus,
     MatchBucket,
     MatchTier,
     match_job,
@@ -300,3 +302,191 @@ def test_normalization_and_connectors_remain_isolated_from_matching() -> None:
         check=False,
     )
     assert proc.returncode == 0, proc.stderr
+
+
+def test_phase41_blocks_all_audit_false_positives_even_with_ai_skills() -> None:
+    profile = get_candidate_profile()
+    company = _make_company(name="AuditCo")
+    fp_titles = [
+        "Talent Discovery Sourcer",
+        "Analyst, Global Benefits Adminstration",
+        "Team Leader-LRM- Chennai",
+        "Program Management (Business product) - DGM - Lending EMI",
+        "Associate - Influencer Marketing",
+        "Financial Analyst - AM - Lending",
+        "Fraud Operations Associate (Mandarin Speaking)",
+        "Marketplace Deal Operations Specialist, EMEA",
+        "Growth Operations -Paytm Money",
+        "Sales/Services Associate - Health Insurance",
+        "Tele caller - Associate",
+        "Global People Operations - Systems Administrator",
+    ]
+    jobs = [
+        _make_job(
+            company.company_id,
+            title=title,
+            description_text="Requires Python, SQL, LLMs, RAG, Docker, Cloud Computing.",
+            employment_type="FULL_TIME",
+            experience_level="UNKNOWN",
+            role_family="AI_ML",
+        )
+        for title in fp_titles
+    ]
+    report = match_jobs([(j, "AuditCo") for j in jobs], profile, include_unknown_exp=True)
+    assert report.eligible_count == 0
+    assert report.excluded_count == len(fp_titles)
+    for j in jobs:
+        res = match_job(j, "AuditCo", profile, include_unknown_exp=True)
+        assert res.eligible is False
+        assert res.score == 0
+        assert res.tier == MatchTier.LOW
+
+
+def test_phase41_preserves_legitimate_technical_roles() -> None:
+    profile = get_candidate_profile()
+    company = _make_company(name="TechCo")
+    tech_titles = [
+        ("Software Engineer", "SOFTWARE_ENGINEERING"),
+        ("Data Engineer", "DATA_ENGINEERING_ANALYTICS"),
+        ("AI Engineer", "AI_ML"),
+        ("ML Engineer", "AI_ML"),
+        ("Technical Support Engineer", "Other Technical Roles"),
+        ("Sales Engineer", "BUSINESS_TECHNOLOGY_ANALYSIS"),
+        ("Solutions Engineer", "SOLUTIONS_FORWARD_DEPLOYED"),
+        ("Forward Deployed Engineer", "SOLUTIONS_FORWARD_DEPLOYED"),
+    ]
+    jobs = [
+        _make_job(
+            company.company_id,
+            title=title,
+            description_text="Build Python REST APIs and SQL data pipelines on AWS.",
+            employment_type="FULL_TIME",
+            experience_level="UNKNOWN",
+            role_family=rf,
+        )
+        for title, rf in tech_titles
+    ]
+    report = match_jobs([(j, "TechCo") for j in jobs], profile, include_unknown_exp=True)
+    assert report.eligible_count == len(tech_titles)
+    for res in report.matches:
+        assert res.is_technical_role is True
+        assert res.bucket == MatchBucket.UNKNOWN_EXPERIENCE
+
+
+def test_phase41_description_experience_fallback_and_employment_categories() -> None:
+    profile = get_candidate_profile()
+    company = _make_company(name="MongoDB")
+
+    # Even if DB row still says UNKNOWN, description '6 plus years' triggers hard exclusion
+    tse_6plus = _make_job(
+        company.company_id,
+        title="Technical Services Engineer",
+        description_text="Our ideal TSE candidate should also have 6 plus years of experience in Linux.",
+        employment_type="FULL_TIME",
+        experience_level="UNKNOWN",
+    )
+    res_tse = match_job(tse_6plus, "MongoDB", profile, include_unknown_exp=True)
+    assert res_tse.eligible is False
+    assert "experience_level_senior" in res_tse.exclusion_reasons
+    assert res_tse.employment_category == EmploymentCategory.EXPERIENCED_FULL_TIME
+    assert res_tse.score == 0
+
+    # 'Extensive years' qualitative experience triggers hard exclusion
+    evergreen_ext = _make_job(
+        company.company_id,
+        title="Evergreen - AI Engineer, AI FDE",
+        description_text="Extensive years of hands-on industry data science experience with RAG and LLMs.",
+        employment_type="UNKNOWN",
+        experience_level="UNKNOWN",
+    )
+    res_ext = match_job(evergreen_ext, "Databricks", profile, include_unknown_exp=True)
+    assert res_ext.eligible is False
+    assert "experience_level_senior" in res_ext.exclusion_reasons
+
+    # Separate New Grad Full-time vs Internship vs Fresher Full-time
+    stripe_ng = _make_job(
+        company.company_id,
+        title="Software Engineer, New Grad",
+        description_text="Python, Java, SQL, REST APIs. Previous internships welcome.",
+        employment_type="UNKNOWN",
+        experience_level="GRADUATE",
+    )
+    res_ng = match_job(stripe_ng, "Stripe", profile)
+    assert res_ng.eligible is True
+    assert res_ng.employment_category == EmploymentCategory.NEW_GRAD_FULL_TIME
+
+    cred_fresher = _make_job(
+        company.company_id,
+        title="fraud analytics engineer",
+        description_text="Python and SQL.",
+        employment_type="FULL_TIME",
+        experience_level="ENTRY_LEVEL",
+    )
+    res_cred = match_job(cred_fresher, "CRED", profile)
+    assert res_cred.employment_category == EmploymentCategory.FRESHER_FULL_TIME
+
+
+def test_phase41_boilerplate_isolation_freshness_and_multi_location() -> None:
+    profile = get_candidate_profile()
+    company = _make_company(name="Databricks")
+    now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+
+    # Multi-location Evergreen early-career test + freshness check
+    blr = _make_job(
+        company.company_id,
+        title="Evergreen - AI Engineer, Early Career",
+        description_text=(
+            "Build RAG and LLM tools in Python.\n"
+            "Inclusion @ Databricks\nWe value Docker, Kubernetes, Agentic AI in our enterprise mission."
+        ),
+        employment_type="FULL_TIME",
+        experience_level="ENTRY_LEVEL",
+        location="Bengaluru, India",
+    )
+    bom = _make_job(
+        company.company_id,
+        title="Evergreen - AI Engineer, Early Career",
+        description_text="Build RAG and LLM tools in Python.",
+        employment_type="FULL_TIME",
+        experience_level="ENTRY_LEVEL",
+        location="Mumbai, India",
+    )
+    stale_role = _make_job(
+        company.company_id,
+        title="Software Engineer Intern",
+        description_text="Build Python services.",
+        employment_type="INTERNSHIP",
+        experience_level="INTERNSHIP",
+    )
+    stale_role.published_at = datetime(2026, 1, 1, tzinfo=timezone.utc)
+
+    report = match_jobs(
+        [(blr, "Databricks"), (bom, "Databricks"), (stale_role, "Databricks")],
+        profile,
+        as_of=now,
+    )
+    assert report.eligible_count == 3
+    assert report.evergreen_count == 2
+    assert report.multi_location_groups == 1
+    assert report.freshness_summary["FRESH"] == 2
+    assert report.freshness_summary["STALE"] == 1
+
+    blr_match = next(m for m in report.matches if m.location == "Bengaluru, India")
+    assert blr_match.location_variant_count == 2
+    assert blr_match.alternate_locations == ["Mumbai, India"]
+    # Docker was only inside 'Inclusion @' footer boilerplate -> not matched as role skill
+    assert "Docker" not in blr_match.matched_skills.get("infrastructure", [])
+    assert "Python" in blr_match.matched_skills.get("programming", [])
+
+    # Optional max_age_days and exclude_evergreen filters preserve default data while supporting filtering
+    filtered = match_jobs(
+        [(blr, "Databricks"), (bom, "Databricks"), (stale_role, "Databricks")],
+        profile,
+        max_age_days=180,
+        exclude_evergreen=True,
+        as_of=now,
+    )
+    assert filtered.eligible_count == 0
+    assert filtered.exclusion_summary["evergreen_excluded"] == 2
+    assert filtered.exclusion_summary["stale_posting_excluded"] == 1
+

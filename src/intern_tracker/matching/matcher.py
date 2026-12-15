@@ -1,8 +1,9 @@
-"""Deterministic Phase 4 candidate-to-job matching and scoring engine."""
+"""Deterministic Phase 4 / 4.1 candidate-to-job matching and suitability engine."""
 
 from __future__ import annotations
 
 import re
+from collections import defaultdict
 from datetime import datetime, timezone
 from typing import Iterable
 
@@ -12,12 +13,15 @@ from sqlalchemy.orm import Session, joinedload
 from intern_tracker.config.candidate_profile import CandidateProfile, get_candidate_profile
 from intern_tracker.db.models import Company, Job
 from intern_tracker.matching.schemas import (
+    EmploymentCategory,
+    FreshnessStatus,
     JobMatchResult,
     MatchBucket,
     MatchingReport,
     MatchTier,
     ScoreBreakdown,
 )
+from intern_tracker.normalization.employment_normalizer import normalize_experience_level
 
 _PLACEHOLDER_TITLE_RE = re.compile(
     r"\b(?:"
@@ -31,18 +35,50 @@ _PLACEHOLDER_TITLE_RE = re.compile(
     re.IGNORECASE,
 )
 
-_NON_TECH_TITLE_RE = re.compile(
+_EVERGREEN_TITLE_RE = re.compile(
+    r"\b(?:evergreen|always hiring|ongoing pipeline|continuous hiring)\b",
+    re.IGNORECASE,
+)
+
+# Explicit legitimate technical role titles that contextual checks must preserve
+_PROTECTED_TECH_ROLE_RE = re.compile(
     r"\b(?:"
-    r"hr|human resources|talent acquisition|recruiter|recruiting|"
-    r"recruitment coordinator|people partner|people support|university recruiter|"
+    r"software engineer(?:ing)?|software developer|"
+    r"backend (?:engineer|developer|interns?)|front[\s-]?end (?:engineer|developer|interns?)|"
+    r"full[\s-]?stack (?:engineer|developer|interns?)|"
+    r"data engineer(?:ing)?|data scientist|analytics engineer|"
+    r"ai engineer|ml engineer|machine learning engineer|applied ai engineer|"
+    r"technical support engineer|technical services engineer|"
+    r"sales engineer|solutions? engineer|forward deployed engineer|"
+    r"devops engineer|site reliability engineer|\bsre\b|"
+    r"security engineer|cloud engineer|platform engineer|infrastructure engineer|"
+    r"embedded (?:software )?engineer|robotics engineer|"
+    r"qa engineer|sdet|automation engineer|"
+    r"quantitative developer|quantitative researcher|"
+    r"developer advocate|\bsde\b|\bswe\b"
+    r")\b",
+    re.IGNORECASE,
+)
+
+# Contextual non-technical functions identified in Phase 4 audit
+_NON_TECH_FUNCTION_RE = re.compile(
+    r"\b(?:"
+    r"hr|human resources|talent acquisition|talent discovery|sourcer|recruiter|recruiting|"
+    r"recruitment coordinator|people partner|people support|people operations|university recruiter|"
+    r"benefits admin(?:istration|stration)|global benefits|"
     r"accounting|accountant|chartered accountant|ca pass|"
-    r"business finance|finance content|fp&a|payroll|accounts payable|accounts receivable|tax|"
+    r"business finance|financial analyst|finance content|fp&a|payroll|"
+    r"accounts payable|accounts receivable|\btax\b|internal audit|"
+    r"influencer marketing|field marketing|growth affiliates|campaign management|"
+    r"traffic management|brand marketing|digital marketing|content\s*-\s*intern|"
+    r"content creator|copywriter|social media|"
+    r"deal operations|growth operations|fraud operations|business operations|"
+    r"team leader|motor insurance|health insurance|insurance|"
+    r"tele\s*caller|telecaller|customer support|customer service|service operation|"
+    r"field facilitator|sales executive|account executive|business development|"
     r"legal counsel|paralegal|company secretary|"
-    r"content\s*-\s*intern|content creator|copywriter|social media|brand marketing|"
-    r"customer support|customer service|service operation|field facilitator|"
-    r"sales executive|account executive|business development|"
-    r"product design|ux design|ui/ux|graphic design|filmmaker|"
-    r"execution trader|professional services consultant|\bcst\b"
+    r"product design|ux design|ui/ux|graphic design|interaction designer|"
+    r"design implementation consultant|filmmaker|execution trader|\bcst\b"
     r")\b",
     re.IGNORECASE,
 )
@@ -53,8 +89,7 @@ _TECH_TITLE_HINT_RE = re.compile(
     r"backend|back[\s-]end|frontend|front[\s-]end|full[\s-]?stack|"
     r"machine learning|ml|artificial intelligence|data scientist|"
     r"data engineer|data analyst|analytics engineer|devops|sre|"
-    r"reliability|cloud engineer|infrastructure engineer|security engineer|"
-    r"platform engineer|mobile engineer|android|ios"
+    r"reliability|cloud|infrastructure|security|platform|mobile|android|ios|quantitative"
     r")\b",
     re.IGNORECASE,
 )
@@ -66,8 +101,8 @@ _EXPLICIT_TITLE_EXPERIENCE_RE = re.compile(
 
 _SENIOR_TITLE_RE = re.compile(
     r"\b(?:"
-    r"senior|sr\.?|staff|principal|lead|manager|director|head of|"
-    r"vp|vice president|chief|architect|distinguished|fellow|"
+    r"senior|sr\.?|staff|principal|lead|team leader|manager|director|head of|"
+    r"vp|vice president|dgm|agm|gm|chief|architect|distinguished|fellow|"
     r"ii|iii|iv|v"
     r")\b",
     re.IGNORECASE,
@@ -76,9 +111,32 @@ _SENIOR_TITLE_RE = re.compile(
 _EARLY_CAREER_TITLE_RE = re.compile(
     r"\b(?:"
     r"intern|internship|interns|apprentice|apprenticeship|"
-    r"new grad|graduate|fresher|campus|entry[\s-]level|"
+    r"new grad|university graduate|graduate|fresher|campus|entry[\s-]level|"
     r"junior|jr\.?|trainee|sde[\s-]?1|sde[\s-]?i|swe[\s-]?1"
     r")\b",
+    re.IGNORECASE,
+)
+
+_NEW_GRAD_TITLE_RE = re.compile(
+    r"\b(?:new grad(?:uate)?|university grad(?:uate)?|campus grad(?:uate)?)\b",
+    re.IGNORECASE,
+)
+
+_FOOTER_BOILERPLATE_RE = re.compile(
+    r"(?:^|\n|\.\s+)(?:"
+    r"Inclusion @|"
+    r"Equal Opportunity Employer|"
+    r"EEO IS THE LAW|"
+    r"Our Commitment to Diversity"
+    r")",
+    re.IGNORECASE,
+)
+
+_TRAILING_ABOUT_BOILERPLATE_RE = re.compile(
+    r"(?:^|\n|\.\s+)(?:"
+    r"About (?:Databricks|MongoDB|Rubrik|Stripe|WorldQuant|Tower Research|HighRadius|CRED|TrueFoundry|Druva|Elastic|Paytm|the Company)\b|"
+    r"Join Us in Securing"
+    r")",
     re.IGNORECASE,
 )
 
@@ -89,12 +147,18 @@ _ROLE_FAMILY_SCORES: dict[str, int] = {
     "Software Engineering": 18,
     "DATA_ENGINEERING_ANALYTICS": 17,
     "Data Engineering & Analytics": 17,
+    "CLOUD_INFRASTRUCTURE": 16,
     "CLOUD_INFRASTRUCTURE_PLATFORM": 16,
+    "DEVOPS_RELIABILITY": 16,
     "Infrastructure, Cloud & Platform": 16,
+    "CYBERSECURITY": 14,
     "SECURITY_ENGINEERING": 14,
     "Security Engineering": 14,
-    "PRODUCT_TECHNICAL_MANAGEMENT": 4,
-    "Product & Technical Management": 4,
+    "QUALITY_ENGINEERING_TESTING": 13,
+    "EMBEDDED_SYSTEMS": 13,
+    "SOLUTIONS_FORWARD_DEPLOYED": 12,
+    "PRODUCT_MANAGEMENT": 5,
+    "Product & Technical Management": 5,
     "BUSINESS_TECHNOLOGY_ANALYSIS": 5,
     "Other Technical Roles": 6,
 }
@@ -154,6 +218,43 @@ def _compile_skill_matchers(
     return matchers
 
 
+def _extract_role_focused_body(body_text: str) -> str:
+    """Trim trailing company marketing/EEO boilerplate to prevent false skill hits."""
+    if not body_text:
+        return ""
+    cutoff = len(body_text)
+    if m_footer := _FOOTER_BOILERPLATE_RE.search(body_text):
+        if m_footer.start() >= 20:
+            cutoff = min(cutoff, m_footer.start())
+    if m_about := _TRAILING_ABOUT_BOILERPLATE_RE.search(body_text):
+        if m_about.start() >= 180:
+            cutoff = min(cutoff, m_about.start())
+    return body_text[:cutoff].strip()
+
+
+def _assess_technical_role(job: Job) -> tuple[bool, str]:
+    """Contextually separate technical roles from recruiting/marketing/ops/finance."""
+    title = (job.title or "").strip()
+    if _PROTECTED_TECH_ROLE_RE.search(title):
+        return True, f"Explicit technical role title matched ('{title}')"
+
+    non_tech_hit = _NON_TECH_FUNCTION_RE.search(title)
+    if non_tech_hit:
+        return False, f"Non-technical role function detected ('{non_tech_hit.group(0)}')"
+
+    if _TECH_TITLE_HINT_RE.search(title):
+        return True, "Technical engineering keyword in title"
+
+    method = getattr(job, "role_classification_method", "unknown") or "unknown"
+    conf = getattr(job, "role_classification_confidence", "Low") or "Low"
+    if job.role_family not in {"Other Technical Roles", "BUSINESS_TECHNOLOGY_ANALYSIS"} and (
+        method in {"ALIAS_EXACT", "ALIAS_PARTIAL"} or conf in {"High", "Medium"}
+    ):
+        return True, f"Taxonomy role family '{job.role_family}' ({conf}/{method})"
+
+    return True, "No non-technical exclusion signal in title"
+
+
 def _evaluate_geography(
     job: Job,
     profile: CandidateProfile,
@@ -174,79 +275,154 @@ def _evaluate_geography(
     if job.remote_eligibility == "REMOTE_INDIA":
         return True, 23, "Remote eligible in India"
 
-    if include_remote_global and job.remote_eligibility == "REMOTE_GLOBAL":
+    if include_remote_global and job.remote_eligibility in {"REMOTE_GLOBAL", "REMOTE_GLOBAL_UNVERIFIED"}:
         return True, 18, "Global remote role"
 
     return False, 0, None
 
 
+def _resolve_effective_experience(
+    job: Job,
+    body_text: str,
+) -> tuple[str, float | None, str | None]:
+    """Resolve experience level using explicit DB fields first, then description extraction."""
+    db_level = job.experience_level or "UNKNOWN"
+    db_min = float(job.min_experience_years) if job.min_experience_years is not None else None
+    if db_level != "UNKNOWN":
+        return db_level, db_min, None
+
+    if not body_text:
+        return db_level, db_min, None
+
+    norm_lvl, min_yrs, _, exp_prov = normalize_experience_level(job.title or "", body_text)
+    if norm_lvl.value != "UNKNOWN":
+        return norm_lvl.value, min_yrs if min_yrs is not None else db_min, exp_prov.reason
+    return db_level, db_min, None
+
+
+def _derive_employment_category(
+    job: Job,
+    effective_exp_level: str,
+    effective_min_exp: float | None,
+) -> EmploymentCategory:
+    """Map DB fields + title into distinct candidate-facing employment categories."""
+    title = job.title or ""
+    emp = job.employment_type or "UNKNOWN"
+
+    if emp == "CONTRACT":
+        return EmploymentCategory.CONTRACT
+    if emp == "APPRENTICESHIP":
+        return EmploymentCategory.APPRENTICESHIP
+
+    has_intern_title = bool(re.search(r"\b(?:intern|interns|internship|co-?op)\b", title, re.I))
+    if has_intern_title or (emp == "INTERNSHIP" and not _NEW_GRAD_TITLE_RE.search(title)):
+        return EmploymentCategory.INTERNSHIP
+
+    if (
+        effective_exp_level in {"MID_LEVEL", "SENIOR"}
+        or (effective_min_exp is not None and effective_min_exp > 2.0)
+        or _SENIOR_TITLE_RE.search(title)
+    ):
+        return EmploymentCategory.EXPERIENCED_FULL_TIME
+
+    if effective_exp_level == "GRADUATE" or _NEW_GRAD_TITLE_RE.search(title):
+        return EmploymentCategory.NEW_GRAD_FULL_TIME
+
+    if effective_exp_level in {"FRESHER", "ENTRY_LEVEL"} or re.search(
+        r"\b(?:fresher|freshers|junior|jr\.?|trainee|entry[\s-]level)\b", title, re.I
+    ):
+        return EmploymentCategory.FRESHER_FULL_TIME
+
+    return EmploymentCategory.UNKNOWN
+
+
 def _evaluate_experience_bucket(
     job: Job,
     profile: CandidateProfile,
+    body_text: str,
     *,
     include_unknown_exp: bool,
-) -> tuple[MatchBucket, int, list[str], list[str]]:
-    """Classify job into early-career, unknown-experience, or excluded bucket."""
+) -> tuple[MatchBucket, int, str, float | None, list[str], list[str]]:
+    """Run hard experience & seniority gate before suitability scoring."""
     title = job.title or ""
     reasons: list[str] = []
     exclusions: list[str] = []
 
-    if job.experience_level in {"SENIOR", "MID_LEVEL"}:
-        exclusions.append(f"experience_level_{job.experience_level.lower()}")
-        return MatchBucket.EXCLUDED, 0, reasons, exclusions
+    effective_level, min_exp, fallback_reason = _resolve_effective_experience(job, body_text)
 
-    min_exp = float(job.min_experience_years) if job.min_experience_years is not None else None
+    if effective_level in {"SENIOR", "MID_LEVEL"}:
+        exclusions.append(f"experience_level_{effective_level.lower()}")
+        return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
+
     if min_exp is not None and min_exp > 2.0:
         exclusions.append("min_experience_exceeds_2y")
-        return MatchBucket.EXCLUDED, 0, reasons, exclusions
+        return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
 
     if _SENIOR_TITLE_RE.search(title):
         exclusions.append("senior_or_lead_title")
-        return MatchBucket.EXCLUDED, 0, reasons, exclusions
+        return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
 
     title_exp_match = _EXPLICIT_TITLE_EXPERIENCE_RE.search(title)
     if title_exp_match and int(title_exp_match.group(1)) > 2:
         exclusions.append("min_experience_exceeds_2y")
-        return MatchBucket.EXCLUDED, 0, reasons, exclusions
+        return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
 
     preferred_emp = {e.value for e in profile.employment_preferences}
     if job.employment_type not in {"UNKNOWN", *preferred_emp}:
         exclusions.append(f"employment_type_{job.employment_type.lower()}")
-        return MatchBucket.EXCLUDED, 0, reasons, exclusions
+        return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
 
     preferred_exp = {e.value for e in profile.experience_preferences}
     has_early_title = bool(_EARLY_CAREER_TITLE_RE.search(title))
     is_intern_or_apprentice = job.employment_type in {"INTERNSHIP", "APPRENTICESHIP"}
-    is_preferred_exp = job.experience_level in preferred_exp
+    is_preferred_exp = effective_level in preferred_exp
     is_fresher_eligible = job.fresher_eligible == "ELIGIBLE"
 
     if is_intern_or_apprentice or is_preferred_exp or has_early_title or is_fresher_eligible:
-        if is_intern_or_apprentice or job.experience_level in {
+        if is_intern_or_apprentice or effective_level in {
             "INTERNSHIP",
             "STUDENT",
             "GRADUATE",
             "FRESHER",
         }:
             points = 30
-        elif job.experience_level == "ENTRY_LEVEL" or (min_exp is not None and min_exp <= 2.0):
+        elif effective_level == "ENTRY_LEVEL" or (min_exp is not None and min_exp <= 2.0):
             points = 26
         else:
             points = 24
         if is_intern_or_apprentice:
             reasons.append(f"Employment type: {job.employment_type}")
         if is_preferred_exp:
-            reasons.append(f"Experience level: {job.experience_level}")
+            reasons.append(f"Experience level: {effective_level}")
+        if fallback_reason:
+            reasons.append(fallback_reason)
         if has_early_title and not (is_intern_or_apprentice or is_preferred_exp):
             reasons.append("Early-career title signal")
-        return MatchBucket.ELIGIBLE_EARLY_CAREER, points, reasons, exclusions
+        return MatchBucket.ELIGIBLE_EARLY_CAREER, points, effective_level, min_exp, reasons, exclusions
 
-    # Experience and employment are both unresolved/full-time without seniority cues
     unknown_points = 12 if (min_exp is not None and min_exp <= 1.0) else 10
     if include_unknown_exp:
-        reasons.append("Unspecified experience level (no senior markers)")
+        reasons.append("Experience level unspecified (UNKNOWN); verify level before applying")
     else:
         exclusions.append("unknown_experience_excluded")
-    return MatchBucket.UNKNOWN_EXPERIENCE, unknown_points, reasons, exclusions
+    return MatchBucket.UNKNOWN_EXPERIENCE, unknown_points, effective_level, min_exp, reasons, exclusions
+
+
+def _compute_freshness(
+    published_at: datetime | None,
+    as_of: datetime,
+) -> tuple[float | None, FreshnessStatus]:
+    if published_at is None:
+        return None, FreshnessStatus.UNKNOWN
+    pub = published_at if published_at.tzinfo is not None else published_at.replace(tzinfo=timezone.utc)
+    age_days = max(0.0, round((as_of - pub).total_seconds() / 86400.0, 1))
+    if age_days <= 30.0:
+        return age_days, FreshnessStatus.FRESH
+    if age_days <= 90.0:
+        return age_days, FreshnessStatus.RECENT
+    if age_days <= 180.0:
+        return age_days, FreshnessStatus.AGING
+    return age_days, FreshnessStatus.STALE
 
 
 def _compute_tier(score: int, eligible: bool) -> MatchTier:
@@ -277,18 +453,32 @@ def match_job(
     include_unknown_exp: bool = False,
     include_non_tech: bool = False,
     include_remote_global: bool = False,
+    as_of: datetime | None = None,
     _compiled_matchers: list[tuple[str, str, re.Pattern[str]]] | None = None,
 ) -> JobMatchResult:
-    """Evaluate and score a single Job ORM instance against a CandidateProfile."""
+    """Evaluate hard eligibility first, then score suitability for a Job against CandidateProfile."""
     title = job.title or ""
-    exclusions: list[str] = []
     reasons: list[str] = []
+    eval_time = as_of or datetime.now(timezone.utc)
 
     apply_url = job.application_url or job.job_url or job.canonical_url or job.source_url
-    min_exp = float(job.min_experience_years) if job.min_experience_years is not None else None
     display_location = job.normalized_location or job.location
+    body_raw = job.description_text or job.description or ""
+    role_body = _extract_role_focused_body(body_raw)
+    age_days, freshness = _compute_freshness(job.published_at, eval_time)
+    is_evergreen = bool(_EVERGREEN_TITLE_RE.search(title))
+    is_tech_role, tech_reason = _assess_technical_role(job)
 
-    def _excluded_result(reason_codes: list[str], bucket: MatchBucket = MatchBucket.EXCLUDED) -> JobMatchResult:
+    def _excluded_result(
+        reason_codes: list[str],
+        *,
+        bucket: MatchBucket = MatchBucket.EXCLUDED,
+        effective_exp_level: str = job.experience_level,
+        effective_min_exp: float | None = (
+            float(job.min_experience_years) if job.min_experience_years is not None else None
+        ),
+        emp_cat: EmploymentCategory = EmploymentCategory.UNKNOWN,
+    ) -> JobMatchResult:
         return JobMatchResult(
             job_id=str(job.id),
             company_id=str(job.company_id),
@@ -297,14 +487,20 @@ def match_job(
             canonical_role=job.canonical_role,
             role_family=job.role_family,
             employment_type=job.employment_type,
-            experience_level=job.experience_level,
-            min_experience_years=min_exp,
+            employment_category=emp_cat,
+            experience_level=effective_exp_level,
+            min_experience_years=effective_min_exp,
             location=display_location,
             country=job.country,
             workplace_type=job.workplace_type,
             remote_eligibility=job.remote_eligibility,
             apply_url=apply_url,
             published_at=job.published_at,
+            published_age_days=age_days,
+            freshness_status=freshness,
+            is_evergreen=is_evergreen,
+            is_technical_role=is_tech_role,
+            technical_classification_reason=tech_reason,
             eligible=False,
             bucket=bucket,
             tier=MatchTier.LOW,
@@ -313,6 +509,7 @@ def match_job(
             exclusion_reasons=reason_codes,
         )
 
+    # --- Stage 1: Hard Eligibility Gates (zero score if any gate fails) ---
     if not job.is_active or job.status in {"CLOSED", "EXPIRED"}:
         return _excluded_result(["inactive_or_closed"])
 
@@ -329,26 +526,49 @@ def match_job(
     if geo_reason:
         reasons.append(geo_reason)
 
-    has_tech_title = bool(_TECH_TITLE_HINT_RE.search(title))
-    if not include_non_tech and _NON_TECH_TITLE_RE.search(title) and not has_tech_title:
+    if not include_non_tech and not is_tech_role:
         return _excluded_result(["non_tech_title"])
 
-    bucket, exp_points, exp_reasons, exp_exclusions = _evaluate_experience_bucket(
-        job,
-        profile,
-        include_unknown_exp=include_unknown_exp,
+    bucket, exp_points, effective_exp_level, min_exp, exp_reasons, exp_exclusions = (
+        _evaluate_experience_bucket(
+            job,
+            profile,
+            body_raw,
+            include_unknown_exp=include_unknown_exp,
+        )
     )
+    emp_category = _derive_employment_category(job, effective_exp_level, min_exp)
+
     if bucket == MatchBucket.EXCLUDED:
-        return _excluded_result(exp_exclusions, bucket=MatchBucket.EXCLUDED)
+        return _excluded_result(
+            exp_exclusions,
+            bucket=MatchBucket.EXCLUDED,
+            effective_exp_level=effective_exp_level,
+            effective_min_exp=min_exp,
+            emp_cat=emp_category,
+        )
     if bucket == MatchBucket.UNKNOWN_EXPERIENCE and not include_unknown_exp:
-        return _excluded_result(exp_exclusions, bucket=MatchBucket.UNKNOWN_EXPERIENCE)
+        return _excluded_result(
+            exp_exclusions,
+            bucket=MatchBucket.UNKNOWN_EXPERIENCE,
+            effective_exp_level=effective_exp_level,
+            effective_min_exp=min_exp,
+            emp_cat=emp_category,
+        )
     reasons.extend(exp_reasons)
 
-    # Role family score
+    # --- Stage 2: Suitability Scoring (relative fit ranking, NOT hiring probability) ---
+    has_tech_title = bool(_PROTECTED_TECH_ROLE_RE.search(title) or _TECH_TITLE_HINT_RE.search(title))
+    method = getattr(job, "role_classification_method", "unknown") or "unknown"
+    conf = getattr(job, "role_classification_confidence", "Low") or "Low"
+
     role_points = _ROLE_FAMILY_SCORES.get(job.role_family, 6)
     if job.role_family == "Other Technical Roles" and has_tech_title:
         role_points = 15
         reasons.append("Technical engineering keywords in job title")
+    elif method == "DESCRIPTION_CUE" and conf == "Low" and not has_tech_title:
+        role_points = min(role_points, 8)
+        reasons.append(f"Low-confidence role family cue ({job.role_family}); capped alignment")
     elif job.role_family in {
         "AI_ML",
         "AI & Machine Learning",
@@ -356,12 +576,14 @@ def match_job(
         "Software Engineering",
         "DATA_ENGINEERING_ANALYTICS",
         "Data Engineering & Analytics",
+        "CLOUD_INFRASTRUCTURE",
         "CLOUD_INFRASTRUCTURE_PLATFORM",
+        "DEVOPS_RELIABILITY",
         "Infrastructure, Cloud & Platform",
+        "SOLUTIONS_FORWARD_DEPLOYED",
     }:
         reasons.append(f"Role family aligned: {job.role_family}")
 
-    # Skill matching across title + metadata + cleaned description
     matchers = _compiled_matchers if _compiled_matchers is not None else _compile_skill_matchers(profile)
     meta_text = " ".join(
         part
@@ -374,8 +596,7 @@ def match_job(
         )
         if part
     )
-    body_text = job.description_text or job.description or ""
-    full_text = f"{meta_text}\n{body_text}"
+    full_text = f"{meta_text}\n{role_body}"
 
     matched_skills: dict[str, list[str]] = {}
     matched_in_title = False
@@ -390,7 +611,6 @@ def match_job(
                 matched_in_title = True
 
     unique_count = len(seen_skills)
-
     skill_points = min(25, unique_count * 4 + (3 if matched_in_title and unique_count > 0 else 0))
     if unique_count > 0:
         reasons.append(f"Matched {unique_count} profile skill(s)")
@@ -413,7 +633,8 @@ def match_job(
         canonical_role=job.canonical_role,
         role_family=job.role_family,
         employment_type=job.employment_type,
-        experience_level=job.experience_level,
+        employment_category=emp_category,
+        experience_level=effective_exp_level,
         min_experience_years=min_exp,
         location=display_location,
         country=job.country,
@@ -421,6 +642,11 @@ def match_job(
         remote_eligibility=job.remote_eligibility,
         apply_url=apply_url,
         published_at=job.published_at,
+        published_age_days=age_days,
+        freshness_status=freshness,
+        is_evergreen=is_evergreen,
+        is_technical_role=is_tech_role,
+        technical_classification_reason=tech_reason,
         eligible=True,
         bucket=bucket,
         tier=tier,
@@ -429,7 +655,7 @@ def match_job(
         matched_skills=matched_skills,
         matched_skill_count=unique_count,
         reasons=reasons,
-        exclusion_reasons=exclusions,
+        exclusion_reasons=[],
     )
 
 
@@ -440,14 +666,18 @@ def match_jobs(
     include_unknown_exp: bool = False,
     include_non_tech: bool = False,
     include_remote_global: bool = False,
+    max_age_days: int | None = None,
+    exclude_evergreen: bool = False,
     min_score: int = 0,
     company_filter: str | None = None,
     role_family_filter: str | None = None,
     limit: int | None = None,
+    as_of: datetime | None = None,
 ) -> MatchingReport:
     """Evaluate and rank an iterable of (Job, company_name) pairs."""
     active_profile = profile or get_candidate_profile()
     compiled = _compile_skill_matchers(active_profile)
+    eval_time = as_of or datetime.now(timezone.utc)
 
     total_evaluated = 0
     india_or_remote = 0
@@ -472,8 +702,37 @@ def match_jobs(
             include_unknown_exp=include_unknown_exp,
             include_non_tech=include_non_tech,
             include_remote_global=include_remote_global,
+            as_of=eval_time,
             _compiled_matchers=compiled,
         )
+
+        if result.eligible and exclude_evergreen and result.is_evergreen:
+            result = result.model_copy(
+                update={
+                    "eligible": False,
+                    "bucket": MatchBucket.EXCLUDED,
+                    "tier": MatchTier.LOW,
+                    "score": 0,
+                    "breakdown": ScoreBreakdown(),
+                    "exclusion_reasons": ["evergreen_excluded"],
+                }
+            )
+        if (
+            result.eligible
+            and max_age_days is not None
+            and result.published_age_days is not None
+            and result.published_age_days > max_age_days
+        ):
+            result = result.model_copy(
+                update={
+                    "eligible": False,
+                    "bucket": MatchBucket.EXCLUDED,
+                    "tier": MatchTier.LOW,
+                    "score": 0,
+                    "breakdown": ScoreBreakdown(),
+                    "exclusion_reasons": ["stale_posting_excluded"],
+                }
+            )
 
         if not result.eligible:
             excluded_count += 1
@@ -495,6 +754,30 @@ def match_jobs(
 
         eligible_results.append(result)
 
+    # Annotate legitimate multi-location variants non-destructively
+    loc_groups: dict[tuple[str, str], list[JobMatchResult]] = defaultdict(list)
+    for res in eligible_results:
+        loc_groups[(res.company_id, res.title.strip().lower())].append(res)
+
+    multi_loc_group_count = sum(1 for grp in loc_groups.values() if len(grp) > 1)
+    for grp in loc_groups.values():
+        if len(grp) > 1:
+            all_locs = [g.location or g.country or g.remote_eligibility for g in grp]
+            for g in grp:
+                own_loc = g.location or g.country or g.remote_eligibility
+                others = sorted({loc for loc in all_locs if loc and loc != own_loc})
+                g.location_variant_count = len(grp)
+                g.alternate_locations = others
+
+    freshness_summary: dict[str, int] = {}
+    evergreen_count = 0
+    for res in eligible_results:
+        freshness_summary[res.freshness_status.value] = (
+            freshness_summary.get(res.freshness_status.value, 0) + 1
+        )
+        if res.is_evergreen:
+            evergreen_count += 1
+
     eligible_results.sort(
         key=lambda item: (
             -item.score,
@@ -505,10 +788,7 @@ def match_jobs(
         )
     )
 
-    if limit is not None and limit >= 0:
-        ranked = eligible_results[:limit]
-    else:
-        ranked = eligible_results
+    ranked = eligible_results[:limit] if limit is not None and limit >= 0 else eligible_results
 
     return MatchingReport(
         profile_version=active_profile.profile_version,
@@ -518,6 +798,9 @@ def match_jobs(
         early_career_count=early_career_count,
         unknown_experience_count=unknown_exp_count,
         excluded_count=excluded_count,
+        evergreen_count=evergreen_count,
+        multi_location_groups=multi_loc_group_count,
+        freshness_summary=freshness_summary,
         exclusion_summary=dict(sorted(exclusion_summary.items(), key=lambda kv: (-kv[1], kv[0]))),
         matches=ranked,
     )
@@ -530,10 +813,13 @@ def match_jobs_from_session(
     include_unknown_exp: bool = False,
     include_non_tech: bool = False,
     include_remote_global: bool = False,
+    max_age_days: int | None = None,
+    exclude_evergreen: bool = False,
     min_score: int = 0,
     company_filter: str | None = None,
     role_family_filter: str | None = None,
     limit: int | None = None,
+    as_of: datetime | None = None,
 ) -> MatchingReport:
     """Load active jobs with company names from SQLAlchemy Session and rank them."""
     stmt = (
@@ -549,8 +835,11 @@ def match_jobs_from_session(
         include_unknown_exp=include_unknown_exp,
         include_non_tech=include_non_tech,
         include_remote_global=include_remote_global,
+        max_age_days=max_age_days,
+        exclude_evergreen=exclude_evergreen,
         min_score=min_score,
         company_filter=company_filter,
         role_family_filter=role_family_filter,
         limit=limit,
+        as_of=as_of,
     )

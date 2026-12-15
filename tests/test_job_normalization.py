@@ -186,6 +186,58 @@ def test_missing_malformed_fields_and_determinism() -> None:
         assert normalize_job(raw) == first
 
 
+def test_phase41_employment_and_experience_remediations() -> None:
+    # Prior/excluded internship experience on a New Grad posting must NOT set INTERNSHIP
+    new_grad_desc = (
+        "Minimum requirements: A Bachelor's degree in computer science. "
+        "New grad candidates should have no more than 18 months of professional experience "
+        "(excluding internship experience). Experience from previous internships welcome."
+    )
+    emp_ng, _ = normalize_employment_type("Software Engineer, New Grad", new_grad_desc)
+    assert emp_ng == NormalizedEmploymentType.UNKNOWN
+    exp_ng, _, _, _ = normalize_experience_level("Software Engineer, New Grad", new_grad_desc)
+    assert exp_ng == NormalizedExperienceLevel.GRADUATE
+
+    # 'X plus years' (MongoDB TSE)
+    lvl_plus, mn_plus, _, _ = normalize_experience_level(
+        "Technical Services Engineer",
+        "Our ideal TSE candidate should also have 6 plus years of experience.",
+    )
+    assert lvl_plus == NormalizedExperienceLevel.SENIOR
+    assert mn_plus == 6.0
+
+    # 'between X and Y years'
+    lvl_btw, mn_btw, mx_btw, _ = normalize_experience_level(
+        "Backend Engineer",
+        "Candidates must have between 2 and 4 years of relevant work experience.",
+    )
+    assert lvl_btw == NormalizedExperienceLevel.MID_LEVEL
+    assert mn_btw == 2.0 and mx_btw == 4.0
+
+    # Company track record boilerplate must not conflict with mandatory minimum years
+    lvl_tower, mn_tower, _, _ = normalize_experience_level(
+        "Quantitative Developer",
+        "We have a 25+ year track record of innovation. Minimum of 2 years of software development experience preferably in C++.",
+    )
+    assert lvl_tower == NormalizedExperienceLevel.MID_LEVEL
+    assert mn_tower == 2.0
+
+    # Qualitative extensive industry experience (Databricks Evergreen)
+    lvl_ext, _, _, _ = normalize_experience_level(
+        "Evergreen - AI Engineer, AI FDE",
+        "Extensive years of hands-on industry data science experience leveraging PyTorch.",
+    )
+    assert lvl_ext == NormalizedExperienceLevel.SENIOR
+
+    # Preferred-only experience must NOT become mandatory seniority
+    lvl_pref, mn_pref, _, _ = normalize_experience_level(
+        "Software Engineer",
+        "Preferred: 5+ years of cloud infrastructure experience.",
+    )
+    assert lvl_pref == NormalizedExperienceLevel.UNKNOWN
+    assert mn_pref is None
+
+
 def test_normalizer_does_not_import_candidate_profile() -> None:
     norm_dir = Path("src/intern_tracker/normalization")
     for py_file in norm_dir.glob("*.py"):
