@@ -42,69 +42,94 @@ _EVERGREEN_TITLE_RE = re.compile(
 
 # Explicit legitimate technical role titles that contextual checks must preserve
 _PROTECTED_TECH_ROLE_RE = re.compile(
-    r"\b(?:"
+    r"(?<![a-z0-9])(?:"
     r"software engineer(?:ing)?|software developer|"
     r"backend (?:engineer|developer|interns?)|front[\s-]?end (?:engineer|developer|interns?)|"
     r"full[\s-]?stack (?:engineer|developer|interns?)|"
     r"data engineer(?:ing)?|data scientist|analytics engineer|"
     r"ai engineer|ml engineer|machine learning engineer|applied ai engineer|"
+    r"ai native builder|generative ai engineer|llm engineer|"
     r"technical support engineer|technical services engineer|"
-    r"sales engineer|solutions? engineer|forward deployed engineer|"
-    r"devops engineer|site reliability engineer|\bsre\b|"
-    r"security engineer|cloud engineer|platform engineer|infrastructure engineer|"
-    r"embedded (?:software )?engineer|robotics engineer|"
-    r"qa engineer|sdet|automation engineer|"
+    r"sales engineer|technical solutions? engineer|solutions? engineer|forward deployed engineer|"
+    r"growth engineer(?:ing)?|technical risk engineer|"
+    r"devops engineer|site reliability engineer|site operations engineer|\bsre\b|"
+    r"security engineer|cloud engineer|core platform engineer|platform engineer|infrastructure engineer|"
+    r"server administrat(?:or|ior) engineer|network delivery engineer|"
+    r"embedded (?:software|sw|systems?) (?:engineer|developer|interns?)|robotics engineer|"
+    r"qa engineer(?:ing)?(?:\s+applied ai)?|sdet|automation engineer|"
     r"quantitative developer|quantitative researcher|"
-    r"developer advocate|\bsde\b|\bswe\b"
-    r")\b",
+    r"developer relations engineer|developer advocate|\bdevrel\b|\bsde\b|\bswe\b"
+    r")(?![a-z0-9])",
     re.IGNORECASE,
 )
 
 # Contextual non-technical functions identified in Phase 4 audit
 _NON_TECH_FUNCTION_RE = re.compile(
-    r"\b(?:"
-    r"hr|human resources|talent acquisition|talent discovery|sourcer|recruiter|recruiting|"
-    r"recruitment coordinator|people partner|people support|people operations|university recruiter|"
+    r"(?<![a-z0-9])(?:"
+    r"hr|human resources|hrbp|ta partner|talent acquisition|talent discovery|talent management|"
+    r"sourcer|recruiter|recruiting|recruitment coordinator|people partner|people support|"
+    r"people operations|university recruiter|"
     r"benefits admin(?:istration|stration)|global benefits|"
-    r"accounting|accountant|chartered accountant|ca pass|"
-    r"business finance|financial analyst|finance content|fp&a|payroll|"
-    r"accounts payable|accounts receivable|\btax\b|internal audit|"
-    r"influencer marketing|field marketing|growth affiliates|campaign management|"
-    r"traffic management|brand marketing|digital marketing|content\s*-\s*intern|"
-    r"content creator|copywriter|social media|"
+    r"accounting|accountant|chartered accountant|ca pass|ca industrial trainee|"
+    r"business finance|corporate finance|financial analyst|finance content|fp&a|payroll|"
+    r"accounts payable|accounts receivable|\btax\b|internal audit|audit-qa review|"
+    r"billing ops|custody|trade confirmation|"
+    r"influencer marketing|field marketing|event marketing|growth strategy|growth affiliates|"
+    r"campaign management|traffic management|brand marketing|digital marketing|"
+    r"content\s*-\s*intern|content creator|copywriter|social media|"
+    r"corporate communications|public relations|pr specialist|seo specialist|community manager|fnb content|"
     r"deal operations|growth operations|fraud operations|business operations|"
-    r"team leader|motor insurance|health insurance|insurance|"
-    r"tele\s*caller|telecaller|customer support|customer service|service operation|"
+    r"operations analyst(?:\s*[,-]\s*programmatic|\s+ads)?|"
+    r"risk investigator|team leader|motor insurance|health insurance|insurance|"
+    r"tele[\s-]*sales|telesales|tele[\s-]*caller|telecaller|"
+    r"customer support|customer service|customer experience specialist|service operation|support analyst|"
     r"field facilitator|sales executive|account executive|business development|"
-    r"legal counsel|paralegal|company secretary|"
-    r"product design|ux design|ui/ux|graphic design|interaction designer|"
-    r"design implementation consultant|filmmaker|execution trader|\bcst\b"
-    r")\b",
+    r"inside sales|enterprise sales|regional sales|field sales|"
+    r"legal analyst|legal counsel|legal operations|compliance officer|regulatory compliance|"
+    r"paralegal|company secretary|"
+    r"product design|ux design|ui/ux|graphic design(?:er)?|interaction designer|"
+    r"motion designer|brand designer|associate designer|"
+    r"videographer|video editor|video production|filmmaker|"
+    r"design implementation consultant|solutions consultant|solutions? assistant|execution trader|\bcst\b|"
+    r"city ceo|zonal head|regional head|\bccm\b|crew captain|captain[\s_-]*\d+|visa expert|executive assistant|"
+    r"process planner|mechanical process|kannada linguist|\blinguist\b|"
+    r"associate business analyst|talent analytics|currencies,\s*fx|futures\s*&\s*options\s*execution|"
+    r"payment lifecycle|business management associate|reentry program|phone\s*&\s*pivot audit|"
+    r"executives|ex-founders?"
+    r")(?![a-z0-9])",
     re.IGNORECASE,
 )
 
 _TECH_TITLE_HINT_RE = re.compile(
-    r"\b(?:"
+    r"(?<![a-z0-9])(?:"
     r"software|engineer|developer|programmer|sde|swe|"
-    r"backend|back[\s-]end|frontend|front[\s-]end|full[\s-]?stack|"
+    r"backend|back[\s-]end|frontend|front[\s-]?end|full[\s-]?stack|"
     r"machine learning|ml|artificial intelligence|data scientist|"
     r"data engineer|data analyst|analytics engineer|devops|sre|"
     r"reliability|cloud|infrastructure|security|platform|mobile|android|ios|quantitative"
-    r")\b",
+    r")(?![a-z0-9])",
     re.IGNORECASE,
 )
 
 _EXPLICIT_TITLE_EXPERIENCE_RE = re.compile(
-    r"\b(\d+)\s*(?:\+|to|-|–)\s*(?:\d+\s*)?(?:yrs?|years?)\b",
+    r"(?<!\w)\(?\s*(\d+)\s*(?:\+|to|-|–|—)\s*(?:\d+\s*)?\)?\s*(?:yrs?|years?|yoe)\b"
+    r"|(?<!\w)(\d+)\s*yoe\b",
     re.IGNORECASE,
 )
 
 _SENIOR_TITLE_RE = re.compile(
-    r"\b(?:"
-    r"senior|sr\.?|staff|principal|lead|team leader|manager|director|head of|"
-    r"vp|vice president|dgm|agm|gm|chief|architect|distinguished|fellow|"
-    r"ii|iii|iv|v"
-    r")\b",
+    r"(?<![a-z0-9])(?:"
+    r"senior|sr\.?|staff|principal|"
+    r"lead(?:\s+(?:engineer|developer|software|data|ml|ai|architect|devops|sre|qa|platform|cloud|security|analytics|product|ops|team))?|"
+    r"team[\s_-]*leader|"
+    r"(?<!junior\s)(?<!associate\s)(?<!entry[\s-]level\s)architect|"
+    r"manager|director|"
+    r"head\s+of|(?:zonal|regional|cluster|country|city|branch|center|department|vertical)[\s_-]+head|"
+    r"vp|vice[\s_-]*president|\bavp\b|\bhod\b|dgm|agm|\bgm\b|chief|\bceo\b|"
+    r"distinguished|fellow|"
+    r"ii|iii|iv|v|"
+    r"(?:sde|swe|engineer|developer|admin(?:istrator)?|analyst|specialist|scientist|consultant)[\s_-]+(?:2|3|4|5)"
+    r")(?![a-z0-9])",
     re.IGNORECASE,
 )
 
@@ -123,21 +148,29 @@ _NEW_GRAD_TITLE_RE = re.compile(
 )
 
 _FOOTER_BOILERPLATE_RE = re.compile(
-    r"(?:^|\n|\.\s+)(?:"
+    r"(?:^|\n|\.\s+|\s)(?:"
     r"Inclusion @|"
     r"Equal Opportunity Employer|"
     r"EEO IS THE LAW|"
-    r"Our Commitment to Diversity"
+    r"Our Commitment to Diversity|"
+    r"Additional Information\s+PhonePe\s+Full\s+Time\s+Employee\s+Benefits|"
+    r"Full[\s-]+Time\s+Employee\s+Benefits\s*\(\s*Not\s+applicable\s+for\s+Intern|"
+    r"Swiggy\s+is\s+proud\s+to\s+be\s+an\s+equal\s+opportunity"
     r")",
     re.IGNORECASE,
 )
 
 _TRAILING_ABOUT_BOILERPLATE_RE = re.compile(
     r"(?:^|\n|\.\s+)(?:"
-    r"About (?:Databricks|MongoDB|Rubrik|Stripe|WorldQuant|Tower Research|HighRadius|CRED|TrueFoundry|Druva|Elastic|Paytm|the Company)\b|"
+    r"About (?:Databricks|MongoDB|Rubrik|Stripe|WorldQuant|Tower Research|HighRadius|CRED|TrueFoundry|Druva|Elastic|Paytm|PhonePe|Swiggy|Coinbase|Airbnb|Adobe|Salesforce|Cisco|Nvidia|Qualcomm|Uber|Barclays|Google|Microsoft|Meta|Amazon|PayPal|Atlassian|Oracle|the Company)\b|"
     r"Join Us in Securing"
     r")",
     re.IGNORECASE,
+)
+
+_LEADING_COMPANY_DESC_RE = re.compile(
+    r"^\s*Company Description\b.*?\b(?=Job Description\b|About the Role\b|Role Overview\b|What You['’]?ll Do\b|Responsibilities\b)",
+    re.IGNORECASE | re.DOTALL,
 )
 
 _ROLE_FAMILY_SCORES: dict[str, int] = {
@@ -219,17 +252,18 @@ def _compile_skill_matchers(
 
 
 def _extract_role_focused_body(body_text: str) -> str:
-    """Trim trailing company marketing/EEO boilerplate to prevent false skill hits."""
+    """Trim leading company pitch and trailing marketing/benefits boilerplate."""
     if not body_text:
         return ""
-    cutoff = len(body_text)
-    if m_footer := _FOOTER_BOILERPLATE_RE.search(body_text):
+    trimmed = _LEADING_COMPANY_DESC_RE.sub("", body_text)
+    cutoff = len(trimmed)
+    if m_footer := _FOOTER_BOILERPLATE_RE.search(trimmed):
         if m_footer.start() >= 20:
             cutoff = min(cutoff, m_footer.start())
-    if m_about := _TRAILING_ABOUT_BOILERPLATE_RE.search(body_text):
+    if m_about := _TRAILING_ABOUT_BOILERPLATE_RE.search(trimmed):
         if m_about.start() >= 180:
             cutoff = min(cutoff, m_about.start())
-    return body_text[:cutoff].strip()
+    return trimmed[:cutoff].strip()
 
 
 def _assess_technical_role(job: Job) -> tuple[bool, str]:
@@ -363,7 +397,7 @@ def _evaluate_experience_bucket(
         return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
 
     title_exp_match = _EXPLICIT_TITLE_EXPERIENCE_RE.search(title)
-    if title_exp_match and int(title_exp_match.group(1)) > 2:
+    if title_exp_match and int(title_exp_match.group(1) or title_exp_match.group(2)) > 2:
         exclusions.append("min_experience_exceeds_2y")
         return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
 
@@ -563,7 +597,9 @@ def match_job(
     conf = getattr(job, "role_classification_confidence", "Low") or "Low"
 
     role_points = _ROLE_FAMILY_SCORES.get(job.role_family, 6)
-    if job.role_family == "Other Technical Roles" and has_tech_title:
+    if not is_tech_role:
+        role_points = min(role_points, 4)
+    elif job.role_family == "Other Technical Roles" and has_tech_title:
         role_points = 15
         reasons.append("Technical engineering keywords in job title")
     elif method == "DESCRIPTION_CUE" and conf == "Low" and not has_tech_title:
@@ -612,6 +648,8 @@ def match_job(
 
     unique_count = len(seen_skills)
     skill_points = min(25, unique_count * 4 + (3 if matched_in_title and unique_count > 0 else 0))
+    if not is_tech_role:
+        skill_points = min(skill_points, 8)
     if unique_count > 0:
         reasons.append(f"Matched {unique_count} profile skill(s)")
 

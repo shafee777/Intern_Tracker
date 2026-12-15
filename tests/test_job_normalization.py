@@ -238,6 +238,68 @@ def test_phase41_employment_and_experience_remediations() -> None:
     assert mn_pref is None
 
 
+def test_phase43_yoe_negation_and_boilerplate_guards() -> None:
+    # Workstream A: parenthesized YOE / yrs / minimum / at least formats
+    cases = [
+        ("Software Engineer - Backend (5-7) YOE, Core", "Build APIs.", NormalizedExperienceLevel.SENIOR, 5.0, 7.0),
+        ("Backend Engineer", "(2 to 4 Years) in Python.", NormalizedExperienceLevel.MID_LEVEL, 2.0, 4.0),
+        ("Cloud Engineer", "5+ YOE in Kubernetes.", NormalizedExperienceLevel.SENIOR, 5.0, None),
+        ("AI Engineer", "Minimum 2 years of ML production experience.", NormalizedExperienceLevel.MID_LEVEL, 2.0, None),
+        ("Platform Engineer", "At least 4 years building cloud systems.", NormalizedExperienceLevel.MID_LEVEL, 4.0, None),
+        ("Data Engineer", "2–5 years of relevant experience in SQL.", NormalizedExperienceLevel.MID_LEVEL, 2.0, 5.0),
+        ("SRE", "3+ yrs managing AWS deployments.", NormalizedExperienceLevel.MID_LEVEL, 3.0, None),
+    ]
+    for title, desc, expected_lvl, exp_min, exp_max in cases:
+        lvl, mn, mx, _ = normalize_experience_level(title, desc)
+        assert lvl == expected_lvl, f"Failed for {title} / {desc}"
+        assert mn == exp_min
+        assert mx == exp_max
+
+    # Boilerplate guards: founding date, graduation year, degree duration, collaboration with seniors
+    lvl_guard, mn_guard, _, _ = normalize_experience_level(
+        "Software Engineering Intern",
+        (
+            "Founded in 2018. Pursuing a 4-year bachelor's degree, Class of 2026. "
+            "Work closely with senior engineers on Python services."
+        ),
+    )
+    assert lvl_guard == NormalizedExperienceLevel.INTERNSHIP
+    assert mn_guard is None
+
+    # Workstream B: delimiter-tolerant seniority and Junior Architect preservation
+    lvl_bosch, _, _, _ = normalize_experience_level("IN_RBIC_Senior Engineer_FLM_ChkP", "Embedded C.")
+    assert lvl_bosch == NormalizedExperienceLevel.SENIOR
+
+    lvl_jr_arch, _, _, _ = normalize_experience_level(
+        "Junior Architect", "Entry-level architecture assistant role with Python."
+    )
+    assert lvl_jr_arch == NormalizedExperienceLevel.ENTRY_LEVEL
+
+    # Workstream E: negated internship phrases & PhonePe benefits footer must NOT yield INTERNSHIP
+    composio_desc = "Experience: 2-4 years in product management. It is not internship-shaped."
+    emp_comp, _ = normalize_employment_type("APM - integrations", composio_desc)
+    lvl_comp, mn_comp, mx_comp, _ = normalize_experience_level("APM - integrations", composio_desc)
+    assert emp_comp == NormalizedEmploymentType.UNKNOWN
+    assert lvl_comp == NormalizedExperienceLevel.MID_LEVEL
+    assert mn_comp == 2.0 and mx_comp == 4.0
+
+    phonepe_desc = (
+        "Manage internal servers. "
+        "Additional Information PhonePe Full Time Employee Benefits (Not applicable for Intern or Contract Roles) Medical."
+    )
+    emp_pp, _ = normalize_employment_type("Platform Engineer 2", phonepe_desc)
+    lvl_pp, _, _, _ = normalize_experience_level("Platform Engineer 2", phonepe_desc, raw_experience="Mid-Senior Level")
+    assert emp_pp != NormalizedEmploymentType.INTERNSHIP
+    assert lvl_pp == NormalizedExperienceLevel.SENIOR
+
+    # Compatible overlapping lower bounds ("Minimum 1 year" + "1 to 3 Years") must NOT conflict to UNKNOWN
+    lvl_ba, mn_ba, mx_ba, _ = normalize_experience_level(
+        "Business Analyst (1 to 3 Years)", "Minimum 1 year of SQL analytics required."
+    )
+    assert lvl_ba == NormalizedExperienceLevel.MID_LEVEL
+    assert mn_ba == 1.0 and mx_ba == 3.0
+
+
 def test_normalizer_does_not_import_candidate_profile() -> None:
     norm_dir = Path("src/intern_tracker/normalization")
     for py_file in norm_dir.glob("*.py"):

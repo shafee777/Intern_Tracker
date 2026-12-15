@@ -285,6 +285,26 @@ def test_reviewed_broad_and_ambiguous_titles() -> None:
     assert r_ase.confidence == "HIGH"
     assert r_ase.employment_type is None
 
+    # Phase 4.3: New-ATS role aliases and non-exclusion when 'senior' only appears in collaborative JD text
+    r_phase43_cases = [
+        (
+            "Software Engineer - Systems & Reliability",
+            "Collaborate with senior engineers on scalable services and incident response.",
+            {"SOFTWARE_ENGINEERING", "DEVOPS_RELIABILITY"},
+        ),
+        ("Core Platform Engineer", "Build distributed cloud infrastructure.", {"CLOUD_INFRASTRUCTURE"}),
+        ("Site Operations Engineer", "Operate cloud servers.", {"CLOUD_INFRASTRUCTURE"}),
+        ("Server Administrator Engineer", "Manage Linux hosts.", {"CLOUD_INFRASTRUCTURE"}),
+        ("Embedded Software Developer", "Write C firmware.", {"EMBEDDED_SYSTEMS"}),
+        ("QA Engineer Applied AI", "Write automated tests for LLM pipelines.", {"QUALITY_ENGINEERING_TESTING"}),
+        ("AI Native Builder", "Ship agentic AI workflows.", {"AI_ML"}),
+        ("Associate Product Manager", "Define roadmap and product specs.", {"PRODUCT_MANAGEMENT"}),
+    ]
+    for title, desc, allowed_families in r_phase43_cases:
+        res = classify_role(title, desc, taxonomy=tax)
+        assert res.role_family in allowed_families, f"{title} got {res.role_family} ({res.classification_method})"
+        assert res.confidence in {"HIGH", "MEDIUM"}
+
 
 def test_determinism_original_title_preservation_and_fixtures() -> None:
     tax = load_role_taxonomy()

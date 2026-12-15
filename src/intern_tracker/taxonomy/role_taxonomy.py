@@ -139,6 +139,21 @@ def classify_role(
     normalized_desc = _normalize_description(description)
 
     # Step 2: Fast combined exclusion check across title and description
+    # Seniority-level words (senior/principal/director/vp/manager/staff) inside a description
+    # often refer to mentors or collaborating teams, so only apply them when matched in the title.
+    _TITLE_ONLY_EXCLUSIONS = {
+        "senior",
+        "staff engineer",
+        "staff software",
+        "staff developer",
+        "staff ai",
+        "staff ml",
+        "staff data",
+        "principal",
+        "director",
+        "vp",
+        "manager",
+    }
     triggered_exclusions: set[str] = set()
     if tax._all_exclusions_regex is not None:
         if normalized_title:
@@ -147,7 +162,9 @@ def classify_role(
             )
         if normalized_desc:
             triggered_exclusions.update(
-                m.group(1).lower() for m in tax._all_exclusions_regex.finditer(normalized_desc)
+                kw
+                for m in tax._all_exclusions_regex.finditer(normalized_desc)
+                if (kw := m.group(1).lower()) not in _TITLE_ONLY_EXCLUSIONS
             )
 
     remaining: list[RoleEntry] = []

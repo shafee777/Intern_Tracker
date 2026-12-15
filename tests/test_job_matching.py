@@ -490,3 +490,119 @@ def test_phase41_boilerplate_isolation_freshness_and_multi_location() -> None:
     assert filtered.exclusion_summary["evergreen_excluded"] == 2
     assert filtered.exclusion_summary["stale_posting_excluded"] == 1
 
+
+def test_phase43_false_positives_protected_tech_seniority_and_hygiene() -> None:
+    profile = get_candidate_profile()
+    company = _make_company(name="Phase43Co")
+
+    # 1. Phase 4.2/4.3 non-technical false positives must be excluded with score=0 even in relaxed mode
+    non_tech_fp_titles = [
+        "Legal Analyst",
+        "Growth Strategy Associate",
+        "Event Marketing Intern",
+        "CA Industrial Trainee",
+        "Graphic Designer",
+        "Videographer",
+        "Video Editor",
+        "Risk Investigator, T&S Ops",
+        "City CEO",
+        "Tele-Sales Executive",
+        "Visa Expert",
+        "CREW Captain",
+        "Captain 2",
+        "Motion Designer 1",
+        "Brand Designer I",
+        "Talent Analytics Specialist",
+        "Talent Management Specialist",
+        "Operations Analyst, Programmatic Ads",
+    ]
+    fp_jobs = [
+        _make_job(
+            company.company_id,
+            title=title,
+            description_text="Requires Python, SQL, AI, RAG, Docker, Cloud Computing.",
+            employment_type="INTERNSHIP" if "Intern" in title else "UNKNOWN",
+            experience_level="INTERNSHIP" if "Intern" in title else "UNKNOWN",
+            role_family="SOLUTIONS_FORWARD_DEPLOYED",
+        )
+        for title in non_tech_fp_titles
+    ]
+    fp_report = match_jobs([(j, "Phase43Co") for j in fp_jobs], profile, include_unknown_exp=True)
+    assert fp_report.eligible_count == 0
+    for j in fp_jobs:
+        r = match_job(j, "Phase43Co", profile, include_unknown_exp=True)
+        assert r.eligible is False, f"{j.title} should be excluded as non-technical"
+        assert r.score == 0
+
+    # 2. Delimiter-separated seniority, YOE title patterns, and Grade-2 titles must be excluded
+    senior_titles = [
+        "IN_RBIC_Senior Engineer_FLM_ChkP",
+        "Senior_Engineer",
+        "Sr-Software-Engineer",
+        "Principal (Platform Engineer)",
+        "Software Engineer - Backend (5-7) YOE, Core",
+        "Platform Engineer 2",
+        "System Admin 2",
+    ]
+    for title in senior_titles:
+        j = _make_job(
+            company.company_id,
+            title=title,
+            description_text="Python, Docker, Kubernetes",
+            employment_type="UNKNOWN",
+            experience_level="UNKNOWN",
+            role_family="SOFTWARE_ENGINEERING",
+        )
+        r = match_job(j, "Phase43Co", profile, include_unknown_exp=True)
+        assert r.eligible is False, f"Senior/YOE title '{title}' must be excluded"
+        assert r.score == 0
+
+    # 3. Protected legitimate tech roles must remain eligible when early-career or unknown-exp
+    protected_tech = [
+        ("Growth Engineer", "SOFTWARE_ENGINEERING"),
+        ("Technical Risk Engineer", "CYBERSECURITY"),
+        ("Security Engineer", "CYBERSECURITY"),
+        ("AI Engineer", "AI_ML"),
+        ("AI Native Builder", "AI_ML"),
+        ("Technical Solutions Engineer", "SOLUTIONS_FORWARD_DEPLOYED"),
+        ("Forward Deployed Engineer", "SOLUTIONS_FORWARD_DEPLOYED"),
+        ("QA Engineer Applied AI", "QUALITY_ENGINEERING_TESTING"),
+        ("Platform Engineer", "CLOUD_INFRASTRUCTURE"),
+        ("Data Engineer", "DATA_ENGINEERING_ANALYTICS"),
+        ("Developer Relations Engineer", "DEVELOPER_RELATIONS_EXPERIENCE"),
+        ("Junior Architect", "SOFTWARE_ENGINEERING"),
+    ]
+    for title, fam in protected_tech:
+        j = _make_job(
+            company.company_id,
+            title=title,
+            description_text="Build services with Python, SQL, LLMs, RAG, Docker.",
+            employment_type="UNKNOWN",
+            experience_level="ENTRY_LEVEL",
+            role_family=fam,
+        )
+        r = match_job(j, "Phase43Co", profile, include_unknown_exp=False)
+        assert r.eligible is True, f"Protected tech role '{title}' must remain eligible"
+        assert r.is_technical_role is True
+
+    # 4. SmartRecruiters Company Description + PhonePe Benefits footer must NOT pollute skill matching
+    pp_job = _make_job(
+        company.company_id,
+        title="Associate Software Engineer",
+        description_text=(
+            "Company Description PhonePe builds Python AI ML Cloud Docker infrastructure at scale. "
+            "Job Description Build Java REST APIs and SQL schemas. "
+            "Additional Information PhonePe Full Time Employee Benefits "
+            "(Not applicable for Intern or Contract Roles) Docker Kubernetes RAG."
+        ),
+        employment_type="FULL_TIME",
+        experience_level="ENTRY_LEVEL",
+        role_family="SOFTWARE_ENGINEERING",
+    )
+    res_pp = match_job(pp_job, "PhonePe", profile, include_unknown_exp=False)
+    assert res_pp.eligible is True
+    assert "Java" in res_pp.matched_skills.get("programming", [])
+    assert "SQL" in res_pp.matched_skills.get("programming", [])
+    assert "Docker" not in res_pp.matched_skills.get("infrastructure", [])
+    assert "RAG" not in res_pp.matched_skills.get("ai_ml", [])
+

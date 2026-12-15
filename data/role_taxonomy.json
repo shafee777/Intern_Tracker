@@ -60,7 +60,8 @@
         "database engineer",
         "database engineering intern",
         "junior database developer",
-        "associate product engineer"
+        "associate product engineer",
+        "exceptional engineer"
       ],
       "include_keywords": ["software", "coding", "api", "application"],
       "exclusion_keywords": [
@@ -276,7 +277,8 @@
         "llm engineering intern",
         "rag engineering intern",
         "agentic ai intern",
-        "genai intern"
+        "genai intern",
+        "ai native builder"
       ],
       "include_keywords": ["generative ai", "llm", "rag", "agentic", "applied ai"],
       "exclusion_keywords": ["senior", "staff engineer", "staff ai", "principal", "5+ years"],
@@ -491,7 +493,12 @@
         "junior network engineer",
         "database administrator",
         "database administrator intern",
-        "technical operations engineer"
+        "technical operations engineer",
+        "core platform engineer",
+        "site operations engineer",
+        "server administrator",
+        "server administrator engineer",
+        "system administrator"
       ],
       "include_keywords": ["cloud", "platform", "infrastructure", "network", "dba"],
       "exclusion_keywords": ["senior", "staff engineer", "principal", "5+ years"],
@@ -527,7 +534,14 @@
         "release engineer",
         "release engineering intern",
         "build engineer",
-        "build and tools engineering intern"
+        "build and tools engineering intern",
+        "software engineer systems and reliability",
+        "software engineer systems and reliablity",
+        "software engineer systems reliability",
+        "software engineer - systems & reliability",
+        "software engineer - systems and reliability",
+        "software engineer - systems and reliablity",
+        "systems & reliability engineer"
       ],
       "include_keywords": ["devops", "sre", "reliability", "release", "build"],
       "exclusion_keywords": ["senior", "staff engineer", "principal", "5+ years"],
@@ -591,7 +605,8 @@
         "performance test engineer",
         "software quality engineer",
         "software validation engineer",
-        "test automation engineer"
+        "test automation engineer",
+        "qa engineer applied ai"
       ],
       "include_keywords": ["qa", "sdet", "test automation", "quality", "validation"],
       "exclusion_keywords": ["senior", "staff engineer", "manager", "5+ years"],
@@ -619,7 +634,9 @@
         "embedded systems engineer",
         "systems programming engineer",
         "systems software engineer",
-        "hardware software engineer"
+        "hardware software engineer",
+        "embedded software developer",
+        "embedded sw developer"
       ],
       "include_keywords": ["embedded", "firmware", "systems programming"],
       "exclusion_keywords": ["senior", "staff engineer", "principal", "5+ years"],
