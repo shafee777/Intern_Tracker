@@ -1,0 +1,122 @@
+"""CLI for Phase 4 deterministic candidate-to-job matching."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+from intern_tracker.config import get_candidate_profile, get_settings
+from intern_tracker.db import create_db_engine, create_session_factory, init_database
+from intern_tracker.logging_config import configure_logging
+from intern_tracker.matching import MatchingReport, match_jobs_from_session
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="match_jobs.py",
+        description="Intern Tracker - Candidate-to-Job Matching & Ranking CLI",
+    )
+    parser.add_argument("--database-url", default=None)
+    parser.add_argument("--profile", default=None, help="Optional path to candidate_profile.json.")
+    parser.add_argument("--limit", type=int, default=25, help="Max matches to display (0 = all).")
+    parser.add_argument("--min-score", type=int, default=0, help="Minimum score (0-100).")
+    parser.add_argument(
+        "--include-unknown-exp",
+        action="store_true",
+        help="Include India/remote roles whose experience level is UNKNOWN (still excludes senior/lead titles).",
+    )
+    parser.add_argument(
+        "--include-non-tech",
+        action="store_true",
+        help="Include non-technical roles (HR, Finance, Recruiting, Content).",
+    )
+    parser.add_argument(
+        "--include-remote-global",
+        action="store_true",
+        help="Include REMOTE_GLOBAL roles in addition to India and REMOTE_INDIA.",
+    )
+    parser.add_argument("--company", default=None, help="Case-insensitive company name filter.")
+    parser.add_argument("--role-family", default=None, help="Case-insensitive role family filter.")
+    parser.add_argument("--json", action="store_true", help="Print full JSON MatchingReport.")
+    parser.add_argument("--output", default=None, help="Optional path to write JSON MatchingReport.")
+    return parser
+
+
+def _print_summary(report: MatchingReport) -> None:
+    print(
+        f"Evaluated {report.total_jobs_evaluated} active jobs | "
+        f"India/Remote-India: {report.india_or_remote_jobs} | "
+        f"Eligible: {report.eligible_count} "
+        f"(early-career: {report.early_career_count}, unknown-exp: {report.unknown_experience_count}) | "
+        f"Excluded: {report.excluded_count}"
+    )
+    if not report.matches:
+        print("No matching jobs found for the selected filters.")
+        return
+
+    print("-" * 100)
+    for idx, match in enumerate(report.matches, start=1):
+        skills = list(dict.fromkeys(s for items in match.matched_skills.values() for s in items))
+        skill_preview = ", ".join(skills[:6])
+        if len(skills) > 6:
+            skill_preview += f" (+{len(skills) - 6} more)"
+        loc = match.location or match.country or match.remote_eligibility
+        print(
+            f"[{idx:02d}] {match.score:3d}/100 ({match.tier.value:6s}) | "
+            f"{match.company_name} - {match.title}"
+        )
+        print(
+            f"     role={match.role_family} | bucket={match.bucket.value} | "
+            f"emp={match.employment_type} | exp={match.experience_level} | loc={loc}"
+        )
+        if skill_preview:
+            print(f"     skills: {skill_preview}")
+        if match.apply_url:
+            print(f"     apply : {match.apply_url}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    configure_logging()
+
+    settings = get_settings(args.database_url)
+    profile = get_candidate_profile(args.profile)
+    engine = create_db_engine(settings.database_url)
+    init_database(engine)
+    SessionFactory = create_session_factory(engine)
+
+    effective_limit = None if args.limit is not None and args.limit <= 0 else args.limit
+    with SessionFactory() as session:
+        report = match_jobs_from_session(
+            session,
+            profile=profile,
+            include_unknown_exp=args.include_unknown_exp,
+            include_non_tech=args.include_non_tech,
+            include_remote_global=args.include_remote_global,
+            min_score=args.min_score,
+            company_filter=args.company,
+            role_family_filter=args.role_family,
+            limit=effective_limit,
+        )
+
+    payload = report.model_dump(mode="json")
+    if args.output:
+        out_path = Path(args.output)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+
+    if args.json:
+        print(json.dumps(payload, indent=2, default=str))
+    else:
+        _print_summary(report)
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

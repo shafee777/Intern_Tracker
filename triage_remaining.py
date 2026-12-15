@@ -455,11 +455,16 @@ async def render(browser, url: str) -> str:
     seen: list[str] = []
     page.on("request", lambda req: seen.append(req.url))
     try:
-        await page.goto(url, wait_until="networkidle", timeout=25000)
-        html = await page.content()
-        frames = [fr.url for fr in page.frames]
-    except Exception:
-        html, frames = "", []
+        try:
+            await page.goto(url, wait_until="domcontentloaded", timeout=25000)
+            await page.wait_for_timeout(6000)      # let the SPA fire its job-board XHRs (networkidle often never fires)
+        except Exception:
+            pass                                    # keep whatever was captured so far
+        try:
+            html = await page.content()
+            frames = [fr.url for fr in page.frames]
+        except Exception:
+            html, frames = "", []
     finally:
         await ctx.close()
     return " ".join([html, *frames, *seen])

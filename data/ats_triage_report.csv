@@ -1,95 +1,95 @@
 priority,company,outcome,provider,identifier,jobs,india_jobs,page_status,mode,hints,careers_url
-P0,AgniKul Cosmos,NO_SIGNAL,,,,,200,static,,https://agnikul.in/careers/
-P0,Appsmith,NO_SIGNAL,,,,,200,static,,https://www.appsmith.com/careers
-P0,BNP Paribas,NO_SIGNAL,,,,,200,static,,https://group.bnpparibas/en/careers/all-job-offers/india
-P0,Confluent,NO_SIGNAL,,,,,200,static,,https://www.ibm.com/careers/search?q=confluent
-P0,Detect Technologies,NO_SIGNAL,,,,,200,static,,https://detecttechnologies.com/careers
-P0,EPAM Systems,NO_SIGNAL,,,,,200,static,,https://careers.epam.com/en/jobs/india
-P0,Everstage,NO_SIGNAL,,,,,200,static,,https://www.everstage.com/careers
-P0,Facilio,NO_SIGNAL,,,,,200,static,,https://facilio.com/careers/
+P0,AgniKul Cosmos,NO_SIGNAL,,,,,200,browser,,https://agnikul.in/careers/
+P0,Appsmith,NO_SIGNAL,,,,,200,browser,,https://www.appsmith.com/careers
+P0,BNP Paribas,NO_SIGNAL,,,,,200,browser,,https://group.bnpparibas/en/careers/all-job-offers/india
+P0,Confluent,NO_SIGNAL,,,,,200,browser,,https://www.ibm.com/careers/search?q=confluent
+P0,Detect Technologies,NO_SIGNAL,,,,,200,browser,,https://detecttechnologies.com/careers
+P0,EPAM Systems,NO_SIGNAL,,,,,200,browser,,https://careers.epam.com/en/jobs/india
+P0,Everstage,NO_SIGNAL,,,,,200,browser,,https://www.everstage.com/careers
+P0,Facilio,NO_SIGNAL,,,,,200,browser,,https://facilio.com/careers/
 P0,Fidelity Investments,BLOCKED,,,,,403,static,,https://jobs.fidelity.com/in/jobs/
-P0,Ford,NO_SIGNAL,,,,,200,static,,https://www.careers.ford.com/en
-P0,Kissflow,NO_SIGNAL,,,,,200,static,,https://careers.kissflow.com/
+P0,Ford,NO_SIGNAL,,,,,200,browser,,https://www.careers.ford.com/en
+P0,Kissflow,NO_SIGNAL,,,,,200,browser,,https://careers.kissflow.com/
 P0,Lyzr,CONFIRMED,Ashby,lyzr,23,16,200,static,,https://careers.lyzr.ai/
-P0,M2P Fintech,NO_SIGNAL,,,,,200,static,,https://careers.m2pfintech.com
-P0,Maxim AI,NO_SIGNAL,,,,,200,static,,https://www.getmaxim.ai/careers
-P0,Neysa,NO_SIGNAL,,,,,200,static,,https://neysa.ai/careers/
-P0,Oracle,NO_SIGNAL,,,,,200,static,,https://careers.oracle.com/
-P0,Predigle,NO_SIGNAL,,,,,200,static,,https://predigle.com/company/careers/job-search
-P0,Rocket.new,NO_SIGNAL,,,,,200,static,,https://www.rocket.new/careers
-P0,SMBC,NO_SIGNAL,,,,,200,static,,https://www.smbcgroup.com/americas/careers
+P0,M2P Fintech,NO_SIGNAL,,,,,200,browser,,https://careers.m2pfintech.com
+P0,Maxim AI,NO_SIGNAL,,,,,200,browser,,https://www.getmaxim.ai/careers
+P0,Neysa,NO_SIGNAL,,,,,200,browser,,https://neysa.ai/careers/
+P0,Oracle,DETECTED,,,,,200,browser,Oracle=eeho.fa.us2.oraclecloud.com/hcmUI/CandExpStatic/css/ce-custom.css,https://careers.oracle.com/
+P0,Predigle,NO_SIGNAL,,,,,200,browser,,https://predigle.com/company/careers/job-search
+P0,Rocket.new,NO_SIGNAL,,,,,200,browser,,https://www.rocket.new/careers
+P0,SMBC,NO_SIGNAL,,,,,200,browser,,https://www.smbcgroup.com/americas/careers
 P0,Simplismart,DETECTED,,,,,200,static,PyjamaHR=pyjamahr.com/simplismart,https://jobs.pyjamahr.com/simplismart
-P0,SuperOps,NO_SIGNAL,,,,,200,static,,https://superops.com/careers
-P0,Thoughtworks,NO_SIGNAL,,,,,200,static,,https://www.thoughtworks.com/careers
-P0,UPS,NO_SIGNAL,,,,,200,static,,https://www.jobs-ups.com/imea/en
-P0,Virtusa,NO_SIGNAL,,,,,200,static,,https://www.virtusa.com/careers
-P1,5C Network,NO_SIGNAL,,,,,200,static,,https://www.5cnetwork.com/careers
+P0,SuperOps,NO_SIGNAL,,,,,200,browser,,https://superops.com/careers
+P0,Thoughtworks,NO_SIGNAL,,,,,200,browser,,https://www.thoughtworks.com/careers
+P0,UPS,NO_SIGNAL,,,,,200,browser,,https://www.jobs-ups.com/imea/en
+P0,Virtusa,NO_SIGNAL,,,,,200,browser,,https://www.virtusa.com/careers
+P1,5C Network,NO_SIGNAL,,,,,200,browser,,https://www.5cnetwork.com/careers
 P1,Adidas,DETECTED,,,,,200,static,SuccessFactors=performancemanager5.successfactors.eu/verp/vmod_v1/ui/extlib/jquery_3.5.1/jquery.js,https://jobs.adidas-group.com/
-P1,Apparel Group,NO_SIGNAL,,,,,200,static,,https://www.apparelgroup.in/careers/
-P1,Aptiv,NO_SIGNAL,,,,,200,static,,https://www.aptiv.com/en/jobs
+P1,Apparel Group,NO_SIGNAL,,,,,200,browser,,https://www.apparelgroup.in/careers/
+P1,Aptiv,NO_SIGNAL,,,,,200,browser,,https://www.aptiv.com/en/jobs
 P1,Ather Energy,BLOCKED,,,,,403,static,,https://careers.atherenergy.com/
 P1,Bank of India,PARKED,,,,,,-,,https://bankofindia.bank.in/
-P1,Battery Smart,NO_SIGNAL,,,,,200,static,,https://www.batterysmart.in/careers
-P1,Bloomberg,NO_SIGNAL,,,,,200,static,,https://www.bloomberg.com/company/careers/
-P1,Bosch,NO_SIGNAL,,,,,200,static,,https://www.bosch.in/careers/
-P1,Capgemini,NO_SIGNAL,,,,,200,static,,https://www.capgemini.com/careers/
+P1,Battery Smart,NO_SIGNAL,,,,,200,browser,,https://www.batterysmart.in/careers
+P1,Bloomberg,NO_SIGNAL,,,,,200,browser,,https://www.bloomberg.com/company/careers/
+P1,Bosch,NO_SIGNAL,,,,,200,browser,,https://www.bosch.in/careers/
+P1,Capgemini,NO_SIGNAL,,,,,200,browser,,https://www.capgemini.com/careers/
 P1,Caterpillar,BLOCKED,,,,,403,static,,https://careers.caterpillar.com/
 P1,Cognizant,BLOCKED,,,,,403,static,,https://careers.cognizant.com/india-en/
-P1,Cohesity,NO_SIGNAL,,,,,200,static,,https://www.cohesity.com/careers/
-P1,Course5 Intelligence,NO_SIGNAL,,,,,200,static,,https://www.c5i.ai/careers/
-P1,D. E. Shaw,NO_SIGNAL,,,,,200,static,,https://www.deshawindia.com/careers/career-development
-P1,Decentro,NO_SIGNAL,,,,,200,static,,https://decentro.tech/careers
-P1,DeltaX,NO_SIGNAL,,,,,200,static,,https://deltax.com/career/
-P1,Dhruva Space,NO_SIGNAL,,,,,200,static,,https://www.dhruvaspace.com/careers
+P1,Cohesity,NO_SIGNAL,,,,,200,browser,,https://www.cohesity.com/careers/
+P1,Course5 Intelligence,NO_SIGNAL,,,,,200,browser,,https://www.c5i.ai/careers/
+P1,D. E. Shaw,NO_SIGNAL,,,,,200,browser,,https://www.deshawindia.com/careers/career-development
+P1,Decentro,NO_SIGNAL,,,,,200,browser,,https://decentro.tech/careers
+P1,DeltaX,NO_SIGNAL,,,,,200,browser,,https://deltax.com/career/
+P1,Dhruva Space,NO_SIGNAL,,,,,200,browser,,https://www.dhruvaspace.com/careers
 P1,Dream11,DETECTED,,,,,200,static,,https://www.dreamsports.group/lifeatdreamsports
-P1,Gameskraft,NO_SIGNAL,,,,,200,static,,https://www.gameskraft.com/careers
-P1,Gnani.ai,NO_SIGNAL,,,,,200,static,,https://www.gnani.ai/careers
-P1,Goldman Sachs,NO_SIGNAL,,,,,200,static,,https://higher.gs.com/
-P1,Gupshup,NO_SIGNAL,,,,,200,static,,https://www.gupshup.ai/careers
-P1,Hitachi Vantara,NO_SIGNAL,,,,,200,static,,https://www.hitachivantara.com/en-us/company/careers
-P1,HyperVerge,NO_SIGNAL,,,,,200,static,,https://hyperverge.co/careers/
-P1,Hyperswitch,NO_SIGNAL,,,,,200,static,,https://hyperswitch.io/careers
-P1,IBM,NO_SIGNAL,,,,,200,static,,https://www.ibm.com/in-en/careers?lnk=hpii1in
-P1,IndiaMart,NO_SIGNAL,,,,,200,static,,https://careers.indiamart.com/
-P1,Intuit,NO_SIGNAL,,,,,200,static,,https://www.intuit.com/careers/
-P1,Jio Platforms,NO_SIGNAL,,,,,200,static,,https://careers.jio.com/
-P1,Juspay,NO_SIGNAL,,,,,200,static,,https://juspay.io/careers
-P1,Larsen & Toubro Infotech,NO_SIGNAL,,,,,200,static,,https://www.ltm.com/careers
-P1,Leena AI,NO_SIGNAL,,,,,200,static,,https://leena.ai/careers
+P1,Gameskraft,NO_SIGNAL,,,,,200,browser,,https://www.gameskraft.com/careers
+P1,Gnani.ai,NO_SIGNAL,,,,,200,browser,,https://www.gnani.ai/careers
+P1,Goldman Sachs,NO_SIGNAL,,,,,200,browser,,https://higher.gs.com/
+P1,Gupshup,NO_SIGNAL,,,,,200,browser,,https://www.gupshup.ai/careers
+P1,Hitachi Vantara,NO_SIGNAL,,,,,200,browser,,https://www.hitachivantara.com/en-us/company/careers
+P1,HyperVerge,NO_SIGNAL,,,,,200,browser,,https://hyperverge.co/careers/
+P1,Hyperswitch,NO_SIGNAL,,,,,200,browser,,https://hyperswitch.io/careers
+P1,IBM,NO_SIGNAL,,,,,200,browser,,https://www.ibm.com/in-en/careers?lnk=hpii1in
+P1,IndiaMart,NO_SIGNAL,,,,,200,browser,,https://careers.indiamart.com/
+P1,Intuit,NO_SIGNAL,,,,,200,browser,,https://www.intuit.com/careers/
+P1,Jio Platforms,NO_SIGNAL,,,,,200,browser,,https://careers.jio.com/
+P1,Juspay,NO_SIGNAL,,,,,200,browser,,https://juspay.io/careers
+P1,Larsen & Toubro Infotech,BLOCKED,,,,,robots_disallowed,static,,https://www.ltm.com/careers
+P1,Leena AI,NO_SIGNAL,,,,,200,browser,,https://leena.ai/careers
 P1,LinkedIn,PARKED,,,,,,-,,https://www.linkedin.com/jobs/search
-P1,Magicpin,NO_SIGNAL,,,,,200,static,,https://magicpin.in/careers
-P1,MathCo (TheMathCompany),NO_SIGNAL,,,,,200,static,,https://mathco.com/careers/
-P1,Morgan Stanley,NO_SIGNAL,,,,,200,static,,https://www.morganstanley.com/careers
-P1,Mu Sigma,NO_SIGNAL,,,,,200,static,,https://www.mu-sigma.com/career/
-P1,Niramai,NO_SIGNAL,,,,,200,static,,https://niramai.com/careers/
+P1,Magicpin,NO_SIGNAL,,,,,200,browser,,https://magicpin.in/careers
+P1,MathCo (TheMathCompany),NO_SIGNAL,,,,,200,browser,,https://mathco.com/careers/
+P1,Morgan Stanley,NO_SIGNAL,,,,,200,browser,,https://www.morganstanley.com/careers
+P1,Mu Sigma,NO_SIGNAL,,,,,200,browser,,https://www.mu-sigma.com/career/
+P1,Niramai,NO_SIGNAL,,,,,200,browser,,https://niramai.com/careers/
 P1,Nutanix,BLOCKED,,,,,403,static,,https://careers.nutanix.com
-P1,Ola Electric,NO_SIGNAL,,,,,200,static,,https://www.olaelectric.com/careers
-P1,PhonePe,NO_SIGNAL,,,,,200,static,,https://www.phonepe.com/careers/
-P1,Pine Labs,NO_SIGNAL,,,,,200,static,,https://www.pinelabs.com/careers
-P1,QuEST Global,NO_SIGNAL,,,,,200,static,,https://careers.quest-global.com/global/en
-P1,Quadeye,NO_SIGNAL,,,,,200,static,,https://www.quadeye.com/jobs
-P1,Qure.ai,NO_SIGNAL,,,,,200,static,,https://jobs.qure.ai/
-P1,Rippling,NO_SIGNAL,,,,,200,static,,https://www.rippling.com/en-IN/careers
-P1,Rubrik,NO_SIGNAL,,,,,200,static,,https://www.rubrik.com/company/careers
+P1,Ola Electric,NO_SIGNAL,,,,,200,browser,,https://www.olaelectric.com/careers
+P1,PhonePe,DETECTED,,,,,200,browser,,https://www.phonepe.com/careers/
+P1,Pine Labs,NO_SIGNAL,,,,,200,browser,,https://www.pinelabs.com/careers
+P1,QuEST Global,NO_SIGNAL,,,,,200,browser,,https://careers.quest-global.com/global/en
+P1,Quadeye,NO_SIGNAL,,,,,200,browser,,https://www.quadeye.com/jobs
+P1,Qure.ai,NO_SIGNAL,,,,,200,browser,,https://jobs.qure.ai/
+P1,Rippling,NO_SIGNAL,,,,,200,browser,,https://www.rippling.com/en-IN/careers
+P1,Rubrik,NO_SIGNAL,,,,,200,browser,,https://www.rubrik.com/company/careers
 P1,SAP Labs,BLOCKED,,,,,403,static,,https://jobs.sap.com/
-P1,Salesforce,NO_SIGNAL,,,,,200,static,,https://www.salesforce.com/company/careers/locations/india/?bc=DB
-P1,Scaler,NO_SIGNAL,,,,,200,static,,https://www.scaler.com/careers/
+P1,Salesforce,NO_SIGNAL,,,,,200,browser,,https://www.salesforce.com/company/careers/locations/india/?bc=DB
+P1,Scaler,NO_SIGNAL,,,,,200,browser,,https://www.scaler.com/careers/
 P1,ServiceNow,BLOCKED,,,,,403,static,,https://careers.servicenow.com/
-P1,Siemens,NO_SIGNAL,,,,,200,static,,https://www.siemens.com/en-us/company/jobs/
-P1,Snapmint,NO_SIGNAL,,,,,200,static,,https://careers.snapmint.com/snapmint/
-P1,Swiggy,NO_SIGNAL,,,,,200,static,,https://careers.swiggy.com/
-P1,Synopsys,NO_SIGNAL,,,,,200,static,,https://careers.synopsys.com
-P1,TCS,NO_SIGNAL,,,,,200,static,,https://www.tcs.com/careers/india
+P1,Siemens,NO_SIGNAL,,,,,200,browser,,https://www.siemens.com/en-us/company/jobs/
+P1,Snapmint,NO_SIGNAL,,,,,200,browser,,https://careers.snapmint.com/snapmint/
+P1,Swiggy,NO_SIGNAL,,,,,200,browser,,https://careers.swiggy.com/
+P1,Synopsys,NO_SIGNAL,,,,,200,browser,,https://careers.synopsys.com
+P1,TCS,NO_SIGNAL,,,,,200,browser,,https://www.tcs.com/careers/india
 P1,ThoughtSpot,DETECTED,,,,,200,static,Workday=thoughtspot.wd5.myworkdayjobs.com/careers,https://www.thoughtspot.com/careers
-P1,UBS,NO_SIGNAL,,,,,200,static,,https://www.ubs.com/global/en/careers/professional-careers.html
-P1,Upstox,NO_SIGNAL,,,,,200,static,,https://upstox.com/careers/
-P1,Vamstar,NO_SIGNAL,,,,,200,static,,https://vamstar.io/global-ai-careers/
+P1,UBS,NO_SIGNAL,,,,,200,browser,,https://www.ubs.com/global/en/careers/professional-careers.html
+P1,Upstox,NO_SIGNAL,,,,,200,browser,,https://upstox.com/careers/
+P1,Vamstar,NO_SIGNAL,,,,,200,browser,,https://vamstar.io/global-ai-careers/
 P1,Verloop.io,DETECTED,,,,,200,static,PyjamaHR=pyjamahr.com/verloop,https://jobs.pyjamahr.com/verloop
 P1,Wells Fargo,BLOCKED,,,,,403,static,,https://www.wellsfargojobs.com/
-P1,Whatfix,NO_SIGNAL,,,,,200,static,,https://whatfix.com/careers/
-P1,Wysa,NO_SIGNAL,,,,,200,static,,https://www.wysa.com/careers
-P1,Zerodha,NO_SIGNAL,,,,,200,static,,https://careers.zerodha.com
-P1,Zomato (Eternal),NO_SIGNAL,,,,,200,static,,https://www.eternal.com/careers/
+P1,Whatfix,NO_SIGNAL,,,,,200,browser,,https://whatfix.com/careers/
+P1,Wysa,NO_SIGNAL,,,,,200,browser,,https://www.wysa.com/careers
+P1,Zerodha,NO_SIGNAL,,,,,200,browser,,https://careers.zerodha.com
+P1,Zomato (Eternal),NO_SIGNAL,,,,,200,browser,,https://www.eternal.com/careers/
 P2,Amazon (AWS),PARKED,,,,,,-,,https://www.amazon.jobs
 P2,Apple,PARKED,,,,,,-,,https://www.apple.com/careers/us/
 P2,Google,PARKED,,,,,,-,,https://www.google.com/about/careers/applications/

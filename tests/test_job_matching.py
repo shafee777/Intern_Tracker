@@ -1,0 +1,302 @@
+"""Unit and integration tests for Phase 4 deterministic job matching."""
+
+from __future__ import annotations
+
+import ast
+import hashlib
+import os
+import subprocess
+import sys
+from datetime import datetime, timezone
+from decimal import Decimal
+from pathlib import Path
+from uuid import UUID, uuid4
+
+from intern_tracker.config.candidate_profile import get_candidate_profile
+from intern_tracker.db.models import Company, Job
+from intern_tracker.matching import (
+    MatchBucket,
+    MatchTier,
+    match_job,
+    match_jobs,
+    match_jobs_from_session,
+)
+
+
+def _make_company(*, name: str = "Acme AI") -> Company:
+    return Company(
+        company_id=uuid4(),
+        company_name=name,
+        priority="P1",
+        ats_provider="Greenhouse",
+        ats_identifier="acme",
+        data_source="unit_test",
+    )
+
+
+def _make_job(
+    company_id: UUID,
+    *,
+    title: str,
+    description_text: str = "",
+    canonical_role: str = "Backend Engineer",
+    role_family: str = "Software Engineering",
+    employment_type: str = "INTERNSHIP",
+    experience_level: str = "INTERNSHIP",
+    min_experience_years: Decimal | None = None,
+    fresher_eligible: str = "UNCLEAR",
+    country: str | None = "India",
+    location: str | None = "Bengaluru, India",
+    remote_eligibility: str = "UNKNOWN",
+    workplace_type: str = "ON_SITE",
+    status: str = "OPEN",
+    is_active: bool = True,
+) -> Job:
+    ext_id = str(uuid4())
+    return Job(
+        id=uuid4(),
+        company_id=company_id,
+        external_job_id=ext_id,
+        source_provider="Greenhouse",
+        connector_name="greenhouse_public",
+        title=title,
+        original_job_title=title,
+        description_text=description_text,
+        canonical_role=canonical_role,
+        role_family=role_family,
+        employment_type=employment_type,
+        experience_level=experience_level,
+        min_experience_years=min_experience_years,
+        fresher_eligible=fresher_eligible,
+        country=country,
+        location=location,
+        normalized_location=location,
+        remote_eligibility=remote_eligibility,
+        workplace_type=workplace_type,
+        job_url=f"https://boards.greenhouse.io/acme/jobs/{ext_id}",
+        application_url=f"https://boards.greenhouse.io/acme/jobs/{ext_id}#app",
+        status=status,
+        is_active=is_active,
+        published_at=datetime(2026, 12, 14, tzinfo=timezone.utc),
+        content_hash=hashlib.sha256(ext_id.encode("utf-8")).hexdigest(),
+        deduplication_key=f"acme:{ext_id}",
+    )
+
+
+def test_matches_early_career_tech_and_ranks_by_skills() -> None:
+    profile = get_candidate_profile()
+    company = _make_company(name="Stripe")
+    strong_job = _make_job(
+        company.company_id,
+        title="Software Engineer, New Grad",
+        description_text=(
+            "Build scalable backend services with Python, TypeScript, REST APIs, "
+            "SQL databases, Docker, LLMs, and RAG pipelines."
+        ),
+        canonical_role="Software Engineer",
+        role_family="Software Engineering",
+        employment_type="FULL_TIME",
+        experience_level="GRADUATE",
+    )
+    fresher_frontend = _make_job(
+        company.company_id,
+        title="Frontend Intern",
+        description_text="Work with TypeScript and React on web dashboards.",
+        canonical_role="Unknown",
+        role_family="Other Technical Roles",
+        employment_type="INTERNSHIP",
+        experience_level="INTERNSHIP",
+    )
+
+    report = match_jobs([(fresher_frontend, "TrueFoundry"), (strong_job, "Stripe")], profile)
+    assert report.eligible_count == 2
+    assert report.early_career_count == 2
+    assert report.matches[0].company_name == "Stripe"
+    assert report.matches[0].tier == MatchTier.STRONG
+    assert "Python" in report.matches[0].matched_skills["programming"]
+    assert "LLMs" in report.matches[0].matched_skills["ai_ml"]
+    assert report.matches[1].company_name == "TrueFoundry"
+    assert report.matches[1].bucket == MatchBucket.ELIGIBLE_EARLY_CAREER
+
+
+def test_excludes_non_tech_senior_placeholder_and_foreign_jobs() -> None:
+    profile = get_candidate_profile()
+    company = _make_company()
+
+    hr_intern = _make_job(
+        company.company_id,
+        title="HR Intern",
+        description_text="Support talent acquisition and AI tools rollout.",
+        role_family="AI & Machine Learning",
+    )
+    acct_apprentice = _make_job(
+        company.company_id,
+        title="Accounting Apprentice",
+        employment_type="APPRENTICESHIP",
+        experience_level="UNKNOWN",
+    )
+    senior_eng = _make_job(
+        company.company_id,
+        title="Senior Software Engineer",
+        employment_type="FULL_TIME",
+        experience_level="SENIOR",
+        min_experience_years=Decimal("5.0"),
+    )
+    roman_numeral_mid = _make_job(
+        company.company_id,
+        title="Software Development Engineer III",
+        employment_type="FULL_TIME",
+        experience_level="UNKNOWN",
+    )
+    us_intern = _make_job(
+        company.company_id,
+        title="Software Engineer Intern",
+        country="United States",
+        location="San Francisco, CA",
+        remote_eligibility="REMOTE_RESTRICTED_OTHER",
+    )
+    placeholder = _make_job(
+        company.company_id,
+        title="Don't see what you're looking for?",
+        employment_type="UNKNOWN",
+        experience_level="UNKNOWN",
+    )
+
+    report = match_jobs(
+        [
+            (hr_intern, "Tower Research"),
+            (acct_apprentice, "Glean"),
+            (senior_eng, "Acme AI"),
+            (roman_numeral_mid, "Acme AI"),
+            (us_intern, "Acme AI"),
+            (placeholder, "Acme AI"),
+        ],
+        profile,
+    )
+    assert report.eligible_count == 0
+    assert report.excluded_count == 6
+    assert report.exclusion_summary["non_tech_title"] == 2
+    assert report.exclusion_summary["outside_preferred_geography"] == 1
+    assert report.exclusion_summary["placeholder_posting"] == 1
+
+    # Opt-in flag allows non-tech roles when requested
+    with_non_tech = match_jobs([(hr_intern, "Tower Research")], profile, include_non_tech=True)
+    assert with_non_tech.eligible_count == 1
+
+
+def test_unknown_experience_toggle_and_remote_india() -> None:
+    profile = get_candidate_profile()
+    company = _make_company(name="GitLab")
+
+    remote_india_unknown = _make_job(
+        company.company_id,
+        title="Backend Engineer",
+        description_text="Python, Docker, Kubernetes, PostgreSQL.",
+        employment_type="FULL_TIME",
+        experience_level="UNKNOWN",
+        country=None,
+        location="Remote - India",
+        remote_eligibility="REMOTE_INDIA",
+        workplace_type="REMOTE",
+    )
+    lead_unknown = _make_job(
+        company.company_id,
+        title="Engineering Manager",
+        employment_type="FULL_TIME",
+        experience_level="UNKNOWN",
+        country="India",
+    )
+
+    strict_report = match_jobs(
+        [(remote_india_unknown, "GitLab"), (lead_unknown, "GitLab")],
+        profile,
+        include_unknown_exp=False,
+    )
+    assert strict_report.eligible_count == 0
+
+    relaxed_report = match_jobs(
+        [(remote_india_unknown, "GitLab"), (lead_unknown, "GitLab")],
+        profile,
+        include_unknown_exp=True,
+    )
+    assert relaxed_report.eligible_count == 1
+    assert relaxed_report.unknown_experience_count == 1
+    assert relaxed_report.matches[0].bucket == MatchBucket.UNKNOWN_EXPERIENCE
+    assert relaxed_report.matches[0].remote_eligibility == "REMOTE_INDIA"
+
+
+def test_skill_word_boundaries_avoid_false_positives() -> None:
+    profile = get_candidate_profile()
+    company = _make_company()
+    job = _make_job(
+        company.company_id,
+        title="Software Engineer Intern",
+        description_text="We work on JavaScript and daily agile sprints; said team builds UI.",
+        canonical_role="Frontend Engineer",
+    )
+    result = match_job(job, "Acme AI", profile)
+    programming_skills = result.matched_skills.get("programming", [])
+    ai_skills = result.matched_skills.get("ai_ml", [])
+    assert "JavaScript" in programming_skills
+    assert "Java" not in programming_skills
+    assert "Artificial Intelligence" not in ai_skills
+    assert "RAG" not in ai_skills
+
+
+def test_match_jobs_from_session_end_to_end(session_factory) -> None:
+    company = _make_company(name="Razorpay")
+    intern = _make_job(
+        company.company_id,
+        title="Backend Software Engineering Intern",
+        description_text="Python, REST APIs, SQL, Docker",
+        role_family="Software Engineering",
+    )
+    closed_intern = _make_job(
+        company.company_id,
+        title="ML Intern",
+        status="CLOSED",
+        is_active=False,
+    )
+
+    with session_factory() as session:
+        session.add(company)
+        session.add_all([intern, closed_intern])
+        session.commit()
+
+    with session_factory() as session:
+        report = match_jobs_from_session(session, limit=10)
+        assert report.total_jobs_evaluated == 1
+        assert report.eligible_count == 1
+        assert report.matches[0].company_name == "Razorpay"
+        assert report.matches[0].title == "Backend Software Engineering Intern"
+
+
+def test_normalization_and_connectors_remain_isolated_from_matching() -> None:
+    repo_root = Path(__file__).resolve().parent.parent
+    for pkg in ("normalization", "connectors"):
+        for py_file in (repo_root / "src" / "intern_tracker" / pkg).glob("*.py"):
+            tree = ast.parse(py_file.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom) and node.module:
+                    assert "matching" not in node.module
+                    assert "candidate_profile" not in node.module
+                elif isinstance(node, ast.Import):
+                    for alias in node.names:
+                        assert "matching" not in alias.name
+                        assert "candidate_profile" not in alias.name
+
+    code = (
+        "import sys; "
+        "import intern_tracker.normalization; "
+        "import intern_tracker.connectors; "
+        "assert 'intern_tracker.matching' not in sys.modules"
+    )
+    proc = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=str(repo_root),
+        env={**os.environ, "PYTHONPATH": str(repo_root / "src")},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr
