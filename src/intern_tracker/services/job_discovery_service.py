@@ -83,7 +83,7 @@ class JobDiscoveryService:
         self.session_factory = session_factory
         self.settings = settings or get_settings()
         self.transport = transport
-        self.registry = registry or ConnectorRegistry()
+        self.registry = registry or ConnectorRegistry(settings=self.settings)
         self.repo = JobDiscoveryRepository()
 
     async def _discover_resolved_pair(
@@ -195,7 +195,7 @@ class JobDiscoveryService:
         persist: bool = False,
         only_verified: bool = True,
     ) -> DiscoveryBatchReport:
-        """Discover jobs for verified companies matching supported Greenhouse/Lever providers."""
+        """Discover jobs for verified companies matching supported ATS providers."""
         target_providers = providers if providers is not None else sorted(SUPPORTED_ATS_PROVIDERS)
         with self.session_factory() as session:
             pairs = self.repo.select_target_companies(

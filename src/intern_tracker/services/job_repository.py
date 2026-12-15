@@ -7,8 +7,8 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy import func, or_, select
+from sqlalchemy.orm import Session, selectinload
 
 from intern_tracker.connectors.registry import VERIFIED_ENRICHMENT_STATUSES
 from intern_tracker.connectors.schemas import ConnectorDiscoveryResult
@@ -52,24 +52,27 @@ class JobDiscoveryRepository:
         session: Session,
         company_identifier: str | uuid.UUID,
     ) -> tuple[Company, CompanyEnrichment | None] | None:
-        company: Company | None = None
+        stmt = (
+            select(Company, CompanyEnrichment)
+            .outerjoin(CompanyEnrichment, Company.company_id == CompanyEnrichment.company_id)
+            .options(selectinload(Company.evidences))
+        )
         if isinstance(company_identifier, uuid.UUID):
-            company = session.get(Company, company_identifier)
+            company_pair = session.execute(
+                stmt.where(Company.company_id == company_identifier)
+            ).first()
         else:
             raw = str(company_identifier).strip()
             try:
                 uid = uuid.UUID(raw)
-                company = session.get(Company, uid)
+                company_pair = session.execute(stmt.where(Company.company_id == uid)).first()
             except ValueError:
-                company = session.scalar(
-                    select(Company).where(func.lower(Company.company_name) == raw.lower())
-                )
-        if company is None:
+                company_pair = session.execute(
+                    stmt.where(func.lower(Company.company_name) == raw.lower())
+                ).first()
+        if company_pair is None:
             return None
-        enr = session.scalar(
-            select(CompanyEnrichment).where(CompanyEnrichment.company_id == company.company_id)
-        )
-        return company, enr
+        return company_pair[0], company_pair[1]
 
     def select_target_companies(
         self,
@@ -79,11 +82,23 @@ class JobDiscoveryRepository:
         limit: int | None = None,
         only_verified: bool = True,
     ) -> list[tuple[Company, CompanyEnrichment | None]]:
-        stmt = select(Company, CompanyEnrichment).outerjoin(
-            CompanyEnrichment, Company.company_id == CompanyEnrichment.company_id
+        stmt = (
+            select(Company, CompanyEnrichment)
+            .outerjoin(CompanyEnrichment, Company.company_id == CompanyEnrichment.company_id)
+            .options(selectinload(Company.evidences))
         )
         if providers:
-            stmt = stmt.where(Company.ats_provider.in_(providers))
+            direct_providers = [p for p in providers if p != "Workable"]
+            clauses = []
+            if direct_providers:
+                clauses.append(Company.ats_provider.in_(direct_providers))
+            if "Workable" in providers:
+                clauses.append(
+                    (Company.ats_provider == "Other")
+                    & (CompanyEnrichment.detected_ats_label == "Workable")
+                )
+            if clauses:
+                stmt = stmt.where(or_(*clauses))
         if only_verified:
             stmt = stmt.where(CompanyEnrichment.enrichment_status.in_(VERIFIED_ENRICHMENT_STATUSES))
         stmt = stmt.order_by(Company.priority.asc(), Company.company_name.asc())

@@ -11,6 +11,7 @@ from typing import Any
 from intern_tracker.connectors.schemas import (
     CompanyBoardTarget,
     ConnectorDiscoveryResult,
+    DiscoveredRawJob,
     DiscoveryStatus,
     SourceCoverage,
 )
@@ -18,9 +19,95 @@ from intern_tracker.http import AsyncHttpClient, FetchResult
 
 _HTML_SNIPPET_RX = re.compile(r"^\s*(?:<!doctype\s+html|<html\b|<head\b|<body\b)", re.I)
 
+_INDIA_TOKEN_RX = re.compile(
+    r"\b(?:india|bengaluru|bangalore|hyderabad|pune|mumbai|chennai|gurugram|gurgaon|"
+    r"noida|greater noida|new delhi|delhi|kolkata|ahmedabad|kochi|cochin|"
+    r"thiruvananthapuram|trivandrum|jaipur|indore|chandigarh|coimbatore|nagpur|vadodara|surat|mohali|bhubaneswar)\b",
+    re.IGNORECASE,
+)
+_NON_INDIA_INDIANA_RX = re.compile(r"\b(?:indiana|indianapolis)\b", re.IGNORECASE)
+
 
 def utcnow() -> datetime:
     return datetime.now(timezone.utc)
+
+
+def is_india_or_remote_india(
+    *,
+    country_code: str | None = None,
+    locations: list[str] | None = None,
+    workplace_text: str | None = None,
+) -> bool:
+    """Return True when primary/secondary locations or country indicate India / REMOTE_INDIA."""
+    cc = (country_code or "").strip().lower()
+    if cc in {"in", "ind", "india"}:
+        return True
+    combined = " ; ".join(x.strip() for x in (locations or []) if x and x.strip())
+    if workplace_text:
+        combined = f"{combined} ; {workplace_text}".strip(" ;")
+    if not combined:
+        return False
+    cleaned = _NON_INDIA_INDIANA_RX.sub("", combined)
+    return bool(_INDIA_TOKEN_RX.search(cleaned))
+
+
+def join_unique_locations(*loc_parts: str | None) -> str | None:
+    """Join distinct non-empty location strings while preserving multi-location order."""
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for part in loc_parts:
+        if not part:
+            continue
+        cleaned = " ".join(str(part).split()).strip()
+        if not cleaned:
+            continue
+        key = cleaned.lower()
+        if key not in seen:
+            seen.add(key)
+            ordered.append(cleaned)
+    return "; ".join(ordered) if ordered else None
+
+
+def build_discovery_result(
+    target: CompanyBoardTarget,
+    *,
+    connector_name: str,
+    source_endpoint: str | None,
+    status: DiscoveryStatus,
+    raw_jobs: list[DiscoveredRawJob],
+    started_at: datetime,
+    duration_ms: int,
+    pages_fetched: int,
+    http_status: int | None = None,
+    error_details: str | None = None,
+    warnings: list[str] | None = None,
+    is_full_sync: bool = False,
+    pagination_complete: bool = False,
+    source_coverage: SourceCoverage = SourceCoverage.UNKNOWN,
+) -> ConnectorDiscoveryResult:
+    """Construct a typed ConnectorDiscoveryResult consistently across connectors."""
+    return ConnectorDiscoveryResult(
+        company_id=target.company_id,
+        company_name=target.company_name,
+        provider=target.ats_provider or "Unknown",
+        connector_name=connector_name,
+        board_identifier=target.ats_identifier,
+        source_scope=target.source_scope,
+        source_endpoint=source_endpoint,
+        discovery_status=status,
+        is_full_sync=is_full_sync,
+        pagination_complete=pagination_complete,
+        source_coverage=source_coverage,
+        raw_jobs=raw_jobs,
+        fetched_count=len(raw_jobs),
+        http_status=http_status,
+        error_details=error_details,
+        duration_ms=duration_ms,
+        sync_started_at=started_at,
+        sync_completed_at=utcnow(),
+        pages_fetched=pages_fetched,
+        warnings=list(warnings or []),
+    )
 
 
 def parse_json_api_response(

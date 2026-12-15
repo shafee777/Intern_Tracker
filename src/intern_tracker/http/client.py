@@ -129,6 +129,27 @@ class AsyncHttpClient:
 
     async def get(self, url: str, headers: dict[str, str] | None = None) -> FetchResult:
         """Fetch URL with per-domain concurrency cap, throttling, and exponential backoff."""
+        return await self._request("GET", url, headers=headers)
+
+    async def post(
+        self,
+        url: str,
+        *,
+        json: Any = None,
+        headers: dict[str, str] | None = None,
+    ) -> FetchResult:
+        """Send HTTP POST request with per-domain concurrency cap, throttling, and backoff."""
+        return await self._request("POST", url, json_body=json, headers=headers)
+
+    async def _request(
+        self,
+        method: str,
+        url: str,
+        *,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+    ) -> FetchResult:
+        """Execute an HTTP GET or POST request with retries and block detection."""
         if self._client is None:
             raise RuntimeError("AsyncHttpClient must be used inside 'async with'.")
 
@@ -141,7 +162,10 @@ class AsyncHttpClient:
             for attempt in range(self.settings.http_max_retries + 1):
                 await self._throttle_domain(domain)
                 try:
-                    resp = await self._client.get(url, headers=headers)
+                    if method.upper() == "POST":
+                        resp = await self._client.post(url, json=json_body, headers=headers)
+                    else:
+                        resp = await self._client.get(url, headers=headers)
                     last_status = resp.status_code
                     body = resp.text or ""
                     ctype = resp.headers.get("content-type", "")

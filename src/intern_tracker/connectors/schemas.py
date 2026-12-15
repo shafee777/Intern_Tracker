@@ -42,6 +42,10 @@ class CompanyBoardTarget(BaseModel):
     source_scope: str = "default"
     enrichment_status: str = "PENDING"
     careers_url: str | None = None
+    board_host: str | None = None
+    board_site: str | None = None
+    detected_ats_label: str | None = None
+    india_first: bool = True
 
 
 class DiscoveredRawJob(BaseModel):

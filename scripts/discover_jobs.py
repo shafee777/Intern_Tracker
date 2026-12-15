@@ -56,12 +56,34 @@ def build_parser() -> argparse.ArgumentParser:
     p_lv.add_argument("--limit", type=int, default=None)
     _add_execution_flags(p_lv)
 
+    for cmd_name, help_text in (
+        ("discover-ashby", "Discover jobs for verified Ashby companies."),
+        ("discover-smartrecruiters", "Discover jobs for verified SmartRecruiters companies."),
+        ("discover-oracle", "Discover jobs for verified Oracle Recruiting Cloud companies."),
+        ("discover-workday", "Discover jobs for verified Workday companies."),
+        ("discover-workable", "Discover jobs for verified Workable companies."),
+        ("discover-icims", "Report explicit BLOCKED status for iCIMS companies."),
+    ):
+        p_sub = sub.add_parser(cmd_name, help=help_text)
+        p_sub.add_argument("--limit", type=int, default=None)
+        _add_execution_flags(p_sub)
+
     p_batch = sub.add_parser(
-        "discover-batch", help="Discover jobs across verified Greenhouse and/or Lever companies."
+        "discover-batch", help="Discover jobs across verified ATS providers."
     )
     p_batch.add_argument(
         "--provider",
-        choices=["all", "greenhouse", "lever"],
+        choices=[
+            "all",
+            "greenhouse",
+            "lever",
+            "ashby",
+            "smartrecruiters",
+            "oracle",
+            "workday",
+            "workable",
+            "icims",
+        ],
         default="all",
     )
     p_batch.add_argument("--limit", type=int, default=None)
@@ -103,22 +125,20 @@ def main(argv: list[str] | None = None) -> int:
         print(res.model_dump_json(indent=2))
         return 0
 
-    if args.command == "discover-greenhouse":
+    provider_cmd_map = {
+        "discover-greenhouse": ["Greenhouse"],
+        "discover-lever": ["Lever"],
+        "discover-ashby": ["Ashby"],
+        "discover-smartrecruiters": ["SmartRecruiters"],
+        "discover-oracle": ["Oracle"],
+        "discover-workday": ["Workday"],
+        "discover-workable": ["Workable"],
+        "discover-icims": ["iCIMS"],
+    }
+    if args.command in provider_cmd_map:
         rep = asyncio.run(
             svc.discover_batch(
-                providers=["Greenhouse"],
-                limit=args.limit,
-                dry_run=dry_run,
-                persist=persist,
-            )
-        )
-        print(rep.model_dump_json(indent=2))
-        return 0
-
-    if args.command == "discover-lever":
-        rep = asyncio.run(
-            svc.discover_batch(
-                providers=["Lever"],
+                providers=provider_cmd_map[args.command],
                 limit=args.limit,
                 dry_run=dry_run,
                 persist=persist,
@@ -128,12 +148,17 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "discover-batch":
-        if args.provider == "greenhouse":
-            providers = ["Greenhouse"]
-        elif args.provider == "lever":
-            providers = ["Lever"]
-        else:
-            providers = ["Greenhouse", "Lever"]
+        provider_arg_map = {
+            "greenhouse": ["Greenhouse"],
+            "lever": ["Lever"],
+            "ashby": ["Ashby"],
+            "smartrecruiters": ["SmartRecruiters"],
+            "oracle": ["Oracle"],
+            "workday": ["Workday"],
+            "workable": ["Workable"],
+            "icims": ["iCIMS"],
+        }
+        providers = provider_arg_map.get(args.provider)
         rep = asyncio.run(
             svc.discover_batch(
                 providers=providers,
