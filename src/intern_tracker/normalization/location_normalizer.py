@@ -37,6 +37,16 @@ INDIAN_CITY_MAP: dict[str, tuple[str, str]] = {
     "cochin": ("Kochi", "Kerala"),
     "thiruvananthapuram": ("Thiruvananthapuram", "Kerala"),
     "trivandrum": ("Thiruvananthapuram", "Kerala"),
+    "chandigarh": ("Chandigarh", "Chandigarh"),
+    "mohali": ("Mohali", "Punjab"),
+    "indore": ("Indore", "Madhya Pradesh"),
+    "nagpur": ("Nagpur", "Maharashtra"),
+    "bhubaneswar": ("Bhubaneswar", "Odisha"),
+    "mysuru": ("Mysuru", "Karnataka"),
+    "mysore": ("Mysuru", "Karnataka"),
+    "visakhapatnam": ("Visakhapatnam", "Andhra Pradesh"),
+    "vizag": ("Visakhapatnam", "Andhra Pradesh"),
+    "lucknow": ("Lucknow", "Uttar Pradesh"),
 }
 
 NON_INDIA_COUNTRIES: list[tuple[re.Pattern[str], str]] = [

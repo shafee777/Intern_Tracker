@@ -6,15 +6,15 @@ For AI agent rules and operational guardrails, see [AGENTS.md](AGENTS.md). For d
 
 ---
 
-## 1. Current Verified Local Baseline (`208` Companies / `6,431` Jobs)
+## 1. Current Verified Local Baseline (`208` Companies / `6,960` Jobs)
 
 | Layer | Metric | Verified Local Value |
 |---|---|---|
 | **Company Registry** | Total companies (`companies`) | **`208`** (`100% VERIFIED`) |
-| **Job Inventory** | Active `OPEN` jobs (`jobs`) | **`6,431`** (`2,092` India / `REMOTE_INDIA`) |
+| **Job Inventory** | Active `OPEN` jobs (`jobs`) | **`6,960`** (`0` duplicate keys, `0` lifecycle mutations) |
 | **ATS Connectors** | Integrated JSON APIs | **7 active** (`Greenhouse`, `Lever`, `Ashby`, `SmartRecruiters`, `Oracle`, `Workday`, `Workable`) + `iCIMS` disabled |
-| **Matching (Phase 4.3)** | Strict early-career / Relaxed matches | **`10`** strict / **`43`** relaxed (`37` excluding `STALE`) |
-| **Test Suite** | `python -m pytest -q` | **`117 passed`** |
+| **Matching (Phase 45)** | Strict early-career / Relaxed matches | **`9`** strict / **`33`** relaxed (`27` excluding `STALE`) |
+| **Test Suite** | `python -m pytest -q` | **`120 passed`** |
 | **Database Health** | `PRAGMA integrity_check` / `foreign_key_check` | **`ok`** / **`0` violations** |
 
 > Note: A separate paused AWS EC2 soak-test deployment historically reached `7,048` jobs across `5` batches. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for local-vs-EC2 reconciliation details.
@@ -81,4 +81,4 @@ python scripts/match_jobs.py --limit 0
 python scripts/match_jobs.py --include-unknown-exp --freshness FRESH,RECENT
 ```
 
-See [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) for full CLI usage and [docs/ROADMAP.md](docs/ROADMAP.md) for the **Phase 45 — Company Coverage & Job Quality Audit** plan.
+See [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) for full CLI usage, [reports/phase45_audit_report.md](reports/phase45_audit_report.md) for the completed Phase 45 audit, and [docs/ROADMAP.md](docs/ROADMAP.md) for Phase 5 plans.

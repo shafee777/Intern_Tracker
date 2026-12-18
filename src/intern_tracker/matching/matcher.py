@@ -73,7 +73,7 @@ _NON_TECH_FUNCTION_RE = re.compile(
     r"people operations|university recruiter|"
     r"benefits admin(?:istration|stration)|global benefits|total rewards|compensation\s*(?:&|and)\s*benefits|"
     r"accounting|accountant|chartered accountant|ca pass|ca industrial trainee|"
-    r"business finance|corporate finance|financial analyst|finance content|fp&a|payroll|"
+    r"business finance|corporate finance|finance\s+(?:intern|apprentice)|financial analyst|finance content|fp&a|payroll|"
     r"accounts payable|accounts receivable|\btax\b|internal audit|audit-qa review|"
     r"billing ops|custody|trade confirmation|"
     r"influencer marketing|field marketing|event marketing|growth strategy|growth affiliates|"
@@ -89,7 +89,7 @@ _NON_TECH_FUNCTION_RE = re.compile(
     r"inside sales|enterprise sales|regional sales|field sales|"
     r"legal analyst|legal counsel|legal operations|compliance officer|regulatory compliance|"
     r"paralegal|company secretary|"
-    r"product design|ux design|ui/ux|graphic design(?:er)?|interaction designer|"
+    r"product design|ux design|ui/ux|graphic design(?:er)?|visual design(?:er)?|interaction designer|"
     r"motion designer|brand designer|associate designer|"
     r"videographer|video editor|video production|filmmaker|"
     r"design implementation consultant|solutions consultant|solutions? assistant|execution trader|\bcst\b|"
@@ -97,6 +97,7 @@ _NON_TECH_FUNCTION_RE = re.compile(
     r"process planner|mechanical process|kannada linguist|\blinguist\b|"
     r"associate business analyst|talent analytics|currencies,\s*fx|futures\s*&\s*options\s*execution|"
     r"payment lifecycle|business management associate|reentry program|phone\s*&\s*pivot audit|"
+    r"clinical informatics|technical writer|"
     r"executives|ex-founders?"
     r")(?![a-z0-9])",
     re.IGNORECASE,
@@ -129,6 +130,8 @@ _SENIOR_TITLE_RE = re.compile(
     r"head\s+of|(?:zonal|regional|cluster|country|city|branch|center|department|vertical|strategy|business|firmwide|practice)[\s_-]+head|"
     r"vp|vice[\s_-]*president|\bavp\b|\bhod\b|dgm|agm|\bgm\b|chief|\bceo\b|"
     r"distinguished|fellow|"
+    r"advanced\s+(?:r&d|project|software|systems?|cloud|data|ai|ml|cyber|security|engineer|engr|scientist)|"
+    r"(?<!visa\s)expert|"
     r"ii|iii|iv|v|"
     r"(?:sde|swe|engineer|developer|admin(?:istrator)?|analyst|specialist|scientist|consultant)[\s_-]+(?:2|3|4|5)"
     r")(?![a-z0-9])",
@@ -268,7 +271,7 @@ def _extract_role_focused_body(body_text: str) -> str:
     return trimmed[:cutoff].strip()
 
 
-def _assess_technical_role(job: Job) -> tuple[bool, str]:
+def _assess_technical_role(job: Job, role_body: str = "") -> tuple[bool, str]:
     """Contextually separate technical roles from recruiting/marketing/ops/finance."""
     title = (job.title or "").strip()
     if _PROTECTED_TECH_ROLE_RE.search(title):
@@ -280,6 +283,15 @@ def _assess_technical_role(job: Job) -> tuple[bool, str]:
 
     if _TECH_TITLE_HINT_RE.search(title):
         return True, "Technical engineering keyword in title"
+
+    if role_body:
+        lead_match = re.search(
+            r"(?:looking for|seeking|hiring)\s+(?:a|an)\s+([^.;\n]{3,80})",
+            role_body[:400],
+            re.IGNORECASE,
+        )
+        if lead_match and (body_non_tech := _NON_TECH_FUNCTION_RE.search(lead_match.group(1))):
+            return False, f"Non-technical role function detected in role summary ('{body_non_tech.group(0)}')"
 
     method = getattr(job, "role_classification_method", "unknown") or "unknown"
     conf = getattr(job, "role_classification_confidence", "Low") or "Low"
@@ -398,6 +410,16 @@ def _evaluate_experience_bucket(
         exclusions.append("senior_or_lead_title")
         return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
 
+    first_body_line = next((ln.strip() for ln in body_text.splitlines() if ln.strip()), "")
+    if (
+        first_body_line
+        and len(first_body_line) <= 60
+        and not _EARLY_CAREER_TITLE_RE.search(title)
+        and _SENIOR_TITLE_RE.search(first_body_line)
+    ):
+        exclusions.append("senior_or_lead_title")
+        return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
+
     title_exp_match = _EXPLICIT_TITLE_EXPERIENCE_RE.search(title)
     if title_exp_match and int(title_exp_match.group(1) or title_exp_match.group(2)) > 2:
         exclusions.append("min_experience_exceeds_2y")
@@ -509,7 +531,7 @@ def match_job(
         "CLOSED" if (not job.is_active or job.status in {"CLOSED", "EXPIRED"}) else "OPEN"
     )
     is_evergreen = bool(_EVERGREEN_TITLE_RE.search(title))
-    is_tech_role, tech_reason = _assess_technical_role(job)
+    is_tech_role, tech_reason = _assess_technical_role(job, role_body)
 
     def _excluded_result(
         reason_codes: list[str],

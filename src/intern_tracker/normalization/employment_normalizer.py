@@ -66,6 +66,8 @@ YEARS_RANGE_RX = re.compile(
 YEARS_MIN_RX = re.compile(
     rf"\b({_NUM_TOKEN})\s*(?:\+|plus)\s*(?:years?|yrs?|yoe)\b"
     rf"|\b(?:minimum(?:\s+of)?|at\s+least|min\.?)\s+({_NUM_TOKEN})\s*\+?\s*(?:years?|yrs?|yoe)\b"
+    rf"|(?:>|>=|≥)\s*({_NUM_TOKEN})\s*(?:years?|yrs?|yoe)\b"
+    rf"|\badditional\s+information\s*(?::|-)?\s*(?:>|>=|≥)?\s*({_NUM_TOKEN})\s*\+?\s*$"
     rf"|\b(0|zero)\s+(?:years?|yrs?|yoe)(?:\s+(?:of\s+)?(?:[\w-]+\s+){{0,3}}experience)?\b"
     rf"|\b({_NUM_TOKEN})\s+(?:(?:years?|yrs?)\s+(?:of\s+)?(?:[\w/-]+\s+){{0,6}}(?:experience|background)|yoe\b)",
     re.I,
@@ -107,7 +109,7 @@ EXTENSIVE_EXP_RX = re.compile(
 SENIOR_RX = re.compile(
     r"(?<![a-z0-9])(?:"
     r"senior|sr\.?|"
-    r"staff\s+(?:engineer|software|developer|data|ml|ai|platform)|"
+    r"(?<!technical\s)staff\s+(?:[\w/-]+\s+){0,2}(?:engineer|software|developer|data|ml|ai|platform|security|sre)|"
     r"principal(?:\s+(?:engineer|developer|software|scientist|architect|platform))?|"
     r"(?<!junior\s)(?<!associate\s)architect|"
     r"director|vice\s+president|zonal\s+head|\bdgm\b|executive|"
@@ -240,7 +242,7 @@ def _extract_experience_clauses(
             continue
         if _is_boilerplate_year_match(text, m.start(), m.end()):
             continue
-        raw_num = m.group(1) or m.group(2) or m.group(3) or m.group(4)
+        raw_num = next((g for g in m.groups() if g is not None), None)
         if raw_num is not None:
             val = _parse_num_token(raw_num)
             if val > 35.0:
@@ -269,7 +271,7 @@ def normalize_employment_type(
     Never infers FULL_TIME merely because a role is not an internship
     (e.g., 'Graduate Software Engineer' without explicit full-time wording -> UNKNOWN).
     """
-    # 1. Explicit structured field
+    # 1. Explicit structured field (except generic FULL_TIME when title explicitly says Intern/Apprentice)
     if raw_employment_type and raw_employment_type.strip():
         raw_clean = raw_employment_type.strip()
         if EXPLICIT_INTERNSHIP_RX.search(raw_clean) or COOP_RX.search(raw_clean):
@@ -286,13 +288,6 @@ def normalize_employment_type(
                 evidence=raw_clean,
                 reason="Explicit apprenticeship value in structured employment field",
             )
-        if FULL_TIME_RX.search(raw_clean):
-            return NormalizedEmploymentType.FULL_TIME, FieldProvenance(
-                value=NormalizedEmploymentType.FULL_TIME.value,
-                source_type=ProvenanceSourceType.EXPLICIT,
-                evidence=raw_clean,
-                reason="Explicit full-time value in structured employment field",
-            )
         if PART_TIME_RX.search(raw_clean):
             return NormalizedEmploymentType.PART_TIME, FieldProvenance(
                 value=NormalizedEmploymentType.PART_TIME.value,
@@ -308,7 +303,7 @@ def normalize_employment_type(
                 reason="Explicit contract value in structured employment field",
             )
 
-    # 2. Explicit evidence in title first, then description (ignoring prior/excluded internship references)
+    # 2. Explicit evidence in title first (so 'Social Media Intern' overrides structured 'Full-time')
     if m := _find_non_prior_internship(title, allow_plural=True):
         return NormalizedEmploymentType.INTERNSHIP, FieldProvenance(
             value=NormalizedEmploymentType.INTERNSHIP.value,
@@ -330,6 +325,15 @@ def normalize_employment_type(
             evidence=m.group(0),
             reason="Explicit apprenticeship phrasing in job title",
         )
+    if raw_employment_type and raw_employment_type.strip():
+        raw_clean = raw_employment_type.strip()
+        if FULL_TIME_RX.search(raw_clean):
+            return NormalizedEmploymentType.FULL_TIME, FieldProvenance(
+                value=NormalizedEmploymentType.FULL_TIME.value,
+                source_type=ProvenanceSourceType.EXPLICIT,
+                evidence=raw_clean,
+                reason="Explicit full-time value in structured employment field",
+            )
     if m := FULL_TIME_RX.search(title):
         return NormalizedEmploymentType.FULL_TIME, FieldProvenance(
             value=NormalizedEmploymentType.FULL_TIME.value,

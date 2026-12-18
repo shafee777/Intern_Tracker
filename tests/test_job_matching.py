@@ -660,3 +660,92 @@ def test_phase431_audit_confirmed_fixes_and_mts_handling() -> None:
     assert res_mid.eligible is False
     assert "experience_level_mid_level" in res_mid.exclusion_reasons
 
+
+def test_phase45_audit_matching_false_positive_regressions() -> None:
+    profile = get_candidate_profile()
+    company = _make_company(name="Audit45Co")
+
+    # 1. Clinical Informatics Apprentice & Technical Writer are non-engineering roles
+    clinical = _make_job(
+        company.company_id,
+        title="Apprentice - Clinical Informatics",
+        description_text="Clinical coding and US healthcare analytics with SQL.",
+        employment_type="APPRENTICESHIP",
+        experience_level="UNKNOWN",
+        role_family="BUSINESS_TECHNOLOGY_ANALYSIS",
+    )
+    tech_writer = _make_job(
+        company.company_id,
+        title="Technical Writer",
+        description_text="Write developer docs for Python and REST APIs.",
+        employment_type="UNKNOWN",
+        experience_level="UNKNOWN",
+        role_family="Other Technical Roles",
+    )
+    for j in (clinical, tech_writer):
+        r = match_job(j, "Audit45Co", profile, include_unknown_exp=True)
+        assert r.eligible is False
+        assert "non_tech_title" in r.exclusion_reasons
+        assert r.score == 0
+
+    # 2. Honeywell Advanced Engr, Bosch Integration expert, Oracle grade-2 subtitle, and Bosch Additional Info 5+
+    advanced_rd = _make_job(
+        company.company_id,
+        title="Advanced R&D Engr/Scientist",
+        description_text="Lead critical projects.",
+        employment_type="UNKNOWN",
+        experience_level="UNKNOWN",
+        role_family="Other Technical Roles",
+    )
+    integ_expert = _make_job(
+        company.company_id,
+        title="Integration expert",
+        description_text="Embedded C integration. Qualifications BE Additional Information 6",
+        employment_type="FULL_TIME",
+        experience_level="UNKNOWN",
+        role_family="EMBEDDED_SYSTEMS",
+    )
+    oracle_tse2 = _make_job(
+        company.company_id,
+        title="Cloud Support Engineer",
+        description_text="Technical support engineer 2",
+        employment_type="UNKNOWN",
+        experience_level="UNKNOWN",
+        role_family="Other Technical Roles",
+    )
+    bosch_5plus = _make_job(
+        company.company_id,
+        title="CSW Integration Specialist",
+        description_text="Qualifications BE in CS Additional Information 5+",
+        employment_type="FULL_TIME",
+        experience_level="UNKNOWN",
+        role_family="Other Technical Roles",
+    )
+    for j in (advanced_rd, integ_expert, oracle_tse2, bosch_5plus):
+        r = match_job(j, "Audit45Co", profile, include_unknown_exp=True)
+        assert r.eligible is False, f"{j.title} should be excluded"
+        assert r.score == 0
+
+    # 3. Post-soak new live false positives: Visual Design Intern & generic 'Intern (Bachelor's)' Finance Intern
+    visual_design = _make_job(
+        company.company_id,
+        title="Visual Design Intern",
+        description_text="Design marketing visuals.",
+        employment_type="INTERNSHIP",
+        experience_level="INTERNSHIP",
+        role_family="Other Technical Roles",
+    )
+    finance_bachelors = _make_job(
+        company.company_id,
+        title="Intern (Bachelor's)",
+        description_text="Honeywell India is looking for a Finance Intern to work closely with Business and Finance leadership.",
+        employment_type="INTERNSHIP",
+        experience_level="INTERNSHIP",
+        role_family="Other Technical Roles",
+    )
+    for j in (visual_design, finance_bachelors):
+        r = match_job(j, "Audit45Co", profile, include_unknown_exp=True)
+        assert r.eligible is False, f"{j.title} should be excluded"
+        assert "non_tech_title" in r.exclusion_reasons
+        assert r.score == 0
+

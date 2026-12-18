@@ -1,26 +1,26 @@
-# Roadmap & Phase 45 Plan
+# Roadmap & Phase 45 / Phase 5 Plan
 
-## Current Priority: Phase 45 — Company Coverage & Job Quality Audit
+## Completed: Phase 45 — Company Coverage & Job Quality Audit (`2026-12-18`)
 
-Do **not** expand company counts, raise provider concurrency, or build UI/application-tracker features until Phase 45 audits verify that the existing discovery, normalization, and matching pipeline produces reliable, high-quality data.
+All 7 Phase 45 workstreams are complete and documented in [reports/phase45_audit_report.md](../reports/phase45_audit_report.md):
 
-### Phase 45 Workstreams
-
-| Workstream | Objective | Key Activities & Deliverables |
+| Workstream | Status | Summary |
 |---|---|---|
-| **45.1 Local Baseline & Dry-Run Sync** | Confirm local Windows environment and sync critical lifecycle dry-run fix | Verify Python/deps/git/DB (`data/intern_tracker.db`); port the `job_repository.py` `lifecycle_dry_run` insert/update fix + `test_lifecycle_dry_run_never_persists_lifecycle_mutations` (taking tests `117 -> 118`); confirm `lifecycle.dry_run=true` produces zero lifecycle mutations. |
-| **45.2 Company Coverage Audit** | Audit all `208` verified companies | Read-only report per company: provider, board ID, verification status, last attempt/success, latest discovery status (`SUCCESS`, `EMPTY_SUCCESS`, `PARTIAL`, `FAILED`, `BLOCKED`, `UNSUPPORTED`), job count, error category. Never conflate empty boards with failures. |
-| **45.3 Provider Reliability Analysis** | Measure real provider behavior | Compute per-provider fetch success rate, empty rate, partial/cap rate, 403/429/timeout/parse-error rates, retry behavior, and job yield. Decide if targeted connector/pacing fixes are warranted. |
-| **45.4 Job Data Quality Audit** | Detect record defects without mutating DB | Read-only audit of duplicates, missing apply/source URLs, empty descriptions, invalid dates, employment/experience/role-family misclassifications, location/remote errors, and likely expired postings. Propose evidence-backed fixes before touching rows. |
-| **45.5 Candidate Relevance Audit** | Measure fit against `data/candidate_profile.json` | Evaluate internship, graduate, fresher, degree, 2027 grad-year, India/remote, skill, and role-family relevance using the profile file as source of truth. |
-| **45.6 Matching Evaluation** | Quantify ranking & eligibility accuracy | Build a manually reviewed sample measuring true positives, irrelevant recommendations, false eligibility, missed eligible jobs, and ranking order. |
-| **45.7 Automation Readiness** | Define safe criteria for next soak test | Add regression tests for audit findings, verify provider fixes, keep `allow_auto_closure=false`, keep AWS paused until explicit deployment approval, and define soak-test pass criteria. |
+| **45.1 Local Baseline & Dry-Run Sync** | **Done** | Ported `lifecycle_dry_run` insert/update guard in `job_repository.py` + `test_lifecycle_dry_run_never_persists_lifecycle_mutations`; verified `lifecycle-dry-run` produces zero lifecycle mutations. |
+| **45.2 Company Coverage Audit** | **Done** | Audited all `208` verified companies (`57` `SUCCESS`, `6` `EMPTY_SUCCESS`, `7` `PARTIAL`, `7` `BLOCKED`, `1` `FAILED`, `36` `UNSUPPORTED`, `94` `NEVER_ATTEMPTED`). |
+| **45.3 Provider Reliability Analysis** | **Done** | Computed per-provider success/empty/partial/failed/blocked/unsupported rates, yields, and latencies across all `115` discovery runs. |
+| **45.4 Job Data Quality Audit** | **Done** | Read-only check of `6,431` jobs; fixed title `EDGE_PUNCT` paren stripping, missing `Chandigarh`/Indian city mappings, title-`Intern` override, `Staff Product Security`, and Bosch `> 3 yrs` / `Additional Information 3..7+` extraction. |
+| **45.5 Candidate Relevance Audit** | **Done** | Audited `2,092` India / `REMOTE_INDIA` jobs against `data/candidate_profile.json`; confirmed zero missed eligible SWE/AI/Data roles. |
+| **45.6 Matching Evaluation** | **Done** | Removed `Clinical Informatics`, `Technical Writer`, Honeywell `Advanced` senior titles, Bosch `Integration expert`/`3..7+` roles, and Oracle `Technical support engineer 2` false positives (`10 -> 9` strict; `43 -> 25` relaxed / `19` non-stale); added regression tests (`117 -> 120` passed). |
+| **45.7 Automation Readiness** | **Done** | Verified `allow_auto_closure=false`, `lifecycle.dry_run=true`, AWS paused, `120 passed`, and defined controlled local soak-test pass criteria. |
 
 ---
 
-## Future Milestone: Phase 5 — Personal Feed, Alerts & Application Tracking
+## Next Milestone: Controlled Local Soak Validation & Phase 5 — Personal Feed, Alerts & Application Tracking
 
-Planned only after Phase 45 readiness sign-off:
-- Application status tracking (`SAVED`, `APPLIED`, `INTERVIEW`, `OFFER`, `REJECTED`).
-- Grounded daily/batch delta digests highlighting newly discovered `FRESH` `STRONG`/`GOOD` and `REOPENED` matches.
-- Controlled review of enabling `allow_auto_closure` on verified complete-snapshot boards (`Greenhouse`, `Lever`, `Ashby`) after multi-cycle validation.
+1. **Controlled Local Soak Validation (Pre-Phase 5 Gate):**
+   - Back up `data/intern_tracker.db` into `data/backups/` and run 2 persisted scheduler cycles (`lifecycle.dry_run=true`) with explicit user authorization to confirm Workday `wdN` clustering and re-normalization of stored rows.
+2. **Phase 5 Deliverables:**
+   - Application status tracking (`SAVED`, `APPLIED`, `INTERVIEW`, `OFFER`, `REJECTED`).
+   - Grounded daily/batch delta digests highlighting newly discovered `FRESH` `STRONG`/`GOOD` and `REOPENED` matches.
+   - Controlled review of enabling `allow_auto_closure` on verified complete-snapshot boards (`Greenhouse`, `Lever`, `Ashby`) after multi-cycle validation.

@@ -300,6 +300,62 @@ def test_phase43_yoe_negation_and_boilerplate_guards() -> None:
     assert mn_ba == 1.0 and mx_ba == 3.0
 
 
+def test_phase45_audit_normalization_fixes() -> None:
+    # 1. Balanced parentheses & brackets preserved in normalize_title
+    t_sdet, _ = normalize_title("  Software Development Engineer in Test (SDET)  ")
+    t_oem, _ = normalize_title("VM Brakes BSW CAN Developer [Indian OEM]")
+    assert t_sdet == "Software Development Engineer in Test (SDET)"
+    assert t_oem == "VM Brakes BSW CAN Developer [Indian OEM]"
+
+    # 2. Chandigarh & additional Indian cities resolve to country=India
+    loc_chd, _ = normalize_location("Chandigarh, Punjab", raw_workplace="ONSITE")
+    assert loc_chd.city == "Chandigarh"
+    assert loc_chd.country == "India"
+    assert loc_chd.workplace_type == WorkplaceType.ONSITE
+
+    # 3. Title Intern overrides structured 'Full-time' employment_type_raw
+    emp_sm, _ = normalize_employment_type(
+        "Social Media Intern",
+        "Manage social media campaigns.",
+        raw_employment_type="Full-time",
+    )
+    assert emp_sm == NormalizedEmploymentType.INTERNSHIP
+
+    # 4. Staff with intermediate role words (Staff Product Security Engineer) -> SENIOR
+    lvl_staff, _, _, _ = normalize_experience_level(
+        "Staff Product Security Engineer, Reviews",
+        "1+ years of security reviews.",
+    )
+    assert lvl_staff == NormalizedExperienceLevel.UNKNOWN  # conflicting 1+ yr vs Staff
+    lvl_staff_plain, _, _, _ = normalize_experience_level(
+        "Staff Product Security Engineer, Reviews",
+        "Lead application security architecture reviews.",
+    )
+    assert lvl_staff_plain == NormalizedExperienceLevel.SENIOR
+
+    # 5. Bosch SmartRecruiters '> 3 yrs' and trailing 'Additional Information 5+' / '3'
+    lvl_gt3, mn_gt3, _, _ = normalize_experience_level(
+        "2026/03: HW Developer",
+        "Qualifications BE Additional Information > 3 yrs",
+    )
+    assert lvl_gt3 == NormalizedExperienceLevel.MID_LEVEL
+    assert mn_gt3 == 3.0
+
+    lvl_add5, mn_add5, _, _ = normalize_experience_level(
+        "CSW Integration Specialist",
+        "Qualifications B.E / B.Tech Additional Information 5+",
+    )
+    assert lvl_add5 == NormalizedExperienceLevel.SENIOR
+    assert mn_add5 == 5.0
+
+    lvl_add3, mn_add3, _, _ = normalize_experience_level(
+        "Embedded SW Developer",
+        "Qualifications BE in E&C Additional Information 3",
+    )
+    assert lvl_add3 == NormalizedExperienceLevel.MID_LEVEL
+    assert mn_add3 == 3.0
+
+
 def test_normalizer_does_not_import_candidate_profile() -> None:
     norm_dir = Path("src/intern_tracker/normalization")
     for py_file in norm_dir.glob("*.py"):

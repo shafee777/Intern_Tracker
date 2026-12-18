@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 
 from intern_tracker.normalization.schemas import FieldProvenance, ProvenanceSourceType
 
-EDGE_PUNCT = " \t\n\r.,;:!?/\\|-–—()[]{}\"'`~"
+EDGE_PUNCT = " \t\n\r.,;:!?/\\|-–—\"'`~"
 
 
 def clean_description_html(raw_description: str | None) -> str:
