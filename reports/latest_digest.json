@@ -1,0 +1,2923 @@
+{
+  "generated_at": "2026-12-18T16:41:36.372182Z",
+  "window_start": "2026-12-16T16:41:36.372182Z",
+  "since_hours": 48,
+  "total_new_strong": 30,
+  "total_new_good": 22,
+  "internships_new_grad_count": 14,
+  "entry_full_time_count": 38,
+  "reopened_count": 0,
+  "pipeline": {
+    "total_tracked": 0,
+    "counts": {
+      "SAVED": 0,
+      "APPLIED": 0,
+      "INTERVIEW": 0,
+      "OFFER": 0,
+      "REJECTED": 0,
+      "SKIPPED": 0
+    }
+  },
+  "new_matches": [
+    {
+      "job_id": "f94a81f1-1ba3-4fb7-ae04-dba31d5b8113",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "SDE I Intern, Amazon University Talent Acquisition",
+      "canonical_role": "Software Engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "INTERNSHIP",
+      "min_experience_years": null,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10627794/apply",
+      "published_at": "2026-12-14T00:00:00",
+      "published_age_days": 4.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "sde i intern, amazon university talent acquisition",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 98,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 18,
+        "skill_match": 25,
+        "total": 98
+      },
+      "matched_skills": {
+        "programming": [
+          "C++",
+          "Java",
+          "Python"
+        ],
+        "software_engineering": [
+          "Databases",
+          "Data Structures and Algorithms",
+          "System Design"
+        ],
+        "infrastructure": [
+          "Cloud Computing"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Experience level: INTERNSHIP",
+        "Role family aligned: SOFTWARE_ENGINEERING",
+        "Matched 7 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "06a9fde5-ddb4-4812-8b47-d9917a42245e",
+      "company_id": "8bd93f81-5fa1-56d5-b015-b94dfc273ef8",
+      "company_name": "PayPal",
+      "title": "Data Science Intern",
+      "canonical_role": "Data Scientist",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "INTERNSHIP",
+      "min_experience_years": null,
+      "location": "Chennai, Tamil Nadu, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://paypal.eightfold.ai/careers/job/274924005687",
+      "published_at": "2026-12-15T00:00:00",
+      "published_age_days": 3.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "data science intern",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 97,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 17,
+        "skill_match": 25,
+        "total": 97
+      },
+      "matched_skills": {
+        "programming": [
+          "Python",
+          "SQL"
+        ],
+        "software_engineering": [
+          "Data Structures and Algorithms"
+        ],
+        "ai_ml": [
+          "Machine Learning"
+        ],
+        "data": [
+          "Data Science",
+          "Data Analytics",
+          "SQL"
+        ],
+        "infrastructure": [
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Experience level: INTERNSHIP",
+        "Role family aligned: DATA_ENGINEERING_ANALYTICS",
+        "Matched 7 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "ca549cc8-0964-43f1-bce2-76bdffd64678",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Support Engineer - Intelligent Document Processing, CORS - Rapid Solutions",
+      "canonical_role": "AI/ML Engineer",
+      "role_family": "AI_ML",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10627648/apply",
+      "published_at": "2026-12-14T00:00:00",
+      "published_age_days": 4.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 11,
+      "alternate_locations": [],
+      "canonical_group_title": "support engineer - intelligent document processing, cors - rapid solutions",
+      "alternate_apply_urls": {
+        "Bengaluru, Karnataka, India": "https://account.amazon.jobs/jobs/10615635/apply"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 95,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 20,
+        "skill_match": 24,
+        "total": 95
+      },
+      "matched_skills": {
+        "software_engineering": [
+          "Data Structures and Algorithms"
+        ],
+        "ai_ml": [
+          "Artificial Intelligence",
+          "Machine Learning",
+          "LLMs",
+          "Agentic AI"
+        ],
+        "infrastructure": [
+          "Cloud Computing"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Role family aligned: AI_ML",
+        "Matched 6 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "9d358eeb-78bc-4d56-970b-c17a166c6ddb",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "System Development Engineer, Amazon Global Logistics",
+      "canonical_role": "DevOps & Site Reliability Engineer",
+      "role_family": "DEVOPS_RELIABILITY",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": null,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10627825/apply",
+      "published_at": "2026-12-14T00:00:00",
+      "published_age_days": 4.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 2,
+      "alternate_locations": [],
+      "canonical_group_title": "system development engineer, amazon global logistics",
+      "alternate_apply_urls": {
+        "Hyderabad, Telangana, India": "https://account.amazon.jobs/jobs/10627824/apply"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 92,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 16,
+        "skill_match": 25,
+        "total": 92
+      },
+      "matched_skills": {
+        "programming": [
+          "C++",
+          "Java",
+          "Python"
+        ],
+        "software_engineering": [
+          "System Design"
+        ],
+        "infrastructure": [
+          "Cloud Computing",
+          "DevOps",
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Role family aligned: DEVOPS_RELIABILITY",
+        "Matched 7 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "58f9d9a1-082c-4444-8f57-18a5e776029a",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Systems Development Engineer I, FO Support, FO Support",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10627762/apply",
+      "published_at": "2026-12-14T00:00:00",
+      "published_age_days": 4.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "systems development engineer i, fo support, fo support",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 91,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 15,
+        "skill_match": 25,
+        "total": 91
+      },
+      "matched_skills": {
+        "programming": [
+          "C++",
+          "Java",
+          "Python"
+        ],
+        "software_engineering": [
+          "REST APIs"
+        ],
+        "ai_ml": [
+          "Artificial Intelligence",
+          "Agentic AI"
+        ],
+        "infrastructure": [
+          "DevOps"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Technical engineering keywords in job title",
+        "Matched 7 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "1e59ab6c-9494-41a9-ac4e-af4afab25b88",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "System Development Engineer I, Transportation Financial System",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Unknown",
+      "experience_level": "UNKNOWN",
+      "min_experience_years": null,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10628226/apply",
+      "published_at": "2026-12-14T00:00:00",
+      "published_age_days": 4.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "system development engineer i, transportation financial system",
+      "alternate_apply_urls": {},
+      "bucket": "LIKELY_ENTRY_TITLE",
+      "tier": "STRONG",
+      "score": 87,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 22,
+        "role_alignment": 15,
+        "skill_match": 25,
+        "total": 87
+      },
+      "matched_skills": {
+        "programming": [
+          "C++",
+          "Java",
+          "Python"
+        ],
+        "software_engineering": [
+          "Data Structures and Algorithms"
+        ],
+        "data": [
+          "Data Engineering"
+        ],
+        "infrastructure": [
+          "DevOps",
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Likely entry-level role title signal (YOE omitted on posting)",
+        "Technical engineering keywords in job title",
+        "Matched 7 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "555b3cf7-d6d8-4b33-b3e6-1bdff29a892b",
+      "company_id": "8bd93f81-5fa1-56d5-b015-b94dfc273ef8",
+      "company_name": "PayPal",
+      "title": "Software Engineer",
+      "canonical_role": "Software Engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "employment_type": "UNKNOWN",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://paypal.eightfold.ai/careers/job/274923982879",
+      "published_at": "2026-12-18T00:00:00",
+      "published_age_days": 0.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "software engineer",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 85,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 18,
+        "skill_match": 16,
+        "total": 85
+      },
+      "matched_skills": {
+        "programming": [
+          "Java"
+        ],
+        "software_engineering": [
+          "Backend Development",
+          "REST APIs",
+          "Databases"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Role family aligned: SOFTWARE_ENGINEERING",
+        "Matched 4 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "b7c4ae57-8ba6-4bb4-9fbd-27a5af3b9c6f",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Data Center Security Intern, Data Center Security",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "INTERNSHIP",
+      "min_experience_years": null,
+      "location": "Mumbai, Maharashtra, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10627610/apply",
+      "published_at": "2026-12-14T00:00:00",
+      "published_age_days": 4.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "data center security intern, data center security",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 78,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 15,
+        "skill_match": 8,
+        "total": 78
+      },
+      "matched_skills": {
+        "infrastructure": [
+          "Cloud Computing",
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Experience level: INTERNSHIP",
+        "Technical engineering keywords in job title",
+        "Matched 2 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "69a3e165-653f-4aa1-96d3-ad9bcde772db",
+      "company_id": "83b27902-9620-5a14-8ff0-1366bbdd998d",
+      "company_name": "Qualcomm",
+      "title": "Engineer - Audio DSP",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "UNKNOWN",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://careers.qualcomm.com/careers/job/446722629747",
+      "published_at": "2026-12-14T00:00:00",
+      "published_age_days": 4.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "engineer - audio dsp",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 78,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 15,
+        "skill_match": 12,
+        "total": 78
+      },
+      "matched_skills": {
+        "programming": [
+          "C++",
+          "Java",
+          "Python"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Technical engineering keywords in job title",
+        "Matched 3 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "bd4ba3f6-57c1-4fd3-b71a-eda83dd51f15",
+      "company_id": "41c2aad3-404e-5b77-a4b0-e1617c7f2e1c",
+      "company_name": "Microsoft",
+      "title": "Applied Sciences INTERN",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "UNKNOWN",
+      "min_experience_years": null,
+      "location": "India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://apply.careers.microsoft.com/careers/job/1970393556917519",
+      "published_at": "2026-12-14T06:31:50",
+      "published_age_days": 4.4,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "applied sciences intern",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 77,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 6,
+        "skill_match": 16,
+        "total": 77
+      },
+      "matched_skills": {
+        "software_engineering": [
+          "Data Structures and Algorithms"
+        ],
+        "ai_ml": [
+          "Artificial Intelligence",
+          "Machine Learning"
+        ],
+        "data": [
+          "Data Analytics"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Matched 4 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "ae92eeb2-9e8b-42b3-80d4-8101943a85cd",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Quality Assurance Engineer I, Alexa Connectivity Devices",
+      "canonical_role": "QA & SDET Engineer",
+      "role_family": "QUALITY_ENGINEERING_TESTING",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10628059/apply",
+      "published_at": "2026-12-14T00:00:00",
+      "published_age_days": 4.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 2,
+      "alternate_locations": [],
+      "canonical_group_title": "quality assurance engineer i, alexa connectivity devices",
+      "alternate_apply_urls": {
+        "Bengaluru, Karnataka, India": "https://account.amazon.jobs/jobs/10628384/apply"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 76,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 13,
+        "skill_match": 12,
+        "total": 76
+      },
+      "matched_skills": {
+        "programming": [
+          "Java",
+          "JavaScript",
+          "Python"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Matched 3 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "b41d8d98-8342-4d78-9c8c-47a8824b78df",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Business Analyst Support, IES Titan",
+      "canonical_role": "Business & Technology Analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10626666/apply",
+      "published_at": "2026-12-12T00:00:00",
+      "published_age_days": 6.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "business analyst support, ies titan",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 72,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 5,
+        "skill_match": 16,
+        "total": 72
+      },
+      "matched_skills": {
+        "programming": [
+          "SQL"
+        ],
+        "data": [
+          "Data Science",
+          "Data Analytics",
+          "ETL",
+          "SQL"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Matched 4 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "3c3f0531-579e-4a7c-94b8-664a20d39626",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Support Ops Specialist, Support Operations (Level 3)",
+      "canonical_role": "AI/ML Engineer",
+      "role_family": "AI_ML",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10625471/apply",
+      "published_at": "2026-12-15T00:00:00",
+      "published_age_days": 3.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 2,
+      "alternate_locations": [
+        "Bengaluru, Karnataka, India"
+      ],
+      "canonical_group_title": "support ops specialist, support operations (level 3)",
+      "alternate_apply_urls": {
+        "Hyderabad, Telangana, India": "https://account.amazon.jobs/jobs/10625471/apply",
+        "Bengaluru, Karnataka, India": "https://account.amazon.jobs/jobs/10625472/apply"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 71,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 8,
+        "skill_match": 12,
+        "total": 71
+      },
+      "matched_skills": {
+        "ai_ml": [
+          "Artificial Intelligence",
+          "Machine Learning"
+        ],
+        "infrastructure": [
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Low-confidence role family cue (AI_ML); capped alignment",
+        "Matched 3 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "d2d16835-6938-4d9f-b1f4-a2a64e212de0",
+      "company_id": "41c2aad3-404e-5b77-a4b0-e1617c7f2e1c",
+      "company_name": "Microsoft",
+      "title": "Technical Support Engineering",
+      "canonical_role": "Business & Technology Analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "employment_type": "UNKNOWN",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://apply.careers.microsoft.com/careers/job/1970393557113247",
+      "published_at": "2026-12-12T14:45:31",
+      "published_age_days": 6.1,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "technical support engineering",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 68,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 5,
+        "skill_match": 12,
+        "total": 68
+      },
+      "matched_skills": {
+        "ai_ml": [
+          "Artificial Intelligence"
+        ],
+        "data": [
+          "Data Analytics"
+        ],
+        "infrastructure": [
+          "Cloud Computing"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Low-confidence role family cue (BUSINESS_TECHNOLOGY_ANALYSIS); capped alignment",
+        "Matched 3 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "f66de0c5-8937-43d4-9811-d107cff7f8ce",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Business Analyst, Amazon Business India",
+      "canonical_role": "Business & Technology Analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10627844/apply",
+      "published_at": "2026-12-15T00:00:00",
+      "published_age_days": 3.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "business analyst, amazon business india",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 64,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 5,
+        "skill_match": 8,
+        "total": 64
+      },
+      "matched_skills": {
+        "programming": [
+          "SQL"
+        ],
+        "data": [
+          "Data Analytics",
+          "SQL"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Matched 2 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "6d1c4d7c-1c71-4e6d-927f-81b02583b619",
+      "company_id": "632a7ef2-1cea-5f69-bc79-5dd6a1e402d5",
+      "company_name": "Cashfree Payments",
+      "title": "Technical Solution Engineer 1",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Unknown",
+      "experience_level": "UNKNOWN",
+      "min_experience_years": null,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://careers.kula.ai/cashfree/70889-technical-solution-engineer-1",
+      "published_at": "2026-12-15T10:20:09",
+      "published_age_days": 3.3,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "technical solution engineer 1",
+      "alternate_apply_urls": {},
+      "bucket": "LIKELY_ENTRY_TITLE",
+      "tier": "GOOD",
+      "score": 62,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 22,
+        "role_alignment": 15,
+        "skill_match": 0,
+        "total": 62
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Likely entry-level role title signal (YOE omitted on posting)",
+        "Technical engineering keywords in job title"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "bccad17d-100f-4d15-bab9-18e9141a9087",
+      "company_id": "5f56fc64-2325-5e2d-b24b-093991826849",
+      "company_name": "UBS",
+      "title": "CA Intern",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "INTERNSHIP",
+      "min_experience_years": null,
+      "location": "India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=JobDetails&jobid=354896",
+      "published_at": null,
+      "published_age_days": 0.3,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 2,
+      "alternate_locations": [],
+      "canonical_group_title": "ca intern",
+      "alternate_apply_urls": {
+        "India": "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=JobDetails&jobid=354913"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 61,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 6,
+        "skill_match": 0,
+        "total": 61
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Experience level: INTERNSHIP"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "3b66b0e7-9718-4a93-8463-07e190071106",
+      "company_id": "632a7ef2-1cea-5f69-bc79-5dd6a1e402d5",
+      "company_name": "Cashfree Payments",
+      "title": "Intern - Product Marketing (Checkout) - 6 months Internship",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "INTERNSHIP",
+      "min_experience_years": null,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://careers.kula.ai/cashfree/70846-intern-product-marketing-checkout-6-months-internship",
+      "published_at": "2026-12-14T17:51:46",
+      "published_age_days": 4.0,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "intern - product marketing (checkout) - 6 months internship",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 61,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 6,
+        "skill_match": 0,
+        "total": 61
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Experience level: INTERNSHIP"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "efdf9661-50a1-425e-b9aa-b8151f664a3d",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "ACES Analyst I, ATS ACES",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Unknown",
+      "experience_level": "UNKNOWN",
+      "min_experience_years": null,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10627850/apply",
+      "published_at": "2026-12-14T00:00:00",
+      "published_age_days": 4.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "aces analyst i, ats aces",
+      "alternate_apply_urls": {},
+      "bucket": "LIKELY_ENTRY_TITLE",
+      "tier": "GOOD",
+      "score": 61,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 22,
+        "role_alignment": 6,
+        "skill_match": 8,
+        "total": 61
+      },
+      "matched_skills": {
+        "ai_ml": [
+          "Artificial Intelligence"
+        ],
+        "data": [
+          "Data Analytics"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Likely entry-level role title signal (YOE omitted on posting)",
+        "Matched 2 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "dc7ae264-d7d6-4d0a-9dc2-514f33914e33",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "ICQA Research Analyst, ICQA",
+      "canonical_role": "Business & Technology Analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10627519/apply",
+      "published_at": "2026-12-13T00:00:00",
+      "published_age_days": 5.7,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "icqa research analyst, icqa",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 60,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 5,
+        "skill_match": 4,
+        "total": 60
+      },
+      "matched_skills": {
+        "programming": [
+          "SQL"
+        ],
+        "data": [
+          "SQL"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Low-confidence role family cue (BUSINESS_TECHNOLOGY_ANALYSIS); capped alignment",
+        "Matched 1 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "55fb5f25-3515-4259-9c94-7fc35adf6026",
+      "company_id": "c8f8e57f-d05c-5799-b222-4e09dcebe3f7",
+      "company_name": "Skyroot Aerospace",
+      "title": "Junior Associate - IT Admin",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": null,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://skyroot.zohorecruit.in/jobs/Careers/64470000019009311/Junior-Associate-IT-Admin?source=CareerSite",
+      "published_at": null,
+      "published_age_days": 0.4,
+      "freshness_status": "FRESH",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "junior associate - it admin",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 57,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 6,
+        "skill_match": 0,
+        "total": 57
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "af8c5b69-e51e-43b1-b5db-e921c0e23d17",
+      "company_id": "8bd93f81-5fa1-56d5-b015-b94dfc273ef8",
+      "company_name": "PayPal",
+      "title": "Machine Learning Engineer, Fraud (Crypto & Debit Card)",
+      "canonical_role": "AI/ML Engineer",
+      "role_family": "AI_ML",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "UNKNOWN",
+      "min_experience_years": null,
+      "location": "Bengaluru, Chennai, Karnataka, Tamil Nadu, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://paypal.eightfold.ai/careers/job/274923516746",
+      "published_at": "2026-11-20T00:00:00",
+      "published_age_days": 28.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "machine learning engineer, fraud (crypto & debit card)",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 100,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 20,
+        "skill_match": 25,
+        "total": 100
+      },
+      "matched_skills": {
+        "programming": [
+          "Python",
+          "SQL"
+        ],
+        "ai_ml": [
+          "Artificial Intelligence",
+          "Machine Learning"
+        ],
+        "data": [
+          "Data Engineering",
+          "SQL"
+        ],
+        "infrastructure": [
+          "Cloud Computing"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Role family aligned: AI_ML",
+        "Matched 6 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "3231ae6e-7290-4fa0-86f3-4568c4b86bf2",
+      "company_id": "41c2aad3-404e-5b77-a4b0-e1617c7f2e1c",
+      "company_name": "Microsoft",
+      "title": "Software Engineer",
+      "canonical_role": "Software Engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "INTERNSHIP",
+      "min_experience_years": null,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://apply.careers.microsoft.com/careers/job/1970393556978214",
+      "published_at": "2026-12-10T08:50:19",
+      "published_age_days": 8.3,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "software engineer",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 98,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 18,
+        "skill_match": 25,
+        "total": 98
+      },
+      "matched_skills": {
+        "programming": [
+          "C++",
+          "Java",
+          "JavaScript",
+          "Python"
+        ],
+        "software_engineering": [
+          "Databases"
+        ],
+        "ai_ml": [
+          "Artificial Intelligence"
+        ],
+        "infrastructure": [
+          "Cloud Computing"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Experience level: INTERNSHIP",
+        "Role family aligned: SOFTWARE_ENGINEERING",
+        "Matched 7 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "28f2c141-521b-4d93-9ae4-e1ab5d2d127a",
+      "company_id": "77f19926-3322-5602-871d-febea455b335",
+      "company_name": "Google",
+      "title": "Software Engineer, Security/Privacy",
+      "canonical_role": "Software Engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "employment_type": "UNKNOWN",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://www.google.com/about/careers/applications/signin?jobId=CiUAL2FckcVz-H2PaPdMv3JCEPWhoSn2xSJ4tMyXqnMn2usKOOFVEjsAD1cA3s10OhmetjOn4uNR-Vjxm2XwlVesAr3ADM8NryVnG6Uv7trDhoStMPUcJNqklpYCKUjANAImSA%3D%3D_V2&loc=IN&title=Software+Engineer",
+      "published_at": "2026-12-11T11:40:41",
+      "published_age_days": 7.2,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "software engineer, security/privacy",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 94,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 18,
+        "skill_match": 25,
+        "total": 94
+      },
+      "matched_skills": {
+        "programming": [
+          "C++",
+          "Java",
+          "JavaScript",
+          "Python"
+        ],
+        "software_engineering": [
+          "Full Stack Development",
+          "Backend Development",
+          "Databases",
+          "Data Structures and Algorithms",
+          "System Design"
+        ],
+        "ai_ml": [
+          "Artificial Intelligence",
+          "Machine Learning"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Role family aligned: SOFTWARE_ENGINEERING",
+        "Matched 11 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "2bc0949c-e9dd-42ca-86ff-120ea218691d",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Data Engineer I, Translation Services Data and Analytics",
+      "canonical_role": "Data Engineer",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10624190/apply",
+      "published_at": "2026-12-09T00:00:00",
+      "published_age_days": 9.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "data engineer i, translation services data and analytics",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 93,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 17,
+        "skill_match": 25,
+        "total": 93
+      },
+      "matched_skills": {
+        "programming": [
+          "Python",
+          "SQL"
+        ],
+        "software_engineering": [
+          "Databases",
+          "System Design"
+        ],
+        "data": [
+          "Data Engineering",
+          "Data Analytics",
+          "ETL",
+          "SQL"
+        ],
+        "infrastructure": [
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Role family aligned: DATA_ENGINEERING_ANALYTICS",
+        "Matched 8 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "e3178f2c-0183-4a57-adc7-7cd0c02a691d",
+      "company_id": "77f19926-3322-5602-871d-febea455b335",
+      "company_name": "Google",
+      "title": "Customer and Partner Solutions Engineering Intern, BS/MS, Summer 2027 (English)",
+      "canonical_role": "Solutions & Forward Deployed Engineer",
+      "role_family": "SOLUTIONS_FORWARD_DEPLOYED",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "INTERNSHIP",
+      "min_experience_years": null,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://www.google.com/about/careers/applications/signin?jobId=CiUAL2FckVWr5bBgn7Ayn49krm93dn9Gm33GDLLvRFomdp-M1rKYEjsAD1cA3ivwZCnNoRS2DBNtDepOVKiKXWkBVHNTGs63hCcGpGpu9q7_GqKTPiis3VHOb_Bdc-qBiYSUeA%3D%3D_V2&loc=IN&title=Customer+and+Partner+Solutions+Engineering+Intern",
+      "published_at": "2026-12-10T07:36:37",
+      "published_age_days": 8.4,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "customer and partner solutions engineering intern, bs/ms, summer 2027 (english)",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 92,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 12,
+        "skill_match": 25,
+        "total": 92
+      },
+      "matched_skills": {
+        "programming": [
+          "C++",
+          "Java",
+          "TypeScript",
+          "Python",
+          "SQL"
+        ],
+        "software_engineering": [
+          "Frontend Development",
+          "Databases"
+        ],
+        "data": [
+          "SQL"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Experience level: INTERNSHIP",
+        "Role family aligned: SOLUTIONS_FORWARD_DEPLOYED",
+        "Matched 7 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "dad01e93-8da5-48cd-86d2-299ef375f6e0",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Data Engineer, FinOps FP&A",
+      "canonical_role": "Data Engineer",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10609447/apply",
+      "published_at": "2026-11-25T00:00:00",
+      "published_age_days": 23.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "data engineer, finops fp&a",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 92,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 17,
+        "skill_match": 24,
+        "total": 92
+      },
+      "matched_skills": {
+        "programming": [
+          "Python",
+          "SQL"
+        ],
+        "software_engineering": [
+          "Databases"
+        ],
+        "data": [
+          "Data Engineering",
+          "ETL",
+          "SQL"
+        ],
+        "infrastructure": [
+          "Cloud Computing"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Role family aligned: DATA_ENGINEERING_ANALYTICS",
+        "Matched 6 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "0c844b15-0abc-4b30-a3d2-63fda355c00e",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "System Development Engineer, AFT Support",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10624548/apply",
+      "published_at": "2026-12-09T00:00:00",
+      "published_age_days": 9.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "system development engineer, aft support",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 91,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 15,
+        "skill_match": 25,
+        "total": 91
+      },
+      "matched_skills": {
+        "programming": [
+          "C++",
+          "Java",
+          "Python",
+          "SQL"
+        ],
+        "software_engineering": [
+          "System Design"
+        ],
+        "data": [
+          "SQL"
+        ],
+        "infrastructure": [
+          "DevOps",
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Technical engineering keywords in job title",
+        "Matched 7 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "a88bedd4-c0e1-4db7-ac8f-00dae64189ba",
+      "company_id": "41c2aad3-404e-5b77-a4b0-e1617c7f2e1c",
+      "company_name": "Microsoft",
+      "title": "Software Engineer Apprenticeship",
+      "canonical_role": "Software Engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "employment_type": "APPRENTICESHIP",
+      "employment_category": "Apprenticeship",
+      "experience_level": "UNKNOWN",
+      "min_experience_years": null,
+      "location": "India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://apply.careers.microsoft.com/careers/job/1970393557022190",
+      "published_at": "2026-11-23T10:35:39",
+      "published_age_days": 25.3,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "software engineer apprenticeship",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 89,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 18,
+        "skill_match": 16,
+        "total": 89
+      },
+      "matched_skills": {
+        "programming": [
+          "Java",
+          "Python"
+        ],
+        "software_engineering": [
+          "Databases",
+          "Data Structures and Algorithms"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: APPRENTICESHIP",
+        "Role family aligned: SOFTWARE_ENGINEERING",
+        "Matched 4 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "e697826d-bbaa-4eb3-ad9c-b0b102721f1f",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Data Engineer I",
+      "canonical_role": "Data Engineer",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Unknown",
+      "experience_level": "UNKNOWN",
+      "min_experience_years": null,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10616803/apply",
+      "published_at": "2026-12-08T00:00:00",
+      "published_age_days": 10.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "data engineer i",
+      "alternate_apply_urls": {},
+      "bucket": "LIKELY_ENTRY_TITLE",
+      "tier": "STRONG",
+      "score": 88,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 22,
+        "role_alignment": 17,
+        "skill_match": 24,
+        "total": 88
+      },
+      "matched_skills": {
+        "programming": [
+          "Python",
+          "SQL"
+        ],
+        "data": [
+          "Data Engineering",
+          "Data Analytics",
+          "ETL",
+          "SQL"
+        ],
+        "infrastructure": [
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Likely entry-level role title signal (YOE omitted on posting)",
+        "Role family aligned: DATA_ENGINEERING_ANALYTICS",
+        "Matched 6 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "689fa55a-6c99-45ff-9420-8423578a4b74",
+      "company_id": "83b27902-9620-5a14-8ff0-1366bbdd998d",
+      "company_name": "Qualcomm",
+      "title": "Interim Engineering Intern_2027_SW",
+      "canonical_role": "Software Engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "INTERNSHIP",
+      "min_experience_years": null,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://careers.qualcomm.com/careers/job/446719785836",
+      "published_at": "2026-12-10T00:00:00",
+      "published_age_days": 8.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "interim engineering intern_2027_sw",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 85,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 18,
+        "skill_match": 12,
+        "total": 85
+      },
+      "matched_skills": {
+        "programming": [
+          "C++"
+        ],
+        "software_engineering": [
+          "Databases",
+          "Data Structures and Algorithms"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Experience level: INTERNSHIP",
+        "Role family aligned: SOFTWARE_ENGINEERING",
+        "Matched 3 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "26b0233e-a121-4504-b2b0-b88a0a895d04",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Associate, ML Data Operations, GO-AI Operations",
+      "canonical_role": "AI/ML Engineer",
+      "role_family": "AI_ML",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 0.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10611254/apply",
+      "published_at": "2026-11-23T00:00:00",
+      "published_age_days": 25.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 2,
+      "alternate_locations": [],
+      "canonical_group_title": "associate, ml data operations, go-ai operations",
+      "alternate_apply_urls": {
+        "Hyderabad, Telangana, India": "https://account.amazon.jobs/jobs/10611291/apply"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 82,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 20,
+        "skill_match": 11,
+        "total": 82
+      },
+      "matched_skills": {
+        "ai_ml": [
+          "Artificial Intelligence",
+          "Machine Learning"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Role family aligned: AI_ML",
+        "Matched 2 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "330e1959-e1f1-4192-9bda-c03b07b5d85c",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Quality Assurance Engineer I, Alexa Subscriptions and Monetization",
+      "canonical_role": "QA & SDET Engineer",
+      "role_family": "QUALITY_ENGINEERING_TESTING",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10624591/apply",
+      "published_at": "2026-12-10T00:00:00",
+      "published_age_days": 8.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "quality assurance engineer i, alexa subscriptions and monetization",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 80,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 13,
+        "skill_match": 16,
+        "total": 80
+      },
+      "matched_skills": {
+        "programming": [
+          "Python"
+        ],
+        "ai_ml": [
+          "Artificial Intelligence",
+          "Generative AI"
+        ],
+        "infrastructure": [
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Matched 4 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "3be7021d-efc6-4300-9160-a9f0366e85e6",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "AIT Quality Assurance SME, Audits and Insights Team, Audit and Insights Team",
+      "canonical_role": "AI/ML Engineer",
+      "role_family": "AI_ML",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10620765/apply",
+      "published_at": "2026-12-07T00:00:00",
+      "published_age_days": 11.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 2,
+      "alternate_locations": [],
+      "canonical_group_title": "ait quality assurance sme, audits and insights team, audit and insights team",
+      "alternate_apply_urls": {
+        "Hyderabad, Telangana, India": "https://account.amazon.jobs/jobs/10615170/apply"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 79,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 8,
+        "skill_match": 20,
+        "total": 79
+      },
+      "matched_skills": {
+        "ai_ml": [
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Generative AI",
+          "LLMs",
+          "Agentic AI"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Low-confidence role family cue (AI_ML); capped alignment",
+        "Matched 5 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "8f7bc060-86c0-4e6a-962e-f8619ca6fdff",
+      "company_id": "6f6ebc36-cf35-5469-94be-30746fb1b1c9",
+      "company_name": "Jar",
+      "title": "Growth Intern",
+      "canonical_role": "Business & Technology Analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "INTERNSHIP",
+      "min_experience_years": null,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://changejar.applytojob.com/apply/hnR8g5JP9i/Growth-Intern",
+      "published_at": "2026-12-09T00:00:00",
+      "published_age_days": 9.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "growth intern",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 72,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 5,
+        "skill_match": 12,
+        "total": 72
+      },
+      "matched_skills": {
+        "programming": [
+          "Python",
+          "SQL"
+        ],
+        "data": [
+          "Data Analytics",
+          "SQL"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Experience level: INTERNSHIP",
+        "Low-confidence role family cue (BUSINESS_TECHNOLOGY_ANALYSIS); capped alignment",
+        "Matched 3 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "a301ea6f-11ac-418e-8279-f61dbc78ef62",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Business Analyst I, ROC Analytics",
+      "canonical_role": "Business & Technology Analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10624113/apply",
+      "published_at": "2026-12-09T00:00:00",
+      "published_age_days": 9.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "business analyst i, roc analytics",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 71,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 5,
+        "skill_match": 15,
+        "total": 71
+      },
+      "matched_skills": {
+        "programming": [
+          "SQL"
+        ],
+        "data": [
+          "Data Analytics",
+          "ETL",
+          "SQL"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Matched 3 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "cb9b5114-c887-46ad-84aa-84ef731d6a70",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Software Development Engineer - Contractor, RoW SC Tech",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Gurugram, Haryana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10616535/apply",
+      "published_at": "2026-11-30T00:00:00",
+      "published_age_days": 18.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "software development engineer - contractor, row sc tech",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 70,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 15,
+        "skill_match": 4,
+        "total": 70
+      },
+      "matched_skills": {
+        "ai_ml": [
+          "Machine Learning"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Technical engineering keywords in job title",
+        "Matched 1 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "c93513bb-dff2-408b-b9b6-3b705d1d4844",
+      "company_id": "9b4c99d2-2b87-56c4-8bca-e2030f64da64",
+      "company_name": "Apple",
+      "title": "Junior Software Development Engineer in Test, Sales Engineering",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "UNKNOWN",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": null,
+      "location": "India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://jobs.apple.com/en-in/details/200694886/junior-software-development-engineer-in-test-sales-engineering",
+      "published_at": "2026-11-20T09:23:58.369000",
+      "published_age_days": 28.3,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "junior software development engineer in test, sales engineering",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 70,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 15,
+        "skill_match": 4,
+        "total": 70
+      },
+      "matched_skills": {
+        "infrastructure": [
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Technical engineering keywords in job title",
+        "Matched 1 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "b3c4b8b9-9125-43f5-8df0-19cee905d481",
+      "company_id": "83b27902-9620-5a14-8ff0-1366bbdd998d",
+      "company_name": "Qualcomm",
+      "title": "Camera Firmware Engineer",
+      "canonical_role": "Embedded & Systems Engineer",
+      "role_family": "EMBEDDED_SYSTEMS",
+      "employment_type": "UNKNOWN",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 0.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://careers.qualcomm.com/careers/job/446722458331",
+      "published_at": "2026-12-07T00:00:00",
+      "published_age_days": 11.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "camera firmware engineer",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 68,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 13,
+        "skill_match": 4,
+        "total": 68
+      },
+      "matched_skills": {
+        "programming": [
+          "C++"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Matched 1 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "e3a735bd-87e8-4d1f-800e-ac5f4314e4a3",
+      "company_id": "6f6ebc36-cf35-5469-94be-30746fb1b1c9",
+      "company_name": "Jar",
+      "title": "Creative Scriptwriter Intern",
+      "canonical_role": "Data Scientist",
+      "role_family": "DATA_ENGINEERING_ANALYTICS",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 0.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://changejar.applytojob.com/apply/1LGR8DFQxQ/Creative-Scriptwriter-Intern",
+      "published_at": "2026-12-02T00:00:00",
+      "published_age_days": 16.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "creative scriptwriter intern",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 67,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 8,
+        "skill_match": 4,
+        "total": 67
+      },
+      "matched_skills": {
+        "data": [
+          "Data Science"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Experience level: ENTRY_LEVEL",
+        "Low-confidence role family cue (DATA_ENGINEERING_ANALYTICS); capped alignment",
+        "Matched 1 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "8e8b9ba1-82ff-49ab-8472-63a8072a0b6d",
+      "company_id": "41c2aad3-404e-5b77-a4b0-e1617c7f2e1c",
+      "company_name": "Microsoft",
+      "title": "Data Center Technician",
+      "canonical_role": "Business & Technology Analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "employment_type": "UNKNOWN",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Chennai, Tamil Nadu, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://apply.careers.microsoft.com/careers/job/1970393557073254",
+      "published_at": "2026-12-04T12:10:25",
+      "published_age_days": 14.2,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "data center technician",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 64,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 5,
+        "skill_match": 8,
+        "total": 64
+      },
+      "matched_skills": {
+        "infrastructure": [
+          "Cloud Computing",
+          "Infrastructure"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Low-confidence role family cue (BUSINESS_TECHNOLOGY_ANALYSIS); capped alignment",
+        "Matched 2 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "ba794cc5-ee8a-48d0-aeb8-2d6565ade508",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Investigation Specialist, AbbizOps",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10617494/apply",
+      "published_at": "2026-12-01T00:00:00",
+      "published_age_days": 17.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "investigation specialist, abbizops",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 61,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 6,
+        "skill_match": 4,
+        "total": 61
+      },
+      "matched_skills": {
+        "ai_ml": [
+          "Machine Learning"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Matched 1 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "451adc20-7d89-42fa-aeb3-04f7d4b43891",
+      "company_id": "3124ef7b-b526-5248-a02b-c90af824b435",
+      "company_name": "Upstox",
+      "title": "Product Intern - CX",
+      "canonical_role": "Business & Technology Analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "employment_type": "INTERNSHIP",
+      "employment_category": "Internship",
+      "experience_level": "UNKNOWN",
+      "min_experience_years": null,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "ON_SITE",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://upstox.darwinbox.in/ms/candidatev2/main/careers/jobDetails/a6b0816a857382?from=all",
+      "published_at": "2026-11-26T11:23:20",
+      "published_age_days": 22.2,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "product intern - cx",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 60,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 30,
+        "role_alignment": 5,
+        "skill_match": 0,
+        "total": 60
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Employment type: INTERNSHIP",
+        "Low-confidence role family cue (BUSINESS_TECHNOLOGY_ANALYSIS); capped alignment"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "a1d7a63f-acfb-4894-94a7-ab3be99c1bdf",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Fin Ops Analyst - AP, Global AP Retail -Finops",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10619902/apply",
+      "published_at": "2026-12-10T00:00:00",
+      "published_age_days": 8.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "fin ops analyst - ap, global ap retail -finops",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 57,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 6,
+        "skill_match": 0,
+        "total": 57
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "018cc224-254f-4bab-b4a8-c4892e06f8ba",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Case Mgr, MLOA [S], Disability and Leave Services",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10622929/apply",
+      "published_at": "2026-12-08T00:00:00",
+      "published_age_days": 10.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 3,
+      "alternate_locations": [
+        "Bengaluru, Karnataka, India"
+      ],
+      "canonical_group_title": "case mgr, mloa [s], disability and leave services",
+      "alternate_apply_urls": {
+        "Hyderabad, Telangana, India": "https://account.amazon.jobs/jobs/10607917/apply",
+        "Bengaluru, Karnataka, India": "https://account.amazon.jobs/jobs/10611830/apply"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 57,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 6,
+        "skill_match": 0,
+        "total": 57
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "4972ae1c-a787-4abc-b9f5-622390bc136f",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "SPS Associate, SPS",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10621807/apply",
+      "published_at": "2026-12-07T00:00:00",
+      "published_age_days": 11.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 7,
+      "alternate_locations": [
+        "Kolkata, West Bengal, India",
+        "Mumbai, Maharashtra, India"
+      ],
+      "canonical_group_title": "sps associate, sps",
+      "alternate_apply_urls": {
+        "Bengaluru, Karnataka, India": "https://account.amazon.jobs/jobs/10612553/apply",
+        "Mumbai, Maharashtra, India": "https://account.amazon.jobs/jobs/10620798/apply",
+        "Kolkata, West Bengal, India": "https://account.amazon.jobs/jobs/10620797/apply"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 57,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 6,
+        "skill_match": 0,
+        "total": 57
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "6af31526-d7d5-466d-971a-77f01a4c266e",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Case Mgr, MSK [S], MSK",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10618224/apply",
+      "published_at": "2026-12-01T00:00:00",
+      "published_age_days": 17.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 2,
+      "alternate_locations": [],
+      "canonical_group_title": "case mgr, msk [s], msk",
+      "alternate_apply_urls": {
+        "Bengaluru, Karnataka, India": "https://account.amazon.jobs/jobs/10611153/apply"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 57,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 6,
+        "skill_match": 0,
+        "total": 57
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "f92e7a2e-8bad-4d68-80a8-7b2c91220d28",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Investigation Specialist - EN (KYC)",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10616239/apply",
+      "published_at": "2026-11-30T00:00:00",
+      "published_age_days": 18.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "investigation specialist - en (kyc)",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 57,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 6,
+        "skill_match": 0,
+        "total": 57
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "ba55093e-0397-4989-8037-5f10801cf026",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Seller Success Associate, SmartHub",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10615619/apply",
+      "published_at": "2026-11-27T00:00:00",
+      "published_age_days": 21.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "seller success associate, smarthub",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 57,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 6,
+        "skill_match": 0,
+        "total": 57
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "260ed848-4a3e-46e5-8783-8b9935f15a59",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Brand Specialist - Italian",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10590921/apply",
+      "published_at": "2026-11-22T00:00:00",
+      "published_age_days": 26.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 3,
+      "alternate_locations": [],
+      "canonical_group_title": "brand specialist - italian",
+      "alternate_apply_urls": {
+        "Bengaluru, Karnataka, India": "https://account.amazon.jobs/jobs/10590913/apply"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 57,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 6,
+        "skill_match": 0,
+        "total": 57
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "3728b201-a0f4-49f4-91af-d847fac844db",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Buyer, Global Procurement Central Services (GPCS)",
+      "canonical_role": "Business & Technology Analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Coimbatore, Tamil Nadu, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10615176/apply",
+      "published_at": "2026-11-26T00:00:00",
+      "published_age_days": 22.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "buyer, global procurement central services (gpcs)",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 56,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 5,
+        "skill_match": 0,
+        "total": 56
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Low-confidence role family cue (BUSINESS_TECHNOLOGY_ANALYSIS); capped alignment"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "25bbcbd7-62cd-44bb-b654-dbabe0bb6107",
+      "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
+      "company_name": "Amazon (AWS)",
+      "title": "Launch Specialist , Hybrid Stores",
+      "canonical_role": "Business & Technology Analyst",
+      "role_family": "BUSINESS_TECHNOLOGY_ANALYSIS",
+      "employment_type": "FULL_TIME",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 1.0,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://account.amazon.jobs/jobs/10615137/apply",
+      "published_at": "2026-11-26T00:00:00",
+      "published_age_days": 22.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "launch specialist , hybrid stores",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "GOOD",
+      "score": 56,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 5,
+        "skill_match": 0,
+        "total": 56
+      },
+      "matched_skills": {},
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Low-confidence role family cue (BUSINESS_TECHNOLOGY_ANALYSIS); capped alignment"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    }
+  ],
+  "reopened_jobs": []
+}

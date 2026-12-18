@@ -16,6 +16,9 @@ Intern Tracker supports SQLite (local default: `data/intern_tracker.db`) and Pos
   - `job_lifecycle_events`: Historical audit trail for `OPEN`, `AGING`, `STALE`, `CLOSED`, `REOPENED` transitions (with `evidence` JSON and `dry_run` flag).
   - `provider_scheduler_states`: Per-provider intervals, last attempt/success, `consecutive_failures`, `cooldown_until`, cumulative `429`/`403`/retry counters.
   - `scheduler_control_states`: Singleton scheduler state (`STOPPED`/`RUNNING`/`PAUSED`/`STOPPING`), pause/stop flags, and active lease (`active_batch_run_id`, `active_owner_id`, `heartbeat_at`).
+- **Phase 5 (`src/intern_tracker/db/migrations.py` & `data/phase5_schema.sql`):**
+  - `job_applications`: Per-job personal tracking status (`SAVED`, `APPLIED`, `INTERVIEW`, `OFFER`, `REJECTED`, `SKIPPED`), notes, `applied_url`, `resume_version`, `saved_at`, `applied_at`, and `last_status_changed_at` (`UNIQUE` on `job_id`, `ON DELETE CASCADE`).
+  - `job_application_history`: Audit trail of non-duplicate status/note transitions (`previous_status`, `new_status`, `notes`, monotonically ordered `changed_at`).
 
 ## Separated Timestamp Semantics (`jobs`)
 
@@ -36,6 +39,6 @@ Intern Tracker supports SQLite (local default: `data/intern_tracker.db`) and Pos
 
 ## Migrations & Safety
 
-- `init_database(engine)` runs `apply_phase44_migration(engine)` idempotently (adds missing columns, backfills only newly added columns, creates missing tables).
-- `rollback_phase44_migration(engine)` reverses Phase 4.4 tables and columns cleanly on SQLite `>=3.35` (`3.49.1` locally) without deleting `jobs` rows.
+- `init_database(engine)` runs `apply_phase44_migration(engine)` and `apply_phase5_migration(engine)` idempotently (adds missing columns, backfills only newly added columns, creates missing tables).
+- `rollback_phase44_migration(engine)` and `rollback_phase5_migration(engine)` reverse Phase 4.4 / Phase 5 objects cleanly on SQLite `>=3.35` (`3.49.1` locally) without deleting `jobs` rows.
 - Always back up `data/intern_tracker.db` before migrations and verify `PRAGMA integrity_check;` = `ok` and `PRAGMA foreign_key_check;` = `[]`.

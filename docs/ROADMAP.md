@@ -16,11 +16,18 @@ All 7 Phase 45 workstreams are complete and documented in [reports/phase45_audit
 
 ---
 
-## Next Milestone: Controlled Local Soak Validation & Phase 5 — Personal Feed, Alerts & Application Tracking
+## Completed: Phase 5 — Personal Feed, Alerts & Application Tracking (`2026-12-18`)
 
-1. **Controlled Local Soak Validation (Pre-Phase 5 Gate):**
-   - Back up `data/intern_tracker.db` into `data/backups/` and run 2 persisted scheduler cycles (`lifecycle.dry_run=true`) with explicit user authorization to confirm Workday `wdN` clustering and re-normalization of stored rows.
-2. **Phase 5 Deliverables:**
-   - Application status tracking (`SAVED`, `APPLIED`, `INTERVIEW`, `OFFER`, `REJECTED`).
-   - Grounded daily/batch delta digests highlighting newly discovered `FRESH` `STRONG`/`GOOD` and `REOPENED` matches.
-   - Controlled review of enabling `allow_auto_closure` on verified complete-snapshot boards (`Greenhouse`, `Lever`, `Ashby`) after multi-cycle validation.
+All core Phase 5 deliverables are implemented and verified in [phase5_implementation_report.md](../reports/phase5_implementation_report.md):
+
+1. **Application Status Tracking (`SAVED`, `APPLIED`, `INTERVIEW`, `OFFER`, `REJECTED`, `SKIPPED`):** Additive `job_applications` and `job_application_history` tables + idempotent/reversible `apply_phase5_migration` / `rollback_phase5_migration` + `JobApplicationService`.
+2. **Freshness-First Personal Feed & Track Split:** `PersonalFeedService` sorts `FRESH` -> `RECENT` -> `AGING` (hiding `STALE` and `APPLIED`/`INTERVIEW`/`OFFER`/`REJECTED`/`SKIPPED` by default), splits **Internships & New Grad** from **0–2 YOE Full-Time**, and collapses multi-city variants.
+3. **Grounded Delta Digests & Local Web Dashboard:** `DigestService` writes idempotent daily Markdown/JSON reports to `reports/`, while `scripts/phase5_feed.py` provides `feed`, `track`, `pipeline`, `digest`, and loopback-enforced `serve` (`127.0.0.1:8765`).
+
+---
+
+## Future Optional Work (Phase 6 / Operational Follow-Ups)
+
+1. Monitor `Daily Workday Recovery Check` (`workday-recovery-check`) once Workday `wd1`/`wd3`/`wd5`/`wd103` `429` cooldowns clear.
+2. Controlled review of enabling `allow_auto_closure` on verified complete-snapshot boards (`Greenhouse`, `Lever`, `Ashby`) with explicit user authorization.
+3. Optional 20% Grounded AI Explainer module (post-feed LLM match rationales grounded strictly in cached `description_text` and `data/candidate_profile.json`).

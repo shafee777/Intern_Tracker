@@ -8,6 +8,8 @@ from sqlalchemy import Engine, inspect, text
 
 from intern_tracker.db.models import (
     DiscoveryBatchRun,
+    JobApplication,
+    JobApplicationHistory,
     JobLifecycleEvent,
     ProviderSchedulerState,
     SchedulerControlState,
@@ -26,6 +28,11 @@ PHASE44_TABLES = (
     JobLifecycleEvent.__table__,
     ProviderSchedulerState.__table__,
     SchedulerControlState.__table__,
+)
+
+PHASE5_TABLES = (
+    JobApplication.__table__,
+    JobApplicationHistory.__table__,
 )
 
 
@@ -132,3 +139,24 @@ def rollback_phase44_migration(engine: Engine) -> dict[str, Any]:
         "dropped_tables": dropped_tables,
         "dropped_columns": dropped_columns,
     }
+
+
+def apply_phase5_migration(engine: Engine) -> dict[str, Any]:
+    """Non-destructively apply Phase 5 application tracking tables."""
+    before_tables = set(inspect(engine).get_table_names())
+    for tbl in PHASE5_TABLES:
+        tbl.create(bind=engine, checkfirst=True)
+    after_tables = set(inspect(engine).get_table_names())
+    return {"created_tables": sorted(after_tables - before_tables)}
+
+
+def rollback_phase5_migration(engine: Engine) -> dict[str, Any]:
+    """Safely reverse Phase 5 application tracking tables without touching jobs data."""
+    existing_tables = set(inspect(engine).get_table_names())
+    dropped_tables: list[str] = []
+    with engine.begin() as conn:
+        for table_name in ("job_application_history", "job_applications"):
+            if table_name in existing_tables:
+                conn.execute(text(f"DROP TABLE IF EXISTS {table_name}"))
+                dropped_tables.append(table_name)
+    return {"dropped_tables": dropped_tables}

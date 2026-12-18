@@ -1,5 +1,14 @@
 """Service layer exports."""
 
+from intern_tracker.services.application_service import (
+    APPLICATION_STATUSES,
+    PIPELINE_HIDDEN_FROM_DISCOVERY,
+    ApplicationHistoryEntry,
+    ApplicationRecord,
+    JobApplicationService,
+    PipelineSummary,
+    TrackedJobRecord,
+)
 from intern_tracker.services.ats_detection import ATSDetectionService
 from intern_tracker.services.careers_discovery import CareersDiscoveryService
 from intern_tracker.services.company_research import CompanyResearchService
@@ -9,7 +18,20 @@ from intern_tracker.services.deepseek_integration import (
     run_deepseek_integration,
     write_deepseek_integration_report,
 )
+from intern_tracker.services.digest_service import (
+    DigestReport,
+    DigestService,
+    ReopenedDigestEntry,
+)
 from intern_tracker.services.enrichment_service import CompanyEnrichmentService
+from intern_tracker.services.feed_service import (
+    FeedFilter,
+    FeedItem,
+    FeedJobDetail,
+    FeedResponse,
+    FeedTrack,
+    PersonalFeedService,
+)
 from intern_tracker.services.job_discovery_service import JobDiscoveryService
 from intern_tracker.services.job_repository import JobDiscoveryRepository
 from intern_tracker.services.lifecycle_service import (
@@ -41,19 +63,35 @@ from intern_tracker.services.validation_report_service import (
 )
 
 __all__ = [
+    "APPLICATION_STATUSES",
     "ATSDetectionService",
+    "ApplicationHistoryEntry",
+    "ApplicationRecord",
     "CareersDiscoveryService",
     "CompanyEnrichmentService",
     "CompanyResearchService",
     "ContactDiscoveryService",
+    "DigestReport",
+    "DigestService",
     "DiscoveryScheduler",
     "EnrichmentRepository",
+    "FeedFilter",
+    "FeedItem",
+    "FeedJobDetail",
+    "FeedResponse",
+    "FeedTrack",
+    "JobApplicationService",
     "JobDiscoveryRepository",
     "JobDiscoveryService",
     "JobLifecycleService",
     "LifecycleEvaluationSummary",
     "ManualVerificationItem",
+    "PIPELINE_HIDDEN_FROM_DISCOVERY",
+    "PersonalFeedService",
+    "PipelineSummary",
+    "ReopenedDigestEntry",
     "SchedulerOverlapError",
+    "TrackedJobRecord",
     "apply_manual_verifications",
     "build_full_validation_report",
     "capture_persisted_snapshot",

@@ -54,6 +54,21 @@ python scripts/enrich_companies.py stats
 python scripts/enrich_companies.py manual-verify --input batch.json --dry-run
 ```
 
+### Phase 5 Personal Feed, Tracking, Digests & Dashboard (`scripts/phase5_feed.py`)
+```powershell
+# Freshness-first feed (strict vs relaxed vs track split)
+python scripts/phase5_feed.py feed --track INTERNSHIP_AND_NEW_GRAD --limit 25
+python scripts/phase5_feed.py feed --include-unknown-exp --include-stale --limit 25
+
+# Track application statuses & inspect pipeline
+python scripts/phase5_feed.py track --job-id <UUID> --status APPLIED --notes "Submitted resume v3"
+python scripts/phase5_feed.py pipeline
+
+# Grounded delta digest & local dashboard (loopback-only by default)
+python scripts/phase5_feed.py digest --since-hours 48 --write
+python scripts/phase5_feed.py serve --port 8765
+```
+
 ## SQLite Integrity Verification
 
 ```powershell

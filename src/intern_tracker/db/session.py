@@ -9,7 +9,7 @@ from sqlalchemy import Engine, create_engine, event, inspect, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from intern_tracker.config import DATA_DIR, get_settings
-from intern_tracker.db.migrations import apply_phase44_migration
+from intern_tracker.db.migrations import apply_phase44_migration, apply_phase5_migration
 from intern_tracker.db.models import Base
 
 
@@ -67,9 +67,11 @@ def init_database(engine: Engine) -> dict[str, Any]:
         _execute_sql_file(engine, DATA_DIR / "enrichment_schema.sql")
         _execute_sql_file(engine, DATA_DIR / "jobs_schema.sql")
         migration_info = apply_phase44_migration(engine)
+        phase5_info = apply_phase5_migration(engine)
     else:
         Base.metadata.create_all(bind=engine, checkfirst=True)
         migration_info = apply_phase44_migration(engine)
+        phase5_info = apply_phase5_migration(engine)
 
     existing_after = set(inspect(engine).get_table_names())
     created = sorted(existing_after - existing_before)
@@ -79,4 +81,5 @@ def init_database(engine: Engine) -> dict[str, Any]:
         "tables_created": created,
         "tables_present": sorted(existing_after),
         "phase44_migration": migration_info,
+        "phase5_migration": phase5_info,
     }

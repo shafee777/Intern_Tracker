@@ -473,6 +473,9 @@ class Job(Base):
     lifecycle_events: Mapped[list[JobLifecycleEvent]] = relationship(
         back_populates="job", cascade="all, delete-orphan"
     )
+    application: Mapped[JobApplication | None] = relationship(
+        back_populates="job", uselist=False, cascade="all, delete-orphan"
+    )
 
     __table_args__ = (
         UniqueConstraint("company_id", "deduplication_key", name="uq_jobs_company_dedup_key"),
@@ -746,4 +749,76 @@ class SchedulerControlState(Base):
             "status IN ('STOPPED','RUNNING','PAUSED','STOPPING')",
             name="ck_scheduler_control_status",
         ),
+    )
+
+
+class JobApplication(Base):
+    """Phase 5 personal application tracker state per job posting."""
+
+    __tablename__ = "job_applications"
+
+    application_id: Mapped[uuid.UUID] = mapped_column(GUID(), primary_key=True, default=uuid.uuid4)
+    job_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(), ForeignKey("jobs.id", ondelete="CASCADE"), nullable=False, unique=True
+    )
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="SAVED")
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    applied_url: Mapped[str | None] = mapped_column(Text, nullable=True)
+    resume_version: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    saved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    applied_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_status_changed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+
+    job: Mapped[Job] = relationship(back_populates="application")
+    history: Mapped[list[JobApplicationHistory]] = relationship(
+        back_populates="application",
+        cascade="all, delete-orphan",
+        order_by="JobApplicationHistory.changed_at.desc()",
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('SAVED','APPLIED','INTERVIEW','OFFER','REJECTED','SKIPPED')",
+            name="ck_job_applications_status",
+        ),
+        Index("idx_job_applications_status_changed", "status", "last_status_changed_at"),
+    )
+
+
+class JobApplicationHistory(Base):
+    """Audit trail of personal application status and notes transitions."""
+
+    __tablename__ = "job_application_history"
+
+    history_id: Mapped[uuid.UUID] = mapped_column(GUID(), primary_key=True, default=uuid.uuid4)
+    application_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(), ForeignKey("job_applications.application_id", ondelete="CASCADE"), nullable=False
+    )
+    job_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(), ForeignKey("jobs.id", ondelete="CASCADE"), nullable=False
+    )
+    previous_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    new_status: Mapped[str] = mapped_column(String(20), nullable=False)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    changed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+
+    application: Mapped[JobApplication] = relationship(back_populates="history")
+
+    __table_args__ = (
+        CheckConstraint(
+            "new_status IN ('SAVED','APPLIED','INTERVIEW','OFFER','REJECTED','SKIPPED')",
+            name="ck_job_application_history_new_status",
+        ),
+        Index("idx_job_application_history_job_id", "job_id", "changed_at"),
+        Index("idx_job_application_history_app_id", "application_id", "changed_at"),
     )

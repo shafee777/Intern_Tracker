@@ -14,7 +14,7 @@ For AI agent rules and operational guardrails, see [AGENTS.md](AGENTS.md). For d
 | **Job Inventory** | Active `OPEN` jobs (`jobs`) | **`11,205`** (`6,402` India / `REMOTE_INDIA`, `0` duplicate keys, `0` lifecycle mutations) |
 | **ATS Connectors** | Integrated public connectors | **28 active** (`Greenhouse`, `Lever`, `Ashby`, `SmartRecruiters`, `Oracle`, `Workday`, `Workable`, `Eightfold`, `Keka`, `Kula`, `Zoho Recruit`, `PyjamaHR`, `Amazon`, `Google`, `D. E. Shaw`, `Apple`, `Freshteam`, `Phenom`, `SAP SuccessFactors`, `MyNextHire`, `Radancy`, `Avature`, `UKG Pro`, `Reczee`, `Trakstar Hire`, `JazzHR`, `Kenexa BrassRing`, `Upstox`) + `iCIMS`/gated targets disabled (`0` `NEVER_ATTEMPTED`) |
 | **Matching (Phase 45 + Coverage)** | Strict+Likely-Entry / Relaxed matches | **`171`** (`121` collapsed, `77` non-stale, `20` companies) / **`865`** (`603` collapsed, `366` non-stale, `47` companies) |
-| **Test Suite** | `python -m pytest -q` | **`130 passed`** |
+| **Test Suite** | `python -m pytest -q` | **`135 passed`** (`0` failed, `0` deselections) |
 | **Database Health** | `PRAGMA integrity_check` / `foreign_key_check` | **`ok`** / **`0` violations** |
 
 > Note: A separate paused AWS EC2 soak-test deployment historically reached `7,048` jobs across `5` batches. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for local-vs-EC2 reconciliation details.
@@ -49,6 +49,7 @@ Intern_Tracker/
 ├── scripts/
 │   ├── discover_jobs.py             # Discovery, scheduler, lifecycle dry-run & health CLI
 │   ├── match_jobs.py                # Deterministic candidate-to-job matching & ranking CLI
+│   ├── phase5_feed.py               # Phase 5 personal feed, tracking, digest & local dashboard CLI
 │   ├── enrich_companies.py          # Company enrichment, verification & stats CLI
 │   ├── init_db.py / load_companies.py
 └── src/intern_tracker/
@@ -59,7 +60,8 @@ Intern_Tracker/
     ├── normalization/               # Job, title, employment, location normalizers & dedup
     ├── taxonomy/                    # Role taxonomy loader & deterministic classifier
     ├── matching/                    # Hard eligibility gates, scoring, freshness filtering
-    └── services/                    # Discovery, repository, lifecycle, scheduler, enrichment
+    ├── services/                    # Discovery, repository, lifecycle, scheduler, enrichment, feed, digest, tracking
+    └── web/                         # Lightweight loopback Phase 5 HTML dashboard & JSON API
 ```
 
 ---
@@ -79,6 +81,10 @@ python scripts/discover_jobs.py lifecycle-dry-run
 # Run deterministic candidate matching (strict vs relaxed, with freshness filters)
 python scripts/match_jobs.py --limit 0
 python scripts/match_jobs.py --include-unknown-exp --freshness FRESH,RECENT
+# Run Phase 5 personal feed, delta digest, & loopback web dashboard
+python scripts/phase5_feed.py feed --limit 25
+python scripts/phase5_feed.py digest --since-hours 48 --write
+python scripts/phase5_feed.py serve --port 8765
 ```
 
-See [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) for full CLI usage, [reports/phase45_audit_report.md](reports/phase45_audit_report.md) for the completed Phase 45 audit, and [docs/ROADMAP.md](docs/ROADMAP.md) for Phase 5 plans.
+See [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) for full CLI usage, [reports/phase45_audit_report.md](reports/phase45_audit_report.md) for the completed Phase 45 audit, and [reports/phase5_implementation_report.md](reports/phase5_implementation_report.md) for the completed Phase 5 report.

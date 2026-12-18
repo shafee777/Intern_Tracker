@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intern Tracker — Personal Feed & Pipeline</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121932;
+      --surface-2: #192242;
+      --border: #27335e;
+      --text: #eef2ff;
+      --muted: #9aa7cf;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --fresh: #10b981;
+      --recent: #38bdf8;
+      --aging: #f59e0b;
+      --stale: #64748b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 25, 50, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 16px 20px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+    .subtitle { color: var(--muted); font-size: 0.85rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .kpi .label { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.05em; }
+    .kpi .val { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tab {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 16px 0;
+    }
+    input[type="text"], select, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+    }
+    label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; color: var(--muted); cursor: pointer; }
+    .cards { display: grid; gap: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: #445694; }
+    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .company { font-size: 0.82rem; color: var(--recent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .title { font-size: 1.06rem; font-weight: 700; margin: 2px 0 6px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      font-size: 0.74rem; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill.FRESH { color: #34d399; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.12); }
+    .pill.RECENT { color: #38bdf8; border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.12); }
+    .pill.AGING { color: #fbbf24; border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.12); }
+    .pill.STALE { color: #94a3b8; }
+    .pill.STRONG { color: #c7d2fe; background: var(--accent-soft); border-color: rgba(99,102,241,0.5); }
+    .pill.GOOD { color: #7dd3fc; }
+    .pill.STATUS { color: #fde68a; border-color: rgba(245,158,11,0.5); }
+    .meta { font-size: 0.84rem; color: var(--muted); margin: 8px 0; }
+    .skills { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+    .skill { font-size: 0.75rem; background: #10172d; border: 1px solid #243056; padding: 2px 7px; border-radius: 5px; color: #cbd5e1; }
+    .actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.save { border-color: rgba(56,189,248,0.5); color: #7dd3fc; }
+    .btn.applied { border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+    .btn.danger { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    .variants-drawer {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: none;
+    }
+    .variants-drawer.open { display: block; }
+    .variant-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 0.84rem; border-bottom: 1px dashed #1e294b; }
+    .variant-row:last-child { border-bottom: none; }
+    dialog {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 780px;
+      width: 92vw;
+      max-height: 85vh;
+      padding: 20px;
+    }
+    dialog::backdrop { background: rgba(4, 7, 15, 0.72); }
+    pre.digest {
+      white-space: pre-wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 12px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.86rem;
+    }
+    .empty { text-align: center; padding: 40px 20px; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div>
+          <h1>Intern Tracker — Personal Feed & Pipeline</h1>
+          <div class="subtitle">Freshness-first deterministic matches (2027 BE CSE India)</div>
+        </div>
+        <button class="btn" id="refreshBtn">Refresh</button>
+      </div>
+      <div class="kpi-grid" id="kpis">
+        <div class="kpi"><div class="label">Visible Matches</div><div class="val" id="kpiTotal">-</div></div>
+        <div class="kpi"><div class="label">FRESH (&le;7d)</div><div class="val" id="kpiFresh" style="color:var(--fresh)">-</div></div>
+        <div class="kpi"><div class="label">Saved</div><div class="val" id="kpiSaved">-</div></div>
+        <div class="kpi"><div class="label">Applied</div><div class="val" id="kpiApplied">-</div></div>
+        <div class="kpi"><div class="label">Interviews</div><div class="val" id="kpiInterview">-</div></div>
+        <div class="kpi"><div class="label">Offers</div><div class="val" id="kpiOffer">-</div></div>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-mode="INTERNSHIP_AND_NEW_GRAD">Internships & New Grad</button>
+        <button class="tab" data-mode="ENTRY_FULL_TIME">0-2 YOE Full-Time</button>
+        <button class="tab" data-mode="RELAXED">Unknown-Exp (Relaxed)</button>
+        <button class="tab" data-mode="PIPELINE">My Pipeline</button>
+        <button class="tab" data-mode="DIGEST">Delta Digest</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="controls" id="filterBar">
+      <input type="text" id="companyFilter" placeholder="Filter company (e.g. Amazon, Stripe)..." />
+      <input type="text" id="roleFilter" placeholder="Filter role family (e.g. AI_ML, SOFTWARE)..." />
+      <select id="minScore">
+        <option value="0">Any Score</option>
+        <option value="75">Strong (75+)</option>
+        <option value="50">Good+ (50+)</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="includeStale" /> Include STALE (&gt;60d)</label>
+      <label class="chk"><input type="checkbox" id="collapseVariants" checked /> Collapse Multi-City</label>
+      <label class="chk"><input type="checkbox" id="hideTracked" checked /> Hide Applied/Rejected</label>
+    </div>
+    <div id="content" class="cards"></div>
+  </main>
+
+  <dialog id="detailDialog">
+    <div id="detailBody"></div>
+  </dialog>
+
+  <script>
+    const state = { mode: 'INTERNSHIP_AND_NEW_GRAD', notesByJobId: new Map() };
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function safeUrl(u) {
+      if (!u || typeof u !== 'string') return '';
+      const trimmed = u.trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+    }
+
+    async function api(url, opts) {
+      const res = await fetch(url, opts);
+      if (!res.ok) throw new Error(await res.text());
+      return res.json();
+    }
+
+    function updateKPIs(pipeline, totalMatching, freshCount) {
+      document.getElementById('kpiTotal').textContent = totalMatching ?? '-';
+      document.getElementById('kpiFresh').textContent = freshCount ?? '-';
+      const c = pipeline?.counts || {};
+      document.getElementById('kpiSaved').textContent = c.SAVED ?? 0;
+      document.getElementById('kpiApplied').textContent = c.APPLIED ?? 0;
+      document.getElementById('kpiInterview').textContent = c.INTERVIEW ?? 0;
+      document.getElementById('kpiOffer').textContent = c.OFFER ?? 0;
+    }
+
+    async function trackJob(jobId, status) {
+      let notes = undefined;
+      if (status === 'APPLIED' || status === 'INTERVIEW' || status === 'SAVED') {
+        const currentNotes = state.notesByJobId.get(jobId) || '';
+        const entered = prompt(`Notes for ${status} (optional):`, currentNotes);
+        if (entered === null) return;
+        notes = entered;
+      }
+      const payload = notes !== undefined ? { status, notes } : { status };
+      await api(`/api/applications/${encodeURIComponent(jobId)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      await loadCurrentView();
+    }
+
+    async function untrackJob(jobId) {
+      await api(`/api/applications/${encodeURIComponent(jobId)}`, { method: 'DELETE' });
+      await loadCurrentView();
+    }
+
+    async function openDetail(jobId) {
+      const data = await api(`/api/jobs/${encodeURIComponent(jobId)}`);
+      const item = data.item;
+      const dlg = document.getElementById('detailDialog');
+      const reasons = (item.reasons || []).map(r => `<li>${esc(r)}</li>`).join('');
+      const hist = (data.history || []).map(h => `<li><b>${esc(h.previous_status || 'NEW')} &rarr; ${esc(h.new_status)}</b> (${esc(h.changed_at)})${h.notes ? ': ' + esc(h.notes) : ''}</li>`).join('');
+      document.getElementById('detailBody').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <div class="company">${esc(item.company_name)} &middot; ${esc(data.source_provider)}</div>
+            <h2 style="margin:4px 0;">${esc(item.title)}</h2>
+          </div>
+          <button class="btn" id="closeDialogBtn">Close</button>
+        </div>
+        <div class="meta">${esc(item.location || item.remote_eligibility)} &middot; ${esc(item.employment_category)} &middot; Score ${item.score}/100 (${esc(item.tier)})</div>
+        ${reasons ? `<h4>Match Reasons</h4><ul>${reasons}</ul>` : ''}
+        ${hist ? `<h4>Tracking History</h4><ul>${hist}</ul>` : ''}
+        <h4>Description</h4>
+        <div style="white-space:pre-wrap;font-size:0.86rem;color:#cbd5e1;max-height:300px;overflow:auto;border:1px solid var(--border);padding:10px;border-radius:8px;">${esc(data.description_text || 'No description cached.')}</div>
+      `;
+      document.getElementById('closeDialogBtn').addEventListener('click', () => dlg.close());
+      dlg.showModal();
+    }
+
+    function renderCard(m) {
+      state.notesByJobId.set(m.job_id, m.application_notes || '');
+      const age = m.published_age_days != null ? ` ${Math.round(m.published_age_days)}d` : '';
+      const skills = Object.values(m.matched_skills || {}).flat();
+      const uniqueSkills = [...new Set(skills)].slice(0, 8);
+      const variants = Object.entries(m.alternate_apply_urls || {});
+      const varBtn = m.location_variant_count > 1
+        ? `<button class="btn" data-action="toggle-variants">${m.location_variant_count} Cities</button>`
+        : '';
+      const varRows = variants.map(([loc, url]) => {
+        const cleanVarUrl = safeUrl(url);
+        return cleanVarUrl
+          ? `<div class="variant-row"><span>${esc(loc)}</span><a class="btn" href="${esc(cleanVarUrl)}" target="_blank" rel="noopener noreferrer">Apply City</a></div>`
+          : `<div class="variant-row"><span>${esc(loc)}</span></div>`;
+      }).join('');
+      const cleanApply = safeUrl(m.apply_url);
+      return `
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="company">${esc(m.company_name)}</div>
+              <div class="title">${esc(m.title)}</div>
+            </div>
+            <div class="badges">
+              <span class="pill ${esc(m.freshness_status)}">${esc(m.freshness_status)}${age}</span>
+              <span class="pill ${esc(m.tier)}">${m.score}/100 ${esc(m.tier)}</span>
+              ${m.application_status ? `<span class="pill STATUS">${esc(m.application_status)}</span>` : ''}
+            </div>
+          </div>
+          <div class="meta">
+            ${esc(m.employment_category)} &middot; ${esc(m.role_family)} &middot; ${esc(m.location || m.remote_eligibility)}
+            ${m.application_notes ? `<div style="margin-top:4px;color:#fde68a;">Note: ${esc(m.application_notes)}</div>` : ''}
+          </div>
+          <div class="skills">${uniqueSkills.map(s => `<span class="skill">${esc(s)}</span>`).join('')}</div>
+          <div class="actions">
+            ${cleanApply ? `<a class="btn primary" href="${esc(cleanApply)}" target="_blank" rel="noopener noreferrer">Apply</a>` : ''}
+            ${varBtn}
+            <button class="btn" data-action="detail" data-job-id="${esc(m.job_id)}">Details</button>
+            <button class="btn save" data-action="track" data-status="SAVED" data-job-id="${esc(m.job_id)}">Save</button>
+            <button class="btn applied" data-action="track" data-status="APPLIED" data-job-id="${esc(m.job_id)}">Mark Applied</button>
+            <button class="btn" data-action="track" data-status="INTERVIEW" data-job-id="${esc(m.job_id)}">Interview</button>
+            <button class="btn danger" data-action="track" data-status="SKIPPED" data-job-id="${esc(m.job_id)}">Skip</button>
+          </div>
+          ${variants.length ? `<div class="variants-drawer">${varRows}</div>` : ''}
+        </div>
+      `;
+    }
+
+    async function loadCurrentView() {
+      const content = document.getElementById('content');
+      const filterBar = document.getElementById('filterBar');
+      state.notesByJobId.clear();
+      content.innerHTML = '<div class="empty">Loading...</div>';
+
+      if (state.mode === 'PIPELINE') {
+        filterBar.style.display = 'none';
+        const data = await api('/api/pipeline');
+        updateKPIs(data.summary, data.summary.total_tracked, '-');
+        if (!data.items.length) {
+          content.innerHTML = '<div class="empty">No tracked applications yet. Save or mark jobs as Applied from the feed!</div>';
+          return;
+        }
+        content.innerHTML = data.items.map(t => {
+          const a = t.application;
+          state.notesByJobId.set(a.job_id, a.notes || '');
+          const cleanApply = safeUrl(t.apply_url);
+          return `
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="company">${esc(t.company_name)}</div>
+                  <div class="title">${esc(t.title)}</div>
+                </div>
+                <div class="badges">
+                  <span class="pill STATUS">${esc(a.status)}</span>
+                  <span class="pill">${esc(t.lifecycle_state)}</span>
+                </div>
+              </div>
+              <div class="meta">${esc(t.location || t.country || 'India')} &middot; ${esc(t.role_family)}
+                ${a.notes ? `<div style="margin-top:4px;color:#fde68a;">Note: ${esc(a.notes)}</div>` : ''}
+              </div>
+              <div class="actions">
+                ${cleanApply ? `<a class="btn primary" href="${esc(cleanApply)}" target="_blank" rel="noopener noreferrer">Open Link</a>` : ''}
+                <button class="btn" data-action="detail" data-job-id="${esc(a.job_id)}">Details</button>
+                <button class="btn applied" data-action="track" data-status="APPLIED" data-job-id="${esc(a.job_id)}">Applied</button>
+                <button class="btn" data-action="track" data-status="INTERVIEW" data-job-id="${esc(a.job_id)}">Interview</button>
+                <button class="btn save" data-action="track" data-status="OFFER" data-job-id="${esc(a.job_id)}">Offer</button>
+                <button class="btn danger" data-action="track" data-status="REJECTED" data-job-id="${esc(a.job_id)}">Rejected</button>
+                <button class="btn" data-action="untrack" data-job-id="${esc(a.job_id)}">Remove</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      if (state.mode === 'DIGEST') {
+        filterBar.style.display = 'none';
+        const data = await api('/api/digest?since_hours=48');
+        updateKPIs(data.digest.pipeline, data.digest.new_matches.length, data.digest.total_new_strong);
+        content.innerHTML = `<pre class="digest">${esc(data.markdown)}</pre>`;
+        return;
+      }
+
+      filterBar.style.display = 'flex';
+      const params = new URLSearchParams({
+        track: state.mode === 'RELAXED' ? 'ALL' : state.mode,
+        include_unknown_exp: String(state.mode === 'RELAXED'),
+        include_stale: String(document.getElementById('includeStale').checked),
+        collapse_variants: String(document.getElementById('collapseVariants').checked),
+        hide_tracked: String(document.getElementById('hideTracked').checked),
+        min_score: document.getElementById('minScore').value,
+        limit: '100',
+      });
+      const co = document.getElementById('companyFilter').value.trim();
+      const rf = document.getElementById('roleFilter').value.trim();
+      if (co) params.set('company', co);
+      if (rf) params.set('role_family', rf);
+
+      const data = await api(`/api/feed?${params.toString()}`);
+      updateKPIs(data.pipeline, data.total_matching_items, data.freshness_counts?.FRESH ?? 0);
+      if (!data.items.length) {
+        content.innerHTML = '<div class="empty">No matching jobs for these filters. Try toggling Unknown-Exp or Include STALE.</div>';
+        return;
+      }
+      content.innerHTML = data.items.map(renderCard).join('');
+    }
+
+    document.getElementById('content').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const jobId = btn.dataset.jobId;
+      if (action === 'toggle-variants') {
+        const drawer = btn.closest('.card')?.querySelector('.variants-drawer');
+        if (drawer) drawer.classList.toggle('open');
+      } else if (action === 'detail' && jobId) {
+        openDetail(jobId);
+      } else if (action === 'track' && jobId && btn.dataset.status) {
+        trackJob(jobId, btn.dataset.status);
+      } else if (action === 'untrack' && jobId) {
+        untrackJob(jobId);
+      }
+    });
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mode = btn.dataset.mode;
+        loadCurrentView();
+      });
+    });
+
+    ['companyFilter', 'roleFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('change', loadCurrentView);
+    });
+    ['minScore', 'includeStale', 'collapseVariants', 'hideTracked'].forEach(id => {
+      document.getElementById(id).addEventListener('change', loadCurrentView);
+    });
+    document.getElementById('refreshBtn').addEventListener('click', loadCurrentView);
+
+    loadCurrentView();
+  </script>
+</body>
+</html>

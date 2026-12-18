@@ -34,6 +34,12 @@ Intern Tracker follows an **80% deterministic engineering + 20% grounded AI** de
 8. Candidate Matching     matcher.py + data/candidate_profile.json
                           - Stage 1: Hard eligibility gates (geography, tech role, experience)
                           - Stage 2: Suitability scoring (0-100) + freshness filtering
+         │
+         ▼
+9. Phase 5 Consumption    application_service.py + feed_service.py + digest_service.py
+                          - job_applications & job_application_history
+                          - Freshness-first feed, Internship/New-Grad vs Entry Full-Time split
+                          - Grounded delta digests & loopback web dashboard (127.0.0.1:8765)
 ```
 
 ## Module Responsibilities & Boundaries
@@ -43,5 +49,6 @@ Intern Tracker follows an **80% deterministic engineering + 20% grounded AI** de
 - `src/intern_tracker/connectors/`: `base.py`, `registry.py`, `schemas.py`, and provider connectors (`greenhouse.py`, `lever.py`, `ashby.py`, `smartrecruiters.py`, `oracle_cloud.py`, `workday.py`, `workable.py`).
 - `src/intern_tracker/normalization/` & `src/intern_tracker/taxonomy/`: Offline deterministic normalization, deduplication keys, and Taxonomy v1.1 (`15` families, `26` roles, `320` `title_aliases`).
 - `src/intern_tracker/matching/`: Hard eligibility + suitability scoring + freshness filters. **Never imported by `connectors/` or `normalization/`.**
-- `src/intern_tracker/services/`: Orchestration (`job_discovery_service.py`, `scheduler_service.py`, `lifecycle_service.py`, `job_repository.py`, enrichment/reporting services).
+- `src/intern_tracker/services/`: Orchestration (`job_discovery_service.py`, `scheduler_service.py`, `lifecycle_service.py`, `job_repository.py`, `application_service.py`, `feed_service.py`, `digest_service.py`, enrichment/reporting services).
+- `src/intern_tracker/web/`: Lightweight stdlib `ThreadingHTTPServer`, JSON API, and offline HTML/JS dashboard (`127.0.0.1` loopback-only by default).
 - `src/intern_tracker/db/`: SQLAlchemy 2.0 ORM (`models.py`), engine/session with `PRAGMA foreign_keys=ON` & `busy_timeout=5000` (`session.py`), and reversible Phase 4.4 migration (`migrations.py`).

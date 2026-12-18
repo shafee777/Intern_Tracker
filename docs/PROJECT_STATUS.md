@@ -16,7 +16,7 @@ Last verified against local Windows repository on `2026-12-18`.
 - **Matching Baseline (`scripts/match_jobs.py`):**
   - Strict + Likely-Entry: `171` (`154` `ELIGIBLE_EARLY_CAREER` + `17` `LIKELY_ENTRY_TITLE`; `105` non-stale across `20` companies) / **`121` collapsed** (`77` non-stale: `22` `FRESH`, `35` `RECENT`, `20` `AGING`, `44` `STALE`).
   - Relaxed (`--include-unknown-exp`): `865` (`530` non-stale across `47` companies) / **`603` collapsed** (`366` non-stale: `141` `FRESH`, `133` `RECENT`, `92` `AGING`, `237` `STALE`).
-- **Tests:** `130 passed` (`python -m pytest -q`, `0` deselections).
+- **Tests:** `135 passed` (`python -m pytest -q`, `0` failed, `0` deselections).
 
 ## 2. Historical Milestones Completed
 
@@ -33,7 +33,12 @@ The Sydney EC2 deployment (`ap-southeast-2`, paused) previously ran 5 soak-test 
 - Latest EC2 batch: `108` targeted (`69` success, `5` empty, `2` partial, `2` failed, `0` blocked, `30` unsupported; `6,668` raw fetched, `32` inserted, `1` updated, `6,635` duplicates; `63.9%` success rate).
 - Historical EC2 lifecycle artifacts: `1,223` `AGING`/`STALE` records (`522` `AGING`, `701` `STALE`) created prior to the `lifecycle_dry_run` repository fix (now synced locally in `src/intern_tracker/services/job_repository.py`).
 
-## 4. Next Steps (Ready for Phase 5)
+## 4. Phase 5 Completed (`2026-12-18`) & Next Options
 
-1. Verified 2-cycle local persisted soak test (`data/backups/intern_tracker_pre_soak_20261218_100241.db` created beforehand): `Greenhouse` (`28/28`), `Ashby` (`10/10`), and `Lever` (`6/6`) achieved `100%` `SUCCESS` + `EMPTY_SUCCESS` in both cycles, `Workday` `wd1`/`wd5` cluster cooldowns isolated `429`s cleanly, Cycle 2 deduplicated `6,331/6,339` jobs (`7` new, `1` updated), `job_lifecycle_events` remained `0`, and `PRAGMA integrity_check = ok`.
-2. Ready to proceed to **Phase 5 (Personal Feed, Alerts & Application Tracking)** with explicit approval before enabling `allow_auto_closure`.
+1. **Completed Phase 5 Core (Personal Feed, Delta Digests, Application Tracking & Local Dashboard):**
+   - **Additive Schema & Migrations:** Added `job_applications` and `job_application_history` (`data/phase5_schema.sql`, `apply_phase5_migration` / `rollback_phase5_migration` in `src/intern_tracker/db/migrations.py`), verified via disposable DB rollback/re-apply test and applied live on `data/intern_tracker.db` after pre-migration backups (`intern_tracker_pre_phase5_20261218_095332.db`, `intern_tracker_pre_phase5_mig_20261218_163917.db`). `PRAGMA integrity_check = ok`, `0` FK violations, `13` tables, `11,205` active `OPEN` jobs intact, `allow_auto_closure = false` (`lifecycle.dry_run = true`).
+   - **Services & CLI / Local UI:** Added `JobApplicationService`, `PersonalFeedService` (freshness-first ranking, `INTERNSHIP_AND_NEW_GRAD` vs `ENTRY_FULL_TIME` track split, default hiding of `APPLIED`/`INTERVIEW`/`OFFER`/`REJECTED`/`SKIPPED`, multi-city variant drawer), `DigestService` (`reports/latest_digest.md`, `reports/latest_digest.json`), `scripts/phase5_feed.py`, and loopback-enforced dashboard `src/intern_tracker/web/server.py` (`127.0.0.1:8765`, CSP + `X-Frame-Options: DENY` + `X-Content-Type-Options: nosniff`).
+   - **Verified Live Counts:** Strict collapsed feed: `77` visible non-stale (`FRESH=21`, `RECENT=36`, `AGING=20`; `121` with `STALE=44`, including `21` Internship/New-Grad); Relaxed collapsed feed: `368` visible non-stale (`FRESH=140`, `RECENT=135`, `AGING=93`; `603` with `STALE=237`); `48h` Digest (`idempotent`): `52` matches (`30` `STRONG`, `22` `GOOD`, `0` `REOPENED`).
+2. **Optional Follow-Ups (Outside Phase 5 Scope):**
+   - `Daily Workday Recovery Check` scheduled daily at `9:00 AM Asia/Kolkata` (`workday-recovery-check`) to probe `wd1`/`wd3`/`wd5`/`wd103` `429` recovery when ready.
+   - Explicit user-authorized review of `allow_auto_closure` on `Greenhouse`, `Lever`, and `Ashby` snapshot runs, or optional Phase 6 grounded AI match explainers.
