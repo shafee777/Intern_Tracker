@@ -413,6 +413,10 @@ class Job(Base):
     source_url: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    posted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    source_updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     application_deadline: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
@@ -422,6 +426,9 @@ class Job(Base):
     last_seen_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=utcnow
     )
+    last_checked_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     last_verified_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
@@ -429,16 +436,22 @@ class Job(Base):
         DateTime(timezone=True), nullable=False, default=utcnow
     )
     updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, default=utcnow, onupdate=utcnow
+        DateTime(timezone=True), nullable=False, default=utcnow
     )
 
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="UNKNOWN")
+    lifecycle_state: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="OPEN", server_default=text("'OPEN'")
+    )
     is_active: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=True, server_default=text("true")
     )
     closure_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     consecutive_missing_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     status_changed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    lifecycle_changed_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
 
@@ -455,6 +468,9 @@ class Job(Base):
 
     company: Mapped[Company] = relationship()
     status_history: Mapped[list[JobStatusHistory]] = relationship(
+        back_populates="job", cascade="all, delete-orphan"
+    )
+    lifecycle_events: Mapped[list[JobLifecycleEvent]] = relationship(
         back_populates="job", cascade="all, delete-orphan"
     )
 
@@ -518,6 +534,7 @@ class Job(Base):
             name="ck_jobs_status",
         ),
         Index("idx_jobs_company_status", "company_id", "status"),
+        Index("idx_jobs_lifecycle_state", "lifecycle_state"),
         Index("idx_jobs_company_canonical_url", "company_id", "canonical_url"),
         Index("idx_jobs_employment_experience", "employment_type", "experience_level"),
         Index("idx_jobs_role_family", "role_family"),
@@ -554,4 +571,179 @@ class JobStatusHistory(Base):
             name="ck_job_status_history_new_status",
         ),
         Index("idx_job_status_history_job_id", "job_id", "changed_at"),
+    )
+
+
+class DiscoveryBatchRun(Base):
+    """Persistent parent record for each scheduled or manual batch discovery run."""
+
+    __tablename__ = "discovery_batch_runs"
+
+    batch_run_id: Mapped[uuid.UUID] = mapped_column(GUID(), primary_key=True, default=uuid.uuid4)
+    trigger_type: Mapped[str] = mapped_column(String(20), nullable=False, default="manual")
+    overall_status: Mapped[str] = mapped_column(String(30), nullable=False, default="RUNNING")
+    started_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    duration_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    companies_targeted: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    companies_succeeded: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    companies_empty: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    companies_partial: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    companies_failed: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    companies_blocked: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    companies_unsupported: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    raw_jobs_fetched: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    new_jobs_inserted: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    existing_jobs_updated: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    duplicate_jobs_detected: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    rejected_jobs_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    jobs_marked_aging: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    jobs_marked_stale: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    jobs_marked_closed: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    jobs_reopened: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    http_429_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    http_403_captcha_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    retry_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    dry_run: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("false")
+    )
+    lifecycle_dry_run: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=True, server_default=text("true")
+    )
+    error_summary: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONVariant, nullable=False, default=list
+    )
+    provider_summary: Mapped[dict[str, Any]] = mapped_column(
+        JSONVariant, nullable=False, default=dict
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "trigger_type IN ('scheduled','manual')",
+            name="ck_discovery_batch_runs_trigger",
+        ),
+        CheckConstraint(
+            "overall_status IN ('RUNNING','COMPLETED','COMPLETED_WITH_ERRORS','FAILED','CANCELLED')",
+            name="ck_discovery_batch_runs_status",
+        ),
+        Index("idx_discovery_batch_runs_started_at", "started_at"),
+        Index("idx_discovery_batch_runs_status", "overall_status"),
+    )
+
+
+class JobLifecycleEvent(Base):
+    """Historical audit trail of job lifecycle transitions (OPEN/AGING/STALE/CLOSED/REOPENED)."""
+
+    __tablename__ = "job_lifecycle_events"
+
+    event_id: Mapped[uuid.UUID] = mapped_column(GUID(), primary_key=True, default=uuid.uuid4)
+    job_id: Mapped[uuid.UUID] = mapped_column(
+        GUID(), ForeignKey("jobs.id", ondelete="CASCADE"), nullable=False
+    )
+    batch_run_id: Mapped[uuid.UUID | None] = mapped_column(
+        GUID(), ForeignKey("discovery_batch_runs.batch_run_id", ondelete="SET NULL"), nullable=True
+    )
+    run_id: Mapped[uuid.UUID | None] = mapped_column(
+        GUID(), ForeignKey("job_discovery_runs.run_id", ondelete="SET NULL"), nullable=True
+    )
+    previous_state: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    new_state: Mapped[str] = mapped_column(String(20), nullable=False)
+    previous_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    new_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence: Mapped[dict[str, Any]] = mapped_column(JSONVariant, nullable=False, default=dict)
+    dry_run: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("false")
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+
+    job: Mapped[Job] = relationship(back_populates="lifecycle_events")
+
+    __table_args__ = (
+        CheckConstraint(
+            "new_state IN ('OPEN','AGING','STALE','CLOSED','REOPENED')",
+            name="ck_job_lifecycle_events_new_state",
+        ),
+        Index("idx_job_lifecycle_events_job_id", "job_id", "created_at"),
+        Index("idx_job_lifecycle_events_batch_run_id", "batch_run_id"),
+    )
+
+
+class ProviderSchedulerState(Base):
+    """Persistent per-provider scheduling, cooldown, and observability counters."""
+
+    __tablename__ = "provider_scheduler_states"
+
+    provider_name: Mapped[str] = mapped_column(String(100), primary_key=True)
+    enabled: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=True, server_default=text("true")
+    )
+    interval_minutes: Mapped[int] = mapped_column(Integer, nullable=False, default=60)
+    last_attempted_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    last_succeeded_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    consecutive_failures: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    cooldown_until: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    total_runs: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    total_failures: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    total_429: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    total_403_captcha: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    total_retries: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+
+
+class SchedulerControlState(Base):
+    """Singleton persistent scheduler state and distributed/process lease lock."""
+
+    __tablename__ = "scheduler_control_states"
+
+    scheduler_name: Mapped[str] = mapped_column(String(50), primary_key=True, default="default")
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="STOPPED")
+    is_paused: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("false")
+    )
+    stop_requested: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("false")
+    )
+    interval_minutes: Mapped[int] = mapped_column(Integer, nullable=False, default=60)
+    active_batch_run_id: Mapped[uuid.UUID | None] = mapped_column(GUID(), nullable=True)
+    active_owner_id: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    heartbeat_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    last_run_started_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    last_run_completed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    next_run_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('STOPPED','RUNNING','PAUSED','STOPPING')",
+            name="ck_scheduler_control_status",
+        ),
     )

@@ -5,7 +5,7 @@ from intern_tracker.http.browser import (
     OptionalPlaywrightAdapter,
     PlaywrightUnavailableError,
 )
-from intern_tracker.http.client import AsyncHttpClient, FetchResult
+from intern_tracker.http.client import AsyncHttpClient, FetchResult, extract_rate_limit_host
 
 __all__ = [
     "AsyncHttpClient",
@@ -13,4 +13,5 @@ __all__ = [
     "FetchResult",
     "OptionalPlaywrightAdapter",
     "PlaywrightUnavailableError",
+    "extract_rate_limit_host",
 ]

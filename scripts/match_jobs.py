@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from intern_tracker.config import get_candidate_profile, get_settings
 from intern_tracker.db import create_db_engine, create_session_factory, init_database
 from intern_tracker.logging_config import configure_logging
-from intern_tracker.matching import MatchingReport, match_jobs_from_session
+from intern_tracker.matching import FreshnessStatus, MatchingReport, match_jobs_from_session
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -44,6 +44,16 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=None,
         help="Optional maximum posting age in days (excludes older postings).",
+    )
+    parser.add_argument(
+        "--freshness",
+        default=None,
+        help="Comma-separated freshness buckets to include (FRESH,RECENT,AGING,STALE,UNKNOWN).",
+    )
+    parser.add_argument(
+        "--exclude-stale",
+        action="store_true",
+        help="Exclude postings classified as STALE freshness.",
     )
     parser.add_argument(
         "--exclude-evergreen",
@@ -110,6 +120,14 @@ def main(argv: list[str] | None = None) -> int:
     init_database(engine)
     SessionFactory = create_session_factory(engine)
 
+    freshness_filter: set[FreshnessStatus] | None = None
+    if args.freshness:
+        freshness_filter = {
+            FreshnessStatus(part.strip().upper())
+            for part in args.freshness.split(",")
+            if part.strip()
+        }
+
     effective_limit = None if args.limit is not None and args.limit <= 0 else args.limit
     with SessionFactory() as session:
         report = match_jobs_from_session(
@@ -119,6 +137,8 @@ def main(argv: list[str] | None = None) -> int:
             include_non_tech=args.include_non_tech,
             include_remote_global=args.include_remote_global,
             max_age_days=args.max_age_days,
+            freshness_filter=freshness_filter,
+            exclude_stale=args.exclude_stale,
             exclude_evergreen=args.exclude_evergreen,
             min_score=args.min_score,
             company_filter=args.company,

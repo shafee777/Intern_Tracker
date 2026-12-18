@@ -78,6 +78,8 @@ class JobMatchResult(BaseModel):
     published_at: datetime | None = None
     published_age_days: float | None = None
     freshness_status: FreshnessStatus = FreshnessStatus.UNKNOWN
+    freshness_date_source: str | None = None
+    lifecycle_state: str = "OPEN"
     is_evergreen: bool = False
     location_variant_count: int = 1
     alternate_locations: list[str] = Field(default_factory=list)

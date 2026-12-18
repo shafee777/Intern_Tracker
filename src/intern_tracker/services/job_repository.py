@@ -8,12 +8,29 @@ from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import func, or_, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
+from intern_tracker.config.automation import AutomationConfig, get_automation_config
 from intern_tracker.connectors.registry import VERIFIED_ENRICHMENT_STATUSES
 from intern_tracker.connectors.schemas import ConnectorDiscoveryResult
-from intern_tracker.db.models import Company, CompanyEnrichment, Job, JobDiscoveryRun, JobStatusHistory
+from intern_tracker.db.models import (
+    Company,
+    CompanyEnrichment,
+    DiscoveryBatchRun,
+    Job,
+    JobDiscoveryRun,
+    JobLifecycleEvent,
+    JobStatusHistory,
+    ProviderSchedulerState,
+    SchedulerControlState,
+)
 from intern_tracker.normalization.schemas import NormalizedJob
+from intern_tracker.services.lifecycle_service import (
+    JobLifecycleService,
+    LifecycleEvaluationSummary,
+    resolve_active_lifecycle_state,
+)
 
 
 def utcnow() -> datetime:
@@ -42,6 +59,44 @@ def _serialized_extraction_metadata(normalized: NormalizedJob) -> dict[str, Any]
         "deduplication_limitations": list(normalized.deduplication_decision.limitations),
         "normalization_warnings": list(normalized.normalization_warnings),
     }
+
+
+def _parse_iso_datetime(raw: Any) -> datetime | None:
+    if raw is None or raw == "":
+        return None
+    if isinstance(raw, datetime):
+        return raw if raw.tzinfo is not None else raw.replace(tzinfo=timezone.utc)
+    if isinstance(raw, (int, float)) and raw > 0:
+        seconds = raw / 1000.0 if raw > 1e11 else float(raw)
+        return datetime.fromtimestamp(seconds, tz=timezone.utc)
+    if isinstance(raw, str):
+        try:
+            dt = datetime.fromisoformat(raw.strip().replace("Z", "+00:00"))
+            return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            return None
+    return None
+
+
+def _extract_source_updated_at(norm: NormalizedJob) -> datetime | None:
+    raw = norm.raw_payload or {}
+    for key in ("updated_at", "updatedAt", "lastUpdatedAt", "releasedDate"):
+        if key in raw:
+            parsed = _parse_iso_datetime(raw.get(key))
+            if parsed is not None:
+                return parsed
+    detail = raw.get("detail") if isinstance(raw.get("detail"), dict) else None
+    if detail:
+        for key in ("updated_at", "updatedAt", "releasedDate"):
+            if key in detail:
+                parsed = _parse_iso_datetime(detail.get(key))
+                if parsed is not None:
+                    return parsed
+    return None
+
+
+def _non_empty_str(val: str | None) -> bool:
+    return bool(val and val.strip())
 
 
 class JobDiscoveryRepository:
@@ -106,6 +161,206 @@ class JobDiscoveryRepository:
             stmt = stmt.limit(limit)
         return [(row[0], row[1]) for row in session.execute(stmt).all()]
 
+    def _find_existing_job(self, session: Session, norm: NormalizedJob) -> Job | None:
+        existing = session.scalar(
+            select(Job).where(
+                Job.company_id == norm.company_id,
+                Job.deduplication_key == norm.deduplication_key,
+            )
+        )
+        if existing is None and norm.external_job_id:
+            existing = session.scalar(
+                select(Job).where(
+                    Job.company_id == norm.company_id,
+                    Job.source_provider == norm.source_provider,
+                    Job.external_job_id == norm.external_job_id,
+                )
+            )
+        return existing
+
+    def _apply_existing_job_update(
+        self,
+        session: Session,
+        existing: Job,
+        norm: NormalizedJob,
+        *,
+        run_id: uuid.UUID,
+        fk_batch_run_id: uuid.UUID | None,
+        now: datetime,
+        config: AutomationConfig,
+        lifecycle_dry_run: bool = False,
+    ) -> tuple[bool, bool, bool, bool]:
+        """Update an existing Job safely without overwriting non-empty descriptions or original posted dates.
+
+        Returns (updated, reopened, marked_aging, marked_stale).
+        """
+        provenance_json = _serialized_provenance(norm)
+        meta_json = _serialized_extraction_metadata(norm)
+        loc_str = norm.normalized_location.formatted_location or norm.normalized_location.original_location
+        src_updated = _extract_source_updated_at(norm)
+
+        incoming_has_desc = _non_empty_str(norm.description_text) or _non_empty_str(
+            norm.original_description
+        )
+        existing_has_desc = _non_empty_str(existing.description_text) or _non_empty_str(
+            existing.description
+        )
+        preserve_existing_desc = existing_has_desc and not incoming_has_desc
+
+        content_changed = (
+            (not preserve_existing_desc and existing.content_hash != norm.content_hash)
+            or existing.title != (norm.normalized_title or norm.original_title)
+            or (bool(loc_str) and existing.normalized_location != loc_str)
+            or (bool(norm.canonical_url) and existing.canonical_url != norm.canonical_url)
+            or (
+                norm.employment_type.value != "UNKNOWN"
+                and existing.employment_type != norm.employment_type.value
+            )
+            or (
+                norm.experience_level.value != "UNKNOWN"
+                and existing.experience_level != norm.experience_level.value
+            )
+        )
+
+        prev_status = existing.status
+        prev_lifecycle = getattr(existing, "lifecycle_state", "OPEN") or "OPEN"
+        reopened = (existing.status != "OPEN") or (not existing.is_active) or (prev_lifecycle == "CLOSED")
+
+        if reopened and not lifecycle_dry_run:
+            session.add(
+                JobStatusHistory(
+                    history_id=uuid.uuid4(),
+                    job_id=existing.id,
+                    run_id=run_id,
+                    previous_status=prev_status,
+                    new_status="OPEN",
+                    reason=f"Re-discovered on active board via {norm.connector_name}",
+                )
+            )
+            existing.status = "OPEN"
+            existing.is_active = True
+            existing.closure_reason = None
+            existing.status_changed_at = now
+
+        existing.last_seen_run_id = run_id
+        existing.last_seen_at = now
+        existing.last_checked_at = now
+        existing.last_verified_at = now
+        if not lifecycle_dry_run:
+            existing.consecutive_missing_count = 0
+
+        # Preserve original posting dates; only backfill if missing
+        if existing.published_at is None and norm.published_at is not None:
+            existing.published_at = norm.published_at
+        if getattr(existing, "posted_at", None) is None:
+            existing.posted_at = existing.published_at or norm.published_at
+        if src_updated is not None:
+            existing.source_updated_at = src_updated
+
+        new_lifecycle_state, age_days, freshness, date_source = resolve_active_lifecycle_state(
+            posted_at=getattr(existing, "posted_at", None),
+            published_at=existing.published_at,
+            source_updated_at=getattr(existing, "source_updated_at", None),
+            first_seen_at=existing.first_seen_at,
+            last_seen_at=existing.last_seen_at,
+            just_reopened=reopened,
+            as_of=now,
+            freshness_policy=config.freshness,
+        )
+
+        marked_aging = False
+        marked_stale = False
+        if reopened:
+            if not lifecycle_dry_run:
+                existing.lifecycle_state = "REOPENED"
+                existing.lifecycle_changed_at = now
+                session.add(
+                    JobLifecycleEvent(
+                        event_id=uuid.uuid4(),
+                        job_id=existing.id,
+                        batch_run_id=fk_batch_run_id,
+                        run_id=run_id,
+                        previous_state=prev_lifecycle,
+                        new_state="REOPENED",
+                        previous_status=prev_status,
+                        new_status="OPEN",
+                        reason=f"Previously {prev_lifecycle}/{prev_status} job reappeared via {norm.connector_name}",
+                        evidence={"freshness": freshness, "age_days": age_days, "date_evidence": date_source},
+                        dry_run=False,
+                    )
+                )
+        elif new_lifecycle_state != prev_lifecycle:
+            if new_lifecycle_state == "AGING":
+                marked_aging = True
+            elif new_lifecycle_state == "STALE":
+                marked_stale = True
+            if not lifecycle_dry_run:
+                existing.lifecycle_state = new_lifecycle_state
+                existing.lifecycle_changed_at = now
+                session.add(
+                    JobLifecycleEvent(
+                        event_id=uuid.uuid4(),
+                        job_id=existing.id,
+                        batch_run_id=fk_batch_run_id,
+                        run_id=run_id,
+                        previous_state=prev_lifecycle,
+                        new_state=new_lifecycle_state,
+                        previous_status=prev_status,
+                        new_status=existing.status,
+                        reason=f"Observed active job classified as {new_lifecycle_state} ({freshness}, age={age_days}d via {date_source})",
+                        evidence={"freshness": freshness, "age_days": age_days, "date_evidence": date_source},
+                        dry_run=False,
+                    )
+                )
+
+        if content_changed:
+            existing.title = norm.normalized_title or norm.original_title
+            existing.original_job_title = norm.original_title
+            if not preserve_existing_desc:
+                existing.description = norm.original_description
+                existing.description_text = norm.description_text
+                existing.raw_payload = dict(norm.raw_payload)
+                existing.content_hash = norm.content_hash
+            if _non_empty_str(norm.department):
+                existing.department = norm.department
+            if _non_empty_str(norm.team):
+                existing.team = norm.team
+            if _non_empty_str(norm.category):
+                existing.category = norm.category
+            existing.canonical_role = norm.canonical_role or "Unknown"
+            existing.role_family = norm.role_family or "Other Technical Roles"
+            existing.role_specialization = list(norm.specializations)
+            existing.role_classification_confidence = norm.db_role_classification_confidence
+            existing.role_classification_method = norm.role_classification_method
+            existing.employment_type = norm.employment_type.value
+            existing.experience_level = norm.experience_level.value
+            existing.min_experience_years = _to_decimal(norm.min_experience_years)
+            existing.max_experience_years = _to_decimal(norm.max_experience_years)
+            if _non_empty_str(norm.normalized_location.original_location):
+                existing.location = norm.normalized_location.original_location
+            if _non_empty_str(loc_str):
+                existing.normalized_location = loc_str
+            if _non_empty_str(norm.normalized_location.country):
+                existing.country = norm.normalized_location.country
+            existing.workplace_type = norm.db_workplace_type
+            existing.remote_eligibility = norm.db_remote_eligibility
+            if _non_empty_str(norm.original_job_url):
+                existing.job_url = norm.original_job_url
+            if _non_empty_str(norm.application_url):
+                existing.application_url = norm.application_url
+            if _non_empty_str(norm.source_url):
+                existing.source_url = norm.source_url
+            if norm.application_deadline is not None:
+                existing.application_deadline = norm.application_deadline
+            existing.extraction_metadata = meta_json
+            existing.field_provenance = provenance_json
+            if _non_empty_str(norm.canonical_url):
+                existing.canonical_url = norm.canonical_url
+            if src_updated is not None:
+                existing.updated_at = src_updated
+
+        return bool(content_changed or (reopened and not lifecycle_dry_run)), reopened, marked_aging, marked_stale
+
     def persist_discovery_result(
         self,
         session: Session,
@@ -115,18 +370,34 @@ class JobDiscoveryRepository:
         unique_normalized_jobs: list[NormalizedJob],
         in_batch_duplicates: int,
         rejected_count: int,
+        lifecycle_dry_run: bool | None = None,
+        config: AutomationConfig | None = None,
+        lifecycle_summary_out: dict[str, int] | None = None,
     ) -> tuple[uuid.UUID, int, int, int]:
-        """Persist JobDiscoveryRun and upsert normalized jobs.
+        """Persist JobDiscoveryRun, upsert normalized jobs safely, and reconcile lifecycle.
 
         Upsert policy:
         - Lookup existing Job by (company_id, deduplication_key), falling back to
           (company_id, source_provider, external_job_id) when external_job_id is non-null.
         - Never close or delete existing jobs on FAILED, BLOCKED, PARTIAL, UNSUPPORTED,
           or a single EMPTY_SUCCESS run.
+        - Never overwrite existing non-empty descriptions or original posted dates.
         - Never modify companies or company_enrichments tables.
         """
+        active_config = config or get_automation_config()
+        effective_lifecycle_dry_run = (
+            active_config.lifecycle.dry_run
+            if lifecycle_dry_run is None
+            else lifecycle_dry_run
+        )
         now = utcnow()
         run_id = uuid.uuid4()
+        fk_batch_run_id = (
+            batch_run_id
+            if session.get(DiscoveryBatchRun, batch_run_id) is not None
+            else None
+        )
+
         run = JobDiscoveryRun(
             run_id=run_id,
             batch_run_id=batch_run_id,
@@ -158,29 +429,30 @@ class JobDiscoveryRepository:
         new_count = 0
         updated_count = 0
         duplicate_count = in_batch_duplicates
+        seen_job_ids: set[uuid.UUID] = set()
+        reopened_count = 0
+        aging_count = 0
+        stale_count = 0
 
         for norm in unique_normalized_jobs:
-            existing = session.scalar(
-                select(Job).where(
-                    Job.company_id == norm.company_id,
-                    Job.deduplication_key == norm.deduplication_key,
-                )
-            )
-            if existing is None and norm.external_job_id:
-                existing = session.scalar(
-                    select(Job).where(
-                        Job.company_id == norm.company_id,
-                        Job.source_provider == norm.source_provider,
-                        Job.external_job_id == norm.external_job_id,
-                    )
-                )
-
+            existing = self._find_existing_job(session, norm)
             provenance_json = _serialized_provenance(norm)
             meta_json = _serialized_extraction_metadata(norm)
             loc_str = norm.normalized_location.formatted_location or norm.normalized_location.original_location
+            src_updated = _extract_source_updated_at(norm)
 
             if existing is None:
                 job_id = uuid.uuid4()
+                initial_state, age_days, freshness, date_source = resolve_active_lifecycle_state(
+                    posted_at=norm.published_at,
+                    published_at=norm.published_at,
+                    source_updated_at=src_updated,
+                    first_seen_at=now,
+                    last_seen_at=now,
+                    just_reopened=False,
+                    as_of=now,
+                    freshness_policy=active_config.freshness,
+                )
                 job = Job(
                     id=job_id,
                     company_id=norm.company_id,
@@ -215,14 +487,20 @@ class JobDiscoveryRepository:
                     application_url=norm.application_url,
                     source_url=norm.source_url,
                     published_at=norm.published_at,
+                    posted_at=norm.published_at,
+                    source_updated_at=src_updated,
                     application_deadline=norm.application_deadline,
                     first_seen_at=now,
                     last_seen_at=now,
+                    last_checked_at=now,
                     last_verified_at=now,
+                    updated_at=src_updated or norm.published_at or now,
                     status="OPEN",
+                    lifecycle_state="OPEN" if effective_lifecycle_dry_run else initial_state,
                     is_active=True,
                     consecutive_missing_count=0,
                     status_changed_at=now,
+                    lifecycle_changed_at=None if effective_lifecycle_dry_run else now,
                     raw_payload=dict(norm.raw_payload),
                     extraction_metadata=meta_json,
                     field_provenance=provenance_json,
@@ -230,92 +508,131 @@ class JobDiscoveryRepository:
                     canonical_url=norm.canonical_url,
                     deduplication_key=norm.deduplication_key,
                 )
-                session.add(job)
-                session.flush()
-                session.add(
-                    JobStatusHistory(
-                        history_id=uuid.uuid4(),
-                        job_id=job_id,
-                        run_id=run_id,
-                        previous_status=None,
-                        new_status="OPEN",
-                        reason=f"Initial discovery via {norm.connector_name}",
-                    )
-                )
-                new_count += 1
-            else:
-                changed = (
-                    existing.content_hash != norm.content_hash
-                    or existing.title != (norm.normalized_title or norm.original_title)
-                    or existing.normalized_location != loc_str
-                    or existing.canonical_url != norm.canonical_url
-                    or existing.employment_type != norm.employment_type.value
-                    or existing.experience_level != norm.experience_level.value
-                )
-                reopened = existing.status != "OPEN"
-                if reopened:
+                try:
+                    with session.begin_nested():
+                        session.add(job)
+                        session.flush()
+                    seen_job_ids.add(job_id)
                     session.add(
                         JobStatusHistory(
                             history_id=uuid.uuid4(),
-                            job_id=existing.id,
+                            job_id=job_id,
                             run_id=run_id,
-                            previous_status=existing.status,
+                            previous_status=None,
                             new_status="OPEN",
-                            reason=f"Re-discovered on active board via {norm.connector_name}",
+                            reason=f"Initial discovery via {norm.connector_name}",
                         )
                     )
-                    existing.status = "OPEN"
-                    existing.is_active = True
-                    existing.closure_reason = None
-                    existing.status_changed_at = now
+                    if not effective_lifecycle_dry_run:
+                        session.add(
+                            JobLifecycleEvent(
+                                event_id=uuid.uuid4(),
+                                job_id=job_id,
+                                batch_run_id=fk_batch_run_id,
+                                run_id=run_id,
+                                previous_state=None,
+                                new_state=initial_state,
+                                previous_status=None,
+                                new_status="OPEN",
+                                reason=f"Initial discovery via {norm.connector_name}",
+                                evidence={"freshness": freshness, "age_days": age_days, "date_evidence": date_source},
+                                dry_run=False,
+                            )
+                        )
+                    if initial_state == "AGING":
+                        aging_count += 1
+                    elif initial_state == "STALE":
+                        stale_count += 1
+                    new_count += 1
+                    continue
+                except IntegrityError:
+                    existing = self._find_existing_job(session, norm)
+                    if existing is None:
+                        raise
 
-                existing.last_seen_run_id = run_id
-                existing.last_seen_at = now
-                existing.last_verified_at = now
-                existing.consecutive_missing_count = 0
+            assert existing is not None
+            seen_job_ids.add(existing.id)
+            did_update, did_reopen, did_aging, did_stale = self._apply_existing_job_update(
+                session,
+                existing,
+                norm,
+                run_id=run_id,
+                fk_batch_run_id=fk_batch_run_id,
+                now=now,
+                config=active_config,
+                lifecycle_dry_run=effective_lifecycle_dry_run,
+            )
+            if did_reopen:
+                reopened_count += 1
+            if did_aging:
+                aging_count += 1
+            if did_stale:
+                stale_count += 1
+            if did_update:
+                updated_count += 1
+            else:
+                duplicate_count += 1
 
-                if changed:
-                    existing.title = norm.normalized_title or norm.original_title
-                    existing.original_job_title = norm.original_title
-                    existing.description = norm.original_description
-                    existing.description_text = norm.description_text
-                    existing.department = norm.department
-                    existing.team = norm.team
-                    existing.category = norm.category
-                    existing.canonical_role = norm.canonical_role or "Unknown"
-                    existing.role_family = norm.role_family or "Other Technical Roles"
-                    existing.role_specialization = list(norm.specializations)
-                    existing.role_classification_confidence = norm.db_role_classification_confidence
-                    existing.role_classification_method = norm.role_classification_method
-                    existing.employment_type = norm.employment_type.value
-                    existing.experience_level = norm.experience_level.value
-                    existing.min_experience_years = _to_decimal(norm.min_experience_years)
-                    existing.max_experience_years = _to_decimal(norm.max_experience_years)
-                    existing.location = norm.normalized_location.original_location
-                    existing.normalized_location = loc_str
-                    existing.country = norm.normalized_location.country
-                    existing.workplace_type = norm.db_workplace_type
-                    existing.remote_eligibility = norm.db_remote_eligibility
-                    existing.job_url = norm.original_job_url
-                    existing.application_url = norm.application_url
-                    existing.source_url = norm.source_url
-                    existing.published_at = norm.published_at
-                    existing.application_deadline = norm.application_deadline
-                    existing.raw_payload = dict(norm.raw_payload)
-                    existing.extraction_metadata = meta_json
-                    existing.field_provenance = provenance_json
-                    existing.content_hash = norm.content_hash
-                    existing.canonical_url = norm.canonical_url
-                    updated_count += 1
-                elif reopened:
-                    updated_count += 1
-                else:
-                    duplicate_count += 1
+        lifecycle_svc = JobLifecycleService(config=active_config)
+        reconcile_summary = lifecycle_svc.reconcile_after_company_discovery(
+            session,
+            connector_result=connector_result,
+            seen_job_ids=seen_job_ids,
+            batch_run_id=fk_batch_run_id,
+            run_id=run_id,
+            lifecycle_dry_run=lifecycle_dry_run,
+            now=now,
+        )
+
+        if lifecycle_summary_out is not None:
+            lifecycle_summary_out["aging"] = lifecycle_summary_out.get("aging", 0) + aging_count
+            lifecycle_summary_out["stale"] = lifecycle_summary_out.get("stale", 0) + stale_count
+            lifecycle_summary_out["reopened"] = lifecycle_summary_out.get("reopened", 0) + reopened_count
+            lifecycle_summary_out["closed"] = (
+                lifecycle_summary_out.get("closed", 0) + reconcile_summary.marked_closed
+            )
 
         run.new_count = new_count
         run.updated_count = updated_count
         run.duplicate_count = duplicate_count
         return run_id, new_count, updated_count, duplicate_count
+
+    def get_or_create_scheduler_control(
+        self, session: Session, *, default_interval_minutes: int = 60
+    ) -> SchedulerControlState:
+        row = session.get(SchedulerControlState, "default")
+        if row is None:
+            row = SchedulerControlState(
+                scheduler_name="default",
+                status="STOPPED",
+                is_paused=False,
+                stop_requested=False,
+                interval_minutes=default_interval_minutes,
+                updated_at=utcnow(),
+            )
+            session.add(row)
+            session.flush()
+        return row
+
+    def get_or_create_provider_state(
+        self,
+        session: Session,
+        provider_name: str,
+        *,
+        enabled: bool = True,
+        interval_minutes: int = 60,
+    ) -> ProviderSchedulerState:
+        row = session.get(ProviderSchedulerState, provider_name)
+        if row is None:
+            row = ProviderSchedulerState(
+                provider_name=provider_name,
+                enabled=enabled,
+                interval_minutes=interval_minutes,
+                updated_at=utcnow(),
+            )
+            session.add(row)
+            session.flush()
+        return row
 
     def get_discovery_stats(self, session: Session) -> dict[str, Any]:
         """Return read-only discovery run and job inventory statistics."""
@@ -348,12 +665,20 @@ class JobDiscoveryRepository:
                 )
             ).all()
         )
+        by_lifecycle = dict(
+            session.execute(
+                select(Job.lifecycle_state, func.count()).group_by(Job.lifecycle_state)
+            ).all()
+        )
+        total_batch_runs = session.scalar(select(func.count()).select_from(DiscoveryBatchRun)) or 0
         return {
             "total_jobs": total_jobs,
             "jobs_by_status": by_status,
+            "jobs_by_lifecycle_state": by_lifecycle,
             "jobs_by_employment_type": by_employment,
             "jobs_by_role_family": by_role_family,
             "jobs_by_source_provider": by_provider,
             "total_discovery_runs": total_runs,
             "runs_by_status": runs_by_status,
+            "total_batch_runs": total_batch_runs,
         }

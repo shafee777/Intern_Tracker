@@ -10,6 +10,7 @@ from typing import Iterable
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
+from intern_tracker.config.automation import FreshnessPolicyConfig, get_automation_config
 from intern_tracker.config.candidate_profile import CandidateProfile, get_candidate_profile
 from intern_tracker.db.models import Company, Job
 from intern_tracker.matching.schemas import (
@@ -22,6 +23,7 @@ from intern_tracker.matching.schemas import (
     ScoreBreakdown,
 )
 from intern_tracker.normalization.employment_normalizer import normalize_experience_level
+from intern_tracker.services.lifecycle_service import classify_freshness_from_dates
 
 _PLACEHOLDER_TITLE_RE = re.compile(
     r"\b(?:"
@@ -69,7 +71,7 @@ _NON_TECH_FUNCTION_RE = re.compile(
     r"hr|human resources|hrbp|ta partner|talent acquisition|talent discovery|talent management|"
     r"sourcer|recruiter|recruiting|recruitment coordinator|people partner|people support|"
     r"people operations|university recruiter|"
-    r"benefits admin(?:istration|stration)|global benefits|"
+    r"benefits admin(?:istration|stration)|global benefits|total rewards|compensation\s*(?:&|and)\s*benefits|"
     r"accounting|accountant|chartered accountant|ca pass|ca industrial trainee|"
     r"business finance|corporate finance|financial analyst|finance content|fp&a|payroll|"
     r"accounts payable|accounts receivable|\btax\b|internal audit|audit-qa review|"
@@ -119,12 +121,12 @@ _EXPLICIT_TITLE_EXPERIENCE_RE = re.compile(
 
 _SENIOR_TITLE_RE = re.compile(
     r"(?<![a-z0-9])(?:"
-    r"senior|sr\.?|staff|principal|"
+    r"senior|sr\.?|(?<!technical\s)staff|principal|"
     r"lead(?:\s+(?:engineer|developer|software|data|ml|ai|architect|devops|sre|qa|platform|cloud|security|analytics|product|ops|team))?|"
     r"team[\s_-]*leader|"
-    r"(?<!junior\s)(?<!associate\s)(?<!entry[\s-]level\s)architect|"
+    r"(?<!junior\s)(?<!associate\s)(?<!entry[\s-]level\s)(?:architect|archt)|"
     r"manager|director|"
-    r"head\s+of|(?:zonal|regional|cluster|country|city|branch|center|department|vertical)[\s_-]+head|"
+    r"head\s+of|(?:zonal|regional|cluster|country|city|branch|center|department|vertical|strategy|business|firmwide|practice)[\s_-]+head|"
     r"vp|vice[\s_-]*president|\bavp\b|\bhod\b|dgm|agm|\bgm\b|chief|\bceo\b|"
     r"distinguished|fellow|"
     r"ii|iii|iv|v|"
@@ -443,20 +445,20 @@ def _evaluate_experience_bucket(
 
 
 def _compute_freshness(
-    published_at: datetime | None,
+    job: Job,
     as_of: datetime,
-) -> tuple[float | None, FreshnessStatus]:
-    if published_at is None:
-        return None, FreshnessStatus.UNKNOWN
-    pub = published_at if published_at.tzinfo is not None else published_at.replace(tzinfo=timezone.utc)
-    age_days = max(0.0, round((as_of - pub).total_seconds() / 86400.0, 1))
-    if age_days <= 30.0:
-        return age_days, FreshnessStatus.FRESH
-    if age_days <= 90.0:
-        return age_days, FreshnessStatus.RECENT
-    if age_days <= 180.0:
-        return age_days, FreshnessStatus.AGING
-    return age_days, FreshnessStatus.STALE
+    freshness_policy: FreshnessPolicyConfig | None = None,
+) -> tuple[float | None, FreshnessStatus, str | None]:
+    age_days, label, source = classify_freshness_from_dates(
+        posted_at=getattr(job, "posted_at", None),
+        published_at=job.published_at,
+        source_updated_at=getattr(job, "source_updated_at", None),
+        first_seen_at=getattr(job, "first_seen_at", None),
+        last_seen_at=getattr(job, "last_seen_at", None),
+        as_of=as_of,
+        policy=freshness_policy,
+    )
+    return age_days, FreshnessStatus(label), source
 
 
 def _compute_tier(score: int, eligible: bool) -> MatchTier:
@@ -488,6 +490,7 @@ def match_job(
     include_non_tech: bool = False,
     include_remote_global: bool = False,
     as_of: datetime | None = None,
+    freshness_policy: FreshnessPolicyConfig | None = None,
     _compiled_matchers: list[tuple[str, str, re.Pattern[str]]] | None = None,
 ) -> JobMatchResult:
     """Evaluate hard eligibility first, then score suitability for a Job against CandidateProfile."""
@@ -499,7 +502,12 @@ def match_job(
     display_location = job.normalized_location or job.location
     body_raw = job.description_text or job.description or ""
     role_body = _extract_role_focused_body(body_raw)
-    age_days, freshness = _compute_freshness(job.published_at, eval_time)
+    age_days, freshness, freshness_source = _compute_freshness(
+        job, eval_time, freshness_policy=freshness_policy
+    )
+    lifecycle_state = getattr(job, "lifecycle_state", None) or (
+        "CLOSED" if (not job.is_active or job.status in {"CLOSED", "EXPIRED"}) else "OPEN"
+    )
     is_evergreen = bool(_EVERGREEN_TITLE_RE.search(title))
     is_tech_role, tech_reason = _assess_technical_role(job)
 
@@ -532,6 +540,8 @@ def match_job(
             published_at=job.published_at,
             published_age_days=age_days,
             freshness_status=freshness,
+            freshness_date_source=freshness_source,
+            lifecycle_state=lifecycle_state,
             is_evergreen=is_evergreen,
             is_technical_role=is_tech_role,
             technical_classification_reason=tech_reason,
@@ -682,6 +692,8 @@ def match_job(
         published_at=job.published_at,
         published_age_days=age_days,
         freshness_status=freshness,
+        freshness_date_source=freshness_source,
+        lifecycle_state=lifecycle_state,
         is_evergreen=is_evergreen,
         is_technical_role=is_tech_role,
         technical_classification_reason=tech_reason,
@@ -705,15 +717,19 @@ def match_jobs(
     include_non_tech: bool = False,
     include_remote_global: bool = False,
     max_age_days: int | None = None,
+    freshness_filter: set[FreshnessStatus] | None = None,
+    exclude_stale: bool = False,
     exclude_evergreen: bool = False,
     min_score: int = 0,
     company_filter: str | None = None,
     role_family_filter: str | None = None,
     limit: int | None = None,
     as_of: datetime | None = None,
+    freshness_policy: FreshnessPolicyConfig | None = None,
 ) -> MatchingReport:
     """Evaluate and rank an iterable of (Job, company_name) pairs."""
     active_profile = profile or get_candidate_profile()
+    active_freshness = freshness_policy or get_automation_config().freshness
     compiled = _compile_skill_matchers(active_profile)
     eval_time = as_of or datetime.now(timezone.utc)
 
@@ -741,6 +757,7 @@ def match_jobs(
             include_non_tech=include_non_tech,
             include_remote_global=include_remote_global,
             as_of=eval_time,
+            freshness_policy=active_freshness,
             _compiled_matchers=compiled,
         )
 
@@ -771,6 +788,17 @@ def match_jobs(
                     "exclusion_reasons": ["stale_posting_excluded"],
                 }
             )
+        if result.eligible and exclude_stale and result.freshness_status == FreshnessStatus.STALE:
+            result = result.model_copy(
+                update={
+                    "eligible": False,
+                    "bucket": MatchBucket.EXCLUDED,
+                    "tier": MatchTier.LOW,
+                    "score": 0,
+                    "breakdown": ScoreBreakdown(),
+                    "exclusion_reasons": ["stale_freshness_excluded"],
+                }
+            )
 
         if not result.eligible:
             excluded_count += 1
@@ -778,6 +806,8 @@ def match_jobs(
                 exclusion_summary[reason] = exclusion_summary.get(reason, 0) + 1
             continue
 
+        if freshness_filter and result.freshness_status not in freshness_filter:
+            continue
         if company_needle and company_needle not in company_name.lower():
             continue
         if role_needle and role_needle not in result.role_family.lower():
@@ -852,12 +882,15 @@ def match_jobs_from_session(
     include_non_tech: bool = False,
     include_remote_global: bool = False,
     max_age_days: int | None = None,
+    freshness_filter: set[FreshnessStatus] | None = None,
+    exclude_stale: bool = False,
     exclude_evergreen: bool = False,
     min_score: int = 0,
     company_filter: str | None = None,
     role_family_filter: str | None = None,
     limit: int | None = None,
     as_of: datetime | None = None,
+    freshness_policy: FreshnessPolicyConfig | None = None,
 ) -> MatchingReport:
     """Load active jobs with company names from SQLAlchemy Session and rank them."""
     stmt = (
@@ -874,10 +907,13 @@ def match_jobs_from_session(
         include_non_tech=include_non_tech,
         include_remote_global=include_remote_global,
         max_age_days=max_age_days,
+        freshness_filter=freshness_filter,
+        exclude_stale=exclude_stale,
         exclude_evergreen=exclude_evergreen,
         min_score=min_score,
         company_filter=company_filter,
         role_family_filter=role_family_filter,
         limit=limit,
         as_of=as_of,
+        freshness_policy=freshness_policy,
     )

@@ -7,6 +7,8 @@ import sqlite3
 import uuid
 from pathlib import Path
 
+import pytest
+
 from intern_tracker.normalization import (
     DeduplicationMethod,
     NormalizedEmploymentType,
@@ -498,14 +500,26 @@ def test_db_enum_mappings_match_checkpoint1_check_constraints() -> None:
     assert sample_job.db_role_classification_confidence in allowed_role_conf
 
 
+def _read_db_snapshot(db_path: Path) -> tuple[int, int, int, int, str]:
+    st = db_path.stat()
+    conn = sqlite3.connect(str(db_path))
+    try:
+        companies_count = conn.execute("SELECT COUNT(*) FROM companies").fetchone()[0]
+        jobs_count = conn.execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
+        integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+        return st.st_mtime_ns, st.st_size, companies_count, jobs_count, integrity
+    finally:
+        conn.close()
+
+
+_BASELINE_DB_PATH = Path("data/intern_tracker.db")
+_BASELINE_SNAPSHOT = _read_db_snapshot(_BASELINE_DB_PATH) if _BASELINE_DB_PATH.exists() else None
+
+
 def test_existing_sqlite_database_untouched() -> None:
-    db_path = Path("data/intern_tracker.db")
-    if db_path.exists():
-        conn = sqlite3.connect(str(db_path))
-        try:
-            companies_count = conn.execute("SELECT COUNT(*) FROM companies").fetchone()[0]
-            jobs_count = conn.execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
-            assert companies_count == 241
-            assert jobs_count == 0
-        finally:
-            conn.close()
+    if _BASELINE_DB_PATH.exists():
+        assert _BASELINE_SNAPSHOT is not None
+        current = _read_db_snapshot(_BASELINE_DB_PATH)
+        assert current == _BASELINE_SNAPSHOT
+        assert current[2] > 0
+        assert current[4] == "ok"

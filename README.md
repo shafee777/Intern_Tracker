@@ -1,41 +1,33 @@
 # Intern Tracker — Internship & Early-Career Discovery Engine
 
-Personal, verification-first internship and entry-level job discovery engine targeting India-eligible software, AI/ML, and data engineering roles (`data/intern_tracker.db`).
+Personal, verification-first internship and entry-level job discovery platform targeting India-eligible software engineering, full-stack, AI/LLM, data, and cloud roles.
 
-This file is the authoritative **project overview** for developers and AI agents inspecting the repository.
+For AI agent rules and operational guardrails, see [AGENTS.md](AGENTS.md). For detailed technical documentation, see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md).
 
 ---
 
-## 1. Current Project State (`248` Companies / `1,211` Jobs)
+## 1. Current Verified Local Baseline (`208` Companies / `6,431` Jobs)
 
-| Layer | Metric | Current Value |
-| --- | --- | --- |
-| **Company Registry** | Total companies | **`248`** |
-| | `VERIFIED` (careers URL + ATS verified) | **`128`** |
-| | `PARTIALLY_VERIFIED` (careers URL verified, ATS pending) | **`111`** (`78` `Unknown`, `32` `Other`, `1` `Oracle`) |
-| | `FAILED` (timeout / SSL / 429 / DNS / decode errors) | **`9`** |
-| | `PENDING` / `NEEDS_MANUAL_REVIEW` | **`0`** / **`0`** |
-| | Confirmed `careers_url` / `ats_provider` | **`239`** / **`161`** |
-| | Provenance evidence / audit logs | **`1,146`** / **`380`** |
-| **Job Inventory** | Total persisted `jobs` (`OPEN`) | **`1,211`** across `20` discovery runs |
-| | `country = "India"` jobs | **`436`** |
-| | Active Greenhouse (`12`) + Lever (`6`) boards | `17` companies with live jobs (`Fi Money` has `0` open) |
+| Layer | Metric | Verified Local Value |
+|---|---|---|
+| **Company Registry** | Total companies (`companies`) | **`208`** (`100% VERIFIED`) |
+| **Job Inventory** | Active `OPEN` jobs (`jobs`) | **`6,431`** (`2,092` India / `REMOTE_INDIA`) |
+| **ATS Connectors** | Integrated JSON APIs | **7 active** (`Greenhouse`, `Lever`, `Ashby`, `SmartRecruiters`, `Oracle`, `Workday`, `Workable`) + `iCIMS` disabled |
+| **Matching (Phase 4.3)** | Strict early-career / Relaxed matches | **`10`** strict / **`43`** relaxed (`37` excluding `STALE`) |
+| **Test Suite** | `python -m pytest -q` | **`117 passed`** |
+| **Database Health** | `PRAGMA integrity_check` / `foreign_key_check` | **`ok`** / **`0` violations** |
 
-### `VERIFIED` Companies by ATS Provider (`128` total)
-- **Live connectors implemented (`18`):** `Greenhouse` (`12`), `Lever` (`6`)
-- **Public API connectors next (`10`):** `Ashby` (`8`), `SmartRecruiters` (`2`)
-- **Enterprise / custom portals (`100`):** `Other` (`51`: TurboHire, Darwinbox, Zoho Recruit, Kula, Workable, Eightfold, SuccessFactors, Gem, Reczee, MyNextHire, Trakstar Hire, JazzHR, RippleHire, UKG Pro, Keka, Polymer, custom), `Workday` (`34`), `Oracle` (`9`), `iCIMS` (`6`)
+> Note: A separate paused AWS EC2 soak-test deployment historically reached `7,048` jobs across `5` batches. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for local-vs-EC2 reconciliation details.
 
 ---
 
 ## 2. Tech Stack
 
 - **Language & Packaging:** Python `>=3.12` (`pyproject.toml`, `src/` layout)
-- **Database & ORM:** SQLAlchemy `>=2.0.38`, SQLite (`data/intern_tracker.db`, PostgreSQL DDL ready in `data/*.sql` with `psycopg2-binary`)
+- **Database & ORM:** SQLAlchemy `>=2.0.38`, SQLite (`data/intern_tracker.db`, PostgreSQL DDL in `data/*.sql` with `psycopg2-binary`)
 - **Schemas & Validation:** Pydantic v2 (`>=2.9.2`)
-- **HTTP & Parsing:** `httpx` (`>=0.28.1`, async with `robots.txt` checking, per-domain rate limits, exponential backoff), `beautifulsoup4` + `lxml`
-- **Optional Browser Fallback:** `playwright` (`[project.optional-dependencies] browser`) — *not installed in the current environment*
-- **Config & Testing:** `python-dotenv`, `pytest` (`>=9.2.0`)
+- **HTTP & Parsing:** `httpx` (`>=0.28.1`, async per-domain & cluster rate-limiting, retries, block detection), `beautifulsoup4`, `lxml`
+- **Testing:** `pytest` (`>=9.2.0`), `python-dotenv`
 
 ---
 
@@ -43,114 +35,50 @@ This file is the authoritative **project overview** for developers and AI agents
 
 ```text
 Intern_Tracker/
-├── .env.example                 # DB URL, HTTP rate limits, Playwright & log settings
-├── pyproject.toml               # Dependencies, src pythonpath, pytest config
-├── README.md                    # Project & AI-agent onboarding overview
-├── docs/
-│   └── Intern_Tracker_Project_Guide.pdf  # Detailed project, flow & handoff PDF
+├── AGENTS.md                        # Canonical agent instructions and safety rules
+├── README.md                        # Project overview & quickstart
+├── pyproject.toml                   # Dependencies, src pythonpath, pytest config
+├── docs/                            # Modular architecture, schema, provider, & roadmap docs
+├── reports/                         # Phase 4.2, 4.3, 4.3.1, and 4.4 validation reports
 ├── data/
-│   ├── intern_tracker.db        # Active SQLite database (248 companies, 1,211 jobs)
-│   ├── companies_schema.sql     # Phase 1 PostgreSQL DDL (companies)
-│   ├── enrichment_schema.sql    # Phase 2 DDL (enrichments, evidence, audit logs)
-│   ├── jobs_schema.sql          # Phase 3 DDL (jobs, discovery runs, status history)
-│   ├── candidate_profile.json   # Target candidate profile (BE CSE 2027, India, skills)
-│   ├── role_taxonomy.json       # 15-family role classification taxonomy
-│   ├── companies.json           # Normalized seed company registry
-│   ├── companies.csv / raw_companies.csv / deepseek_discovery.json
-│   └── enrichment_report.md     # Generated registry summary
+│   ├── intern_tracker.db            # Local SQLite database (gitignored backups in data/backups/)
+│   ├── automation_config.json       # Scheduler, provider, freshness, & lifecycle policy
+│   ├── candidate_profile.json       # Target candidate profile (2027 BE CSE, India, skills)
+│   ├── role_taxonomy.json           # Taxonomy v1.1 (15 families, 26 roles, 320 title aliases)
+│   └── *_schema.sql                 # PostgreSQL-compatible DDL
 ├── scripts/
-│   ├── init_db.py               # Initialize database tables non-destructively
-│   ├── load_companies.py        # Seed companies from data/companies.json
-│   ├── enrich_companies.py      # Enrich, validate, stats, report, manual-verify CLI
-│   ├── discover_jobs.py         # Discover & normalize Greenhouse/Lever jobs CLI
-│   ├── integrate_deepseek_discovery.py
-│   ├── audit_and_fix_batch.py / audit_taxonomy.py / normalize_companies.py
-├── src/intern_tracker/
-│   ├── config/                  # Settings & candidate_profile.py (decoupled from ingestion)
-│   ├── db/                      # SQLAlchemy 2.0 models (GUID, JSONVariant) & session helpers
-│   ├── http/                    # AsyncHttpClient, robots/rate-limits, OptionalPlaywrightAdapter
-│   ├── schemas/                 # Pydantic v2 enrichment schemas & controlled vocabularies
-│   ├── services/                # Careers/ATS discovery, enrichment, db_updater, manual_verification, job_discovery
-│   ├── connectors/              # Base connector, Greenhouse, Lever, ConnectorRegistry
-│   ├── normalization/           # Job, title, employment, location normalizers & deduplication
-│   └── taxonomy/                # Role taxonomy loader & deterministic classifier
-└── tests/                       # 84 passing tests (+2 legacy 241-row DB checks)
+│   ├── discover_jobs.py             # Discovery, scheduler, lifecycle dry-run & health CLI
+│   ├── match_jobs.py                # Deterministic candidate-to-job matching & ranking CLI
+│   ├── enrich_companies.py          # Company enrichment, verification & stats CLI
+│   ├── init_db.py / load_companies.py
+└── src/intern_tracker/
+    ├── config/                      # Settings, candidate_profile.py, automation.py
+    ├── db/                          # SQLAlchemy 2.0 models, session, reversible migrations
+    ├── http/                        # AsyncHttpClient, Workday host clustering, diagnostics
+    ├── connectors/                  # Base connector, 7 ATS connectors, ConnectorRegistry
+    ├── normalization/               # Job, title, employment, location normalizers & dedup
+    ├── taxonomy/                    # Role taxonomy loader & deterministic classifier
+    ├── matching/                    # Hard eligibility gates, scoring, freshness filtering
+    └── services/                    # Discovery, repository, lifecycle, scheduler, enrichment
 ```
 
 ---
 
-## 4. End-to-End Architecture & Data Flow
+## 4. Quickstart Commands (Windows Local)
 
-```text
-1. Seed / Registry      companies + company_enrichments (248 companies)
-         │
-         ▼
-2. Verification         enrich_companies.py + manual-verify + enrichment_field_evidence
-         │              (VERIFIED = careers_url + ATS verified; PARTIALLY_VERIFIED = careers_url only)
-         ▼
-3. ATS Job Discovery    discover_jobs.py -> ConnectorRegistry (Greenhouse, Lever) -> job_discovery_runs
-         │
-         ▼
-4. Normalization        job_normalizer.py + role_taxonomy.py + location_normalizer.py + deduplication.py
-         │              -> jobs (1,211) + job_status_history (decoupled from candidate_profile)
-         ▼
-5. Candidate Matching   [NEXT TO BUILD] Filter OPEN India/Remote-India + early-career jobs against
-         │              data/candidate_profile.json & score skill overlap
-         ▼
-6. Tracker & Digest     [NEXT TO BUILD] Application status table + daily new-match notifications
-```
-
----
-
-## 5. Development Status & Remaining Plan
-
-### Completed
-- **Phase 1 — Company Normalization & Schema:** Canonical UUID registry + SQL DDL (`companies_schema.sql`).
-- **Phase 2 — Verification & Enrichment Pipeline:** Async HTTP client (`robots.txt` + backoff), careers/ATS detection, evidence & audit logging (`db_updater.py`), `manual-verify` CLI (`manual_verification.py`). `PENDING` and `NEEDS_MANUAL_REVIEW` queues drained (`0` remaining).
-- **Phase 3 (Checkpoints 1–4) — Job Discovery & Normalization:**
-  - Schema (`jobs`, `job_discovery_runs`, `job_status_history`)
-  - Candidate profile loader (`candidate_profile.py`) & 15-family taxonomy (`role_taxonomy.py`)
-  - Deterministic normalizer + location/employment/experience provenance + deduplicator
-  - `GreenhouseConnector` & `LeverConnector` (`1,211` persisted jobs, `436` in India)
-
-### What Still Needs to Be Built
-1. **Expand `PARTIALLY_VERIFIED` (`111`) → `VERIFIED`:** Identify underlying ATS providers/board slugs for the `111` companies that already have a verified `careers_url` (and optionally recover the `9` `FAILED` companies).
-2. **Add More ATS Connectors (`connectors/`):**
-   - `AshbyConnector` (`8` verified companies ready) & `SmartRecruitersConnector` (`2` ready) — both have public JSON APIs.
-   - `WorkdayConnector` (`34` verified companies) & `OracleConnector` (`9` verified companies).
-3. **Job Closure Sync (`job_repository.py`):** Increment `consecutive_missing_count` and transition missing `OPEN` postings to `CLOSED` after consecutive `FULL` syncs.
-4. **Phase 4 — Candidate Matching & Scoring Engine:** Filter `OPEN` jobs by `India` / `REMOTE_INDIA`, `INTERNSHIP` / `ENTRY_LEVEL` / `FRESHER` / `GRADUATE` / `STUDENT`, and score against `data/candidate_profile.json` skills.
-5. **Phase 5 — Application Tracker & Scheduled Digest:** Persist personal application state (`SAVED`, `APPLIED`, `INTERVIEW`, `OFFER`, `REJECTED`) and automate daily discovery + new-match alerts.
-
----
-
-## 6. Essential CLI & Verification Commands
-
-```bat
-:: Check current company & job statistics
-python scripts\enrich_companies.py stats
-python scripts\discover_jobs.py stats
-
-:: List PARTIALLY_VERIFIED companies (111 total, 78 Unknown ATS)
-python -c "import sqlite3; c=sqlite3.connect('data/intern_tracker.db'); print('\n'.join(f'{p} | {n} | {a} | {u}' for p,n,a,u in c.execute('SELECT co.priority, co.company_name, co.ats_provider, co.careers_url FROM companies co JOIN company_enrichments e ON co.company_id=e.company_id WHERE e.enrichment_status=? ORDER BY co.priority, co.company_name', ('PARTIALLY_VERIFIED',))))"
-
-:: Apply manual verifications (always dry-run first!)
-python scripts\enrich_companies.py manual-verify --input batch.json --dry-run
-python scripts\enrich_companies.py manual-verify --input batch.json --persist
-
-:: Discover jobs for a Greenhouse or Lever company
-python scripts\discover_jobs.py discover-company --company "Razorpay" --dry-run
-python scripts\discover_jobs.py discover-batch --provider all --persist
-
-:: Run tests
+```powershell
+# Run full test suite
 python -m pytest -q
+
+# Check scheduler health, provider states, and inventory
+python scripts/discover_jobs.py --scheduler-status
+
+# Evaluate job freshness & proposed lifecycle transitions (read-only dry-run)
+python scripts/discover_jobs.py lifecycle-dry-run
+
+# Run deterministic candidate matching (strict vs relaxed, with freshness filters)
+python scripts/match_jobs.py --limit 0
+python scripts/match_jobs.py --include-unknown-exp --freshness FRESH,RECENT
 ```
 
----
-
-## 7. Non-Negotiable Project Rules
-- **Never fabricate or guess** `careers_url` or `ats_identifier` slugs — verify live before persisting.
-- **No third-party aggregators** (`LinkedIn`, `Naukri`, `Glassdoor`, `Unstop`, `Google Forms`, VC boards) as official ATS endpoints.
-- **Respect `robots.txt`, rate limits, and 403/CAPTCHA gates** — never attempt CAPTCHA or WAF bypass.
-- **Keep `normalization/` and `connectors/` decoupled from `candidate_profile.py`** — matching happens in a separate downstream layer.
-- **Always back up `data/intern_tracker.db` before bulk DB edits** (`manual-verify --persist` does this automatically into `data/backups/`).
+See [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md) for full CLI usage and [docs/ROADMAP.md](docs/ROADMAP.md) for the **Phase 45 — Company Coverage & Job Quality Audit** plan.

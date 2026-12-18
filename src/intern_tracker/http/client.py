@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import random
+import re
 import ssl
 import time
 from collections import defaultdict
@@ -50,6 +51,20 @@ class FetchResult:
     blocked_reason: str | None = None
     error: str | None = None
     elapsed_ms: int = 0
+    retry_count: int = 0
+    rate_limited_count: int = 0
+
+
+_WORKDAY_CLUSTER_RX = re.compile(r"(?:^|\.)((?:wd\d+|impl)\.myworkdayjobs\.com)$", re.IGNORECASE)
+
+
+def extract_rate_limit_host(url: str) -> str:
+    """Return the rate-limit grouping key for a URL, clustering Workday tenants by wdN host."""
+    netloc = (urlparse(url).netloc or "unknown").lower()
+    m = _WORKDAY_CLUSTER_RX.search(netloc)
+    if m:
+        return m.group(1).lower()
+    return netloc
 
 
 def _is_ssl_exception(exc: BaseException) -> bool:
@@ -84,16 +99,45 @@ class AsyncHttpClient:
         self,
         settings: Settings | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
+        *,
+        domain_concurrency_override: int | None = None,
+        domain_min_delay_override: float | None = None,
+        max_retries_override: int | None = None,
     ) -> None:
         self.settings = settings or get_settings()
         self._transport = transport
         self._client: httpx.AsyncClient | None = None
+        self._domain_concurrency = (
+            domain_concurrency_override
+            if domain_concurrency_override is not None
+            else self.settings.per_domain_concurrency
+        )
+        self._domain_min_delay = (
+            domain_min_delay_override
+            if domain_min_delay_override is not None
+            else self.settings.per_domain_min_delay_seconds
+        )
+        self._max_retries = (
+            max_retries_override
+            if max_retries_override is not None
+            else self.settings.http_max_retries
+        )
         self._global_sem = asyncio.Semaphore(self.settings.global_concurrency)
         self._domain_sems: dict[str, asyncio.Semaphore] = defaultdict(
-            lambda: asyncio.Semaphore(self.settings.per_domain_concurrency)
+            lambda: asyncio.Semaphore(self._domain_concurrency)
         )
         self._domain_locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
         self._last_request_ts: dict[str, float] = {}
+        self._metrics: dict[str, int] = {
+            "requests": 0,
+            "retries": 0,
+            "http_429": 0,
+            "http_403_captcha": 0,
+        }
+
+    def get_metrics(self) -> dict[str, int]:
+        """Return cumulative HTTP telemetry counters for this client instance."""
+        return dict(self._metrics)
 
     async def __aenter__(self) -> AsyncHttpClient:
         headers = {
@@ -115,7 +159,7 @@ class AsyncHttpClient:
             self._client = None
 
     async def _throttle_domain(self, domain: str) -> None:
-        min_delay = self.settings.per_domain_min_delay_seconds
+        min_delay = self._domain_min_delay
         if min_delay <= 0:
             return
         async with self._domain_locks[domain]:
@@ -153,14 +197,17 @@ class AsyncHttpClient:
         if self._client is None:
             raise RuntimeError("AsyncHttpClient must be used inside 'async with'.")
 
-        domain = (urlparse(url).netloc or "unknown").lower()
+        domain = extract_rate_limit_host(url)
         start = time.monotonic()
         last_error: str | None = None
         last_status: int | None = None
+        retry_count = 0
+        rate_limited_count = 0
 
         async with self._global_sem, self._domain_sems[domain]:
-            for attempt in range(self.settings.http_max_retries + 1):
+            for attempt in range(self._max_retries + 1):
                 await self._throttle_domain(domain)
+                self._metrics["requests"] += 1
                 try:
                     if method.upper() == "POST":
                         resp = await self._client.post(url, json=json_body, headers=headers)
@@ -184,6 +231,7 @@ class AsyncHttpClient:
 
                     block = detect_access_block(resp.status_code, body)
                     if block is not None:
+                        self._metrics["http_403_captcha"] += 1
                         record_http_trace_event(
                             {
                                 "type": "captcha"
@@ -212,11 +260,18 @@ class AsyncHttpClient:
                             ok=False,
                             blocked_reason=block,
                             elapsed_ms=int((time.monotonic() - start) * 1000),
+                            retry_count=retry_count,
+                            rate_limited_count=rate_limited_count,
                         )
 
                     if resp.status_code in TRANSIENT_STATUS_CODES:
+                        if resp.status_code == 429:
+                            rate_limited_count += 1
+                            self._metrics["http_429"] += 1
                         last_error = f"Transient HTTP {resp.status_code}"
-                        if attempt < self.settings.http_max_retries:
+                        if attempt < self._max_retries:
+                            retry_count += 1
+                            self._metrics["retries"] += 1
                             delay = self._compute_delay(attempt, resp.headers.get("retry-after"))
                             await asyncio.sleep(delay)
                             continue
@@ -238,6 +293,8 @@ class AsyncHttpClient:
                             ok=False,
                             error=last_error,
                             elapsed_ms=int((time.monotonic() - start) * 1000),
+                            retry_count=retry_count,
+                            rate_limited_count=rate_limited_count,
                         )
 
                     if resp.status_code >= 400:
@@ -260,6 +317,8 @@ class AsyncHttpClient:
                         ok=200 <= resp.status_code < 400,
                         error=None if resp.status_code < 400 else f"HTTP {resp.status_code}",
                         elapsed_ms=int((time.monotonic() - start) * 1000),
+                        retry_count=retry_count,
+                        rate_limited_count=rate_limited_count,
                     )
                 except (httpx.TimeoutException, httpx.TransportError) as exc:
                     last_error = f"{type(exc).__name__}: {exc}"
@@ -271,7 +330,9 @@ class AsyncHttpClient:
                             "error": redact_sensitive_text(last_error),
                         },
                     )
-                    if attempt < self.settings.http_max_retries:
+                    if attempt < self._max_retries:
+                        retry_count += 1
+                        self._metrics["retries"] += 1
                         await asyncio.sleep(self._compute_delay(attempt, None))
                         continue
                     record_http_trace_event(
@@ -291,6 +352,8 @@ class AsyncHttpClient:
             ok=False,
             error=last_error or "Unknown HTTP failure",
             elapsed_ms=int((time.monotonic() - start) * 1000),
+            retry_count=retry_count,
+            rate_limited_count=rate_limited_count,
         )
 
     def _compute_delay(self, attempt: int, retry_after: str | None) -> float:

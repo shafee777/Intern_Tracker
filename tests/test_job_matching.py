@@ -606,3 +606,57 @@ def test_phase43_false_positives_protected_tech_seniority_and_hygiene() -> None:
     assert "Docker" not in res_pp.matched_skills.get("infrastructure", [])
     assert "RAG" not in res_pp.matched_skills.get("ai_ml", [])
 
+
+def test_phase431_audit_confirmed_fixes_and_mts_handling() -> None:
+    profile = get_candidate_profile()
+    company = _make_company(name="Audit431Co")
+
+    # Confirmed defects 1 & 2: Strategy Head, abbreviated Archt, and Total Rewards HR apprentices
+    for title, exp_reason in [
+        ("Commercial & Investment Bank and Firmwide Strategy Head (India)", "senior_or_lead_title"),
+        ("Advanced Cyber Sec Archt/Engr", "senior_or_lead_title"),
+        ("Apprentice - Total Rewards", "non_tech_title"),
+    ]:
+        j = _make_job(
+            company.company_id,
+            title=title,
+            description_text="Lead strategy and technical teams across Python systems.",
+            employment_type="APPRENTICESHIP" if "Apprentice" in title else "UNKNOWN",
+            experience_level="UNKNOWN",
+            role_family="Other Technical Roles",
+        )
+        r = match_job(j, "Audit431Co", profile, include_unknown_exp=True)
+        assert r.eligible is False
+        assert exp_reason in r.exclusion_reasons
+        assert r.score == 0
+
+    # Broad MTS without seniority/years belongs in UNKNOWN_EXPERIENCE (not false senior_or_lead_title),
+    # while MTS with 2-4 yrs stays excluded by experience
+    mts_unknown = _make_job(
+        company.company_id,
+        title="Member of Technical Staff - Enterprise Platform",
+        description_text="Build MCP and TypeScript agent platforms.",
+        employment_type="UNKNOWN",
+        experience_level="UNKNOWN",
+        role_family="SOLUTIONS_FORWARD_DEPLOYED",
+    )
+    res_strict = match_job(mts_unknown, "Composio", profile, include_unknown_exp=False)
+    res_relaxed = match_job(mts_unknown, "Composio", profile, include_unknown_exp=True)
+    assert res_strict.eligible is False
+    assert res_strict.exclusion_reasons == ["unknown_experience_excluded"]
+    assert res_relaxed.eligible is True
+    assert res_relaxed.bucket == MatchBucket.UNKNOWN_EXPERIENCE
+
+    mts_mid = _make_job(
+        company.company_id,
+        title="Member Technical Staff - Applied AI Engineer",
+        description_text="EXPERIENCE: 2-4 years.",
+        employment_type="FULL_TIME",
+        experience_level="MID_LEVEL",
+        min_experience_years=2.0,
+        role_family="AI_ML",
+    )
+    res_mid = match_job(mts_mid, "Composio", profile, include_unknown_exp=True)
+    assert res_mid.eligible is False
+    assert "experience_level_mid_level" in res_mid.exclusion_reasons
+

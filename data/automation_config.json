@@ -1,0 +1,124 @@
+{
+  "config_version": "4.4.0",
+  "scheduler": {
+    "default_interval_minutes": 60,
+    "min_interval_minutes": 30,
+    "lease_ttl_seconds": 1800,
+    "heartbeat_interval_seconds": 15,
+    "shutdown_grace_seconds": 30
+  },
+  "freshness": {
+    "fresh_max_days": 7,
+    "recent_max_days": 30,
+    "aging_max_days": 60
+  },
+  "lifecycle": {
+    "dry_run": true,
+    "allow_auto_closure": false,
+    "missing_runs_before_closure": 2,
+    "allow_empty_board_closure": false,
+    "snapshot_capable_providers": [
+      "Greenhouse",
+      "Lever",
+      "Ashby"
+    ]
+  },
+  "providers": {
+    "Greenhouse": {
+      "enabled": true,
+      "interval_minutes": 60,
+      "concurrency": 3,
+      "host_concurrency": 2,
+      "request_delay_seconds": 0.5,
+      "inter_company_delay_seconds": 0.25,
+      "max_retries": 3,
+      "cooldown_minutes": 15,
+      "cooldown_failure_threshold": 3,
+      "skip_unsupported": false
+    },
+    "Lever": {
+      "enabled": true,
+      "interval_minutes": 60,
+      "concurrency": 2,
+      "host_concurrency": 2,
+      "request_delay_seconds": 0.75,
+      "inter_company_delay_seconds": 0.25,
+      "max_retries": 3,
+      "cooldown_minutes": 15,
+      "cooldown_failure_threshold": 3,
+      "skip_unsupported": false
+    },
+    "Ashby": {
+      "enabled": true,
+      "interval_minutes": 60,
+      "concurrency": 2,
+      "host_concurrency": 2,
+      "request_delay_seconds": 0.75,
+      "inter_company_delay_seconds": 0.25,
+      "max_retries": 3,
+      "cooldown_minutes": 15,
+      "cooldown_failure_threshold": 3,
+      "skip_unsupported": false
+    },
+    "SmartRecruiters": {
+      "enabled": true,
+      "interval_minutes": 60,
+      "concurrency": 2,
+      "host_concurrency": 2,
+      "request_delay_seconds": 1.0,
+      "inter_company_delay_seconds": 0.5,
+      "max_retries": 3,
+      "cooldown_minutes": 20,
+      "cooldown_failure_threshold": 3,
+      "skip_unsupported": false
+    },
+    "Oracle": {
+      "enabled": true,
+      "interval_minutes": 120,
+      "concurrency": 2,
+      "host_concurrency": 1,
+      "request_delay_seconds": 1.25,
+      "inter_company_delay_seconds": 0.5,
+      "max_retries": 3,
+      "cooldown_minutes": 30,
+      "cooldown_failure_threshold": 3,
+      "skip_unsupported": false
+    },
+    "Workday": {
+      "enabled": true,
+      "interval_minutes": 240,
+      "concurrency": 1,
+      "host_concurrency": 1,
+      "request_delay_seconds": 2.5,
+      "inter_company_delay_seconds": 3.0,
+      "max_retries": 2,
+      "cooldown_minutes": 60,
+      "cooldown_failure_threshold": 2,
+      "skip_unsupported": false
+    },
+    "Workable": {
+      "enabled": true,
+      "interval_minutes": 120,
+      "concurrency": 1,
+      "host_concurrency": 1,
+      "request_delay_seconds": 1.5,
+      "inter_company_delay_seconds": 1.0,
+      "max_retries": 3,
+      "cooldown_minutes": 30,
+      "cooldown_failure_threshold": 3,
+      "skip_unsupported": false
+    },
+    "iCIMS": {
+      "enabled": false,
+      "interval_minutes": 1440,
+      "concurrency": 1,
+      "host_concurrency": 1,
+      "request_delay_seconds": 5.0,
+      "inter_company_delay_seconds": 5.0,
+      "max_retries": 0,
+      "cooldown_minutes": 1440,
+      "cooldown_failure_threshold": 1,
+      "skip_unsupported": true
+    }
+  }
+}

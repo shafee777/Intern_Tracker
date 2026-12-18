@@ -9,6 +9,7 @@ from sqlalchemy import Engine, create_engine, event, inspect, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from intern_tracker.config import DATA_DIR, get_settings
+from intern_tracker.db.migrations import apply_phase44_migration
 from intern_tracker.db.models import Base
 
 
@@ -19,6 +20,7 @@ def create_db_engine(database_url: str | None = None, echo: bool = False) -> Eng
     connect_args: dict[str, Any] = {}
     if url.startswith("sqlite"):
         connect_args["check_same_thread"] = False
+        connect_args["timeout"] = 15.0
         if url != "sqlite:///:memory:":
             db_file = Path(url.removeprefix("sqlite:///"))
             db_file.parent.mkdir(parents=True, exist_ok=True)
@@ -30,6 +32,7 @@ def create_db_engine(database_url: str | None = None, echo: bool = False) -> Eng
         def _set_sqlite_pragma(dbapi_connection: Any, _connection_record: Any) -> None:
             cursor = dbapi_connection.cursor()
             cursor.execute("PRAGMA foreign_keys=ON;")
+            cursor.execute("PRAGMA busy_timeout=5000;")
             cursor.close()
 
     return engine
@@ -63,8 +66,10 @@ def init_database(engine: Engine) -> dict[str, Any]:
             _execute_sql_file(engine, DATA_DIR / "companies_schema.sql")
         _execute_sql_file(engine, DATA_DIR / "enrichment_schema.sql")
         _execute_sql_file(engine, DATA_DIR / "jobs_schema.sql")
+        migration_info = apply_phase44_migration(engine)
     else:
         Base.metadata.create_all(bind=engine, checkfirst=True)
+        migration_info = apply_phase44_migration(engine)
 
     existing_after = set(inspect(engine).get_table_names())
     created = sorted(existing_after - existing_before)
@@ -73,4 +78,5 @@ def init_database(engine: Engine) -> dict[str, Any]:
         "companies_existed": "companies" in existing_before,
         "tables_created": created,
         "tables_present": sorted(existing_after),
+        "phase44_migration": migration_info,
     }

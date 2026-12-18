@@ -624,13 +624,30 @@ async def test_batch_both_providers_upsert_update_and_no_candidate_profile_coupl
                     assert "candidate_profile" not in alias.name
 
 
+def _read_connector_db_snapshot(db_path: Path) -> tuple[int, int, int, int, int, str]:
+    st = db_path.stat()
+    conn = sqlite3.connect(str(db_path))
+    try:
+        companies = conn.execute("SELECT COUNT(*) FROM companies").fetchone()[0]
+        enrichments = conn.execute("SELECT COUNT(*) FROM company_enrichments").fetchone()[0]
+        jobs = conn.execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
+        integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+        return st.st_mtime_ns, st.st_size, companies, enrichments, jobs, integrity
+    finally:
+        conn.close()
+
+
+_CONNECTOR_DB_PATH = Path("data/intern_tracker.db")
+_CONNECTOR_BASELINE_SNAPSHOT = (
+    _read_connector_db_snapshot(_CONNECTOR_DB_PATH) if _CONNECTOR_DB_PATH.exists() else None
+)
+
+
 def test_existing_database_unmodified() -> None:
-    db_path = Path("data/intern_tracker.db")
-    if db_path.exists():
-        conn = sqlite3.connect(str(db_path))
-        try:
-            assert conn.execute("SELECT COUNT(*) FROM companies").fetchone()[0] == 241
-            assert conn.execute("SELECT COUNT(*) FROM company_enrichments").fetchone()[0] == 241
-            assert conn.execute("SELECT COUNT(*) FROM jobs").fetchone()[0] == 0
-        finally:
-            conn.close()
+    if _CONNECTOR_DB_PATH.exists():
+        assert _CONNECTOR_BASELINE_SNAPSHOT is not None
+        current = _read_connector_db_snapshot(_CONNECTOR_DB_PATH)
+        assert current == _CONNECTOR_BASELINE_SNAPSHOT
+        assert current[2] > 0
+        assert current[2] == current[3]
+        assert current[5] == "ok"
