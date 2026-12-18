@@ -62,6 +62,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--company", default=None, help="Case-insensitive company name filter.")
     parser.add_argument("--role-family", default=None, help="Case-insensitive role family filter.")
+    parser.add_argument(
+        "--collapse-variants",
+        action="store_true",
+        help="Collapse multi-city requisitions with the same normalized title per company into one primary card.",
+    )
     parser.add_argument("--json", action="store_true", help="Print full JSON MatchingReport.")
     parser.add_argument("--output", default=None, help="Optional path to write JSON MatchingReport.")
     return parser
@@ -72,7 +77,8 @@ def _print_summary(report: MatchingReport) -> None:
         f"Evaluated {report.total_jobs_evaluated} active jobs | "
         f"India/Remote-India: {report.india_or_remote_jobs} | "
         f"Eligible: {report.eligible_count} "
-        f"(early-career: {report.early_career_count}, unknown-exp: {report.unknown_experience_count}) | "
+        f"(early-career: {report.early_career_count}, likely-entry: {report.likely_entry_count}, "
+        f"unknown-exp: {report.unknown_experience_count}) | "
         f"Excluded: {report.excluded_count}"
     )
     if not report.matches:
@@ -144,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:
             company_filter=args.company,
             role_family_filter=args.role_family,
             limit=effective_limit,
+            collapse_variants=args.collapse_variants,
         )
 
     payload = report.model_dump(mode="json")

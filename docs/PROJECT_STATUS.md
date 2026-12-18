@@ -7,13 +7,16 @@ Last verified against local Windows repository on `2026-12-18`.
 - **Git Branch:** `main` (HEAD `b0dc436f` + uncommitted Phase 45 fixes, report, and doc updates).
 - **Database Path:** `data/intern_tracker.db` (no `.env` present; defaults to local SQLite; `PRAGMA integrity_check = ok`, `0` FK violations).
 - **Company Registry:** `208` companies (`100% VERIFIED` in `company_enrichments`).
-- **Job Inventory:** `6,960` active `OPEN` jobs; `0` duplicate keys/IDs; `2` `discovery_batch_runs`; `0` `job_lifecycle_events`.
-- **Freshness & Lifecycle (`2026-12-18` post-soak):**
-  - All `6,960` active jobs remain `lifecycle_state='OPEN'` (`lifecycle.dry_run=true`, `allow_auto_closure=false`).
-- **Matching Baseline (`scripts/match_jobs.py` post-soak):**
-  - Strict early-career: `9` matches (`RECENT: 6`, `AGING: 2`, `STALE: 1`).
-  - Relaxed (`--include-unknown-exp`): `33` matches (`27` excluding `STALE`: `FRESH: 10`, `RECENT: 13`, `AGING: 4`).
-- **Tests:** `120 passed` (`python -m pytest -q`, `0` deselections).
+- **Job Inventory:** `11,205` active `OPEN` jobs (`6,402` India / `REMOTE_INDIA`); `0` duplicate keys/IDs; `0` `job_lifecycle_events`.
+  - Breakdown by provider: `Greenhouse` `5,448`, `Amazon` `2,018`, `SmartRecruiters` `644`, `Eightfold` `636`, `Lever` `330`, `Oracle` `283`, `Radancy` `247`, `Google` `246`, `Phenom` `200`, `Apple` `196`, `Kula` `171`, `Ashby` `128`, `Workday` `118`, `Keka` `114`, `Zoho Recruit` `93`, `D. E. Shaw` `76`, `Workable` `63`, `Kenexa BrassRing` `46`, `MyNextHire` `37`, `UKG Pro` `28`, `Trakstar Hire` `25`, `SAP SuccessFactors` `21`, `Avature` `11`, `JazzHR` `8`, `Freshteam` `7`, `Upstox` `6`, `PyjamaHR` `3`, `Reczee` `2`.
+- **Company Coverage (`208` verified):** `102` `SUCCESS` (`49.0%`), `13` `EMPTY_SUCCESS` (`6.3%`), `5` `PARTIAL` (`2.4%`) -> **`120` (`57.7%`) clean/active**; `30` `BLOCKED` (`Workday` `wd1`/`wd5`/`wd3`/`wd103` `429`), `1` `FAILED` (`JPMorgan Chase` Oracle `302` Unplanned Outage), `57` `UNSUPPORTED` (incl. `23` probed gated targets across `Darwinbox`/`TurboHire`/`RippleHire`/`Rippling`/`Hasura`/`IBM`/`Confluent`/`Meta`/`Scaler`, `15` verified blocked/unstructured custom/CMS tail portals, `6` `iCIMS`, `7` `Workday` missing/`lateral-us`, `3` `SAP SuccessFactors` stateful, `1` `Oracle`, `1` `PyjamaHR`, `1` `Phenom`), **`0` `NEVER_ATTEMPTED`** (`100%` of registry classified or active).
+- **Freshness & Lifecycle (`2026-12-18`):**
+  - All `11,205` active jobs remain `lifecycle_state='OPEN'` (`lifecycle.dry_run=true`, `allow_auto_closure=false`).
+  - Re-normalized `80` stale pre-soak rows cleanly (after DB backup; `75` truncated titles fixed, idempotent `0` diff on re-run).
+- **Matching Baseline (`scripts/match_jobs.py`):**
+  - Strict + Likely-Entry: `171` (`154` `ELIGIBLE_EARLY_CAREER` + `17` `LIKELY_ENTRY_TITLE`; `105` non-stale across `20` companies) / **`121` collapsed** (`77` non-stale: `22` `FRESH`, `35` `RECENT`, `20` `AGING`, `44` `STALE`).
+  - Relaxed (`--include-unknown-exp`): `865` (`530` non-stale across `47` companies) / **`603` collapsed** (`366` non-stale: `141` `FRESH`, `133` `RECENT`, `92` `AGING`, `237` `STALE`).
+- **Tests:** `130 passed` (`python -m pytest -q`, `0` deselections).
 
 ## 2. Historical Milestones Completed
 

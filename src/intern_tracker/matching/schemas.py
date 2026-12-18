@@ -12,6 +12,7 @@ class MatchBucket(str, Enum):
     """Eligibility bucket assigned to an evaluated job."""
 
     ELIGIBLE_EARLY_CAREER = "ELIGIBLE_EARLY_CAREER"
+    LIKELY_ENTRY_TITLE = "LIKELY_ENTRY_TITLE"
     UNKNOWN_EXPERIENCE = "UNKNOWN_EXPERIENCE"
     EXCLUDED = "EXCLUDED"
 
@@ -83,6 +84,8 @@ class JobMatchResult(BaseModel):
     is_evergreen: bool = False
     location_variant_count: int = 1
     alternate_locations: list[str] = Field(default_factory=list)
+    canonical_group_title: str | None = None
+    alternate_apply_urls: dict[str, str] = Field(default_factory=dict)
     is_technical_role: bool = True
     technical_classification_reason: str | None = None
     eligible: bool
@@ -104,6 +107,7 @@ class MatchingReport(BaseModel):
     india_or_remote_jobs: int = 0
     eligible_count: int = 0
     early_career_count: int = 0
+    likely_entry_count: int = 0
     unknown_experience_count: int = 0
     excluded_count: int = 0
     evergreen_count: int = 0

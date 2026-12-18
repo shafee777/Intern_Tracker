@@ -127,10 +127,12 @@ def parse_json_api_response(
     body = fetch_result.text or ""
     ctype = (fetch_result.content_type or "").lower()
     if "text/html" in ctype or _HTML_SNIPPET_RX.search(body):
+        title_match = re.search(r"<title[^>]*>\s*([^<]{1,80}?)\s*</title>", body[:4000], re.I)
+        title_note = f" (HTML title: '{title_match.group(1).strip()}')" if title_match else ""
         return (
             None,
             DiscoveryStatus.FAILED,
-            f"Expected JSON API response from {fetch_result.final_url}, received HTML error/landing page",
+            f"Expected JSON API response from {fetch_result.final_url}, received HTML error/landing page (HTTP {fetch_result.status_code}){title_note}",
         )
 
     if not body.strip():

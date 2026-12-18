@@ -87,7 +87,9 @@ _NON_TECH_FUNCTION_RE = re.compile(
     r"customer support|customer service|customer experience specialist|service operation|support analyst|"
     r"field facilitator|sales executive|account executive|business development|"
     r"inside sales|enterprise sales|regional sales|field sales|"
-    r"legal analyst|legal counsel|legal operations|compliance officer|regulatory compliance|"
+    r"legal analyst|legal counsel|legal operations|compliance\s+(?:intern|analyst|officer|associate|specialist|manager|lead)|regulatory compliance|"
+    r"medical intern|medical reviewer|logistics technician|av producer|critical environment technician|"
+    r"isda docs|sales assistant|team assistant|csr engagement|communications specialist|product trainer|process trainer|"
     r"paralegal|company secretary|"
     r"product design|ux design|ui/ux|graphic design(?:er)?|visual design(?:er)?|interaction designer|"
     r"motion designer|brand designer|associate designer|"
@@ -97,7 +99,7 @@ _NON_TECH_FUNCTION_RE = re.compile(
     r"process planner|mechanical process|kannada linguist|\blinguist\b|"
     r"associate business analyst|talent analytics|currencies,\s*fx|futures\s*&\s*options\s*execution|"
     r"payment lifecycle|business management associate|reentry program|phone\s*&\s*pivot audit|"
-    r"clinical informatics|technical writer|"
+    r"clinical informatics|technical writer|content risk|product management|"
     r"executives|ex-founders?"
     r")(?![a-z0-9])",
     re.IGNORECASE,
@@ -119,6 +121,10 @@ _EXPLICIT_TITLE_EXPERIENCE_RE = re.compile(
     r"|(?<!\w)(\d+)\s*yoe\b",
     re.IGNORECASE,
 )
+_SPELLED_EXP_OVER_2_RE = re.compile(
+    r"\b(?:minimum(?:\s+of)?\s+|at\s+least\s+)?(three|four|five|six|seven|eight|nine|ten)\s*\+?\s*(?:years?|yrs?|yoe)\b",
+    re.IGNORECASE,
+)
 
 _SENIOR_TITLE_RE = re.compile(
     r"(?<![a-z0-9])(?:"
@@ -127,13 +133,15 @@ _SENIOR_TITLE_RE = re.compile(
     r"team[\s_-]*leader|"
     r"(?<!junior\s)(?<!associate\s)(?<!entry[\s-]level\s)(?:architect|archt)|"
     r"manager|director|"
-    r"head\s+of|(?:zonal|regional|cluster|country|city|branch|center|department|vertical|strategy|business|firmwide|practice)[\s_-]+head|"
+    r"head\s+of|head\s*[-–/]|(?:zonal|regional|cluster|country|city|branch|center|department|vertical|strategy|business|firmwide|practice)[\s_-]+head|"
     r"vp|vice[\s_-]*president|\bavp\b|\bhod\b|dgm|agm|\bgm\b|chief|\bceo\b|"
-    r"distinguished|fellow|"
+    r"distinguished|fellow|smts|pmts|lmts|ict[\s-]*[3-9]|l[5-9]|grade\s*(?:[6-9]|1\d)|"
+    r"pe(?=\s*[-–])|"
     r"advanced\s+(?:r&d|project|software|systems?|cloud|data|ai|ml|cyber|security|engineer|engr|scientist)|"
     r"(?<!visa\s)expert|"
     r"ii|iii|iv|v|"
-    r"(?:sde|swe|engineer|developer|admin(?:istrator)?|analyst|specialist|scientist|consultant)[\s_-]+(?:2|3|4|5)"
+    r"(?:sde|swe|sdet|sre|mts|engineer|developer|admin(?:istrator)?|analyst|specialist|scientist|consultant)(?:[\s_-]+infra)?[\s_-]*(?:2|3|4|5|ll|iii|iv)|"
+    r"-\s*[2-5]\s*$"
     r")(?![a-z0-9])",
     re.IGNORECASE,
 )
@@ -147,8 +155,27 @@ _EARLY_CAREER_TITLE_RE = re.compile(
     re.IGNORECASE,
 )
 
+_LIKELY_ENTRY_TITLE_RE = re.compile(
+    r"(?<![a-z0-9])(?:"
+    r"associate\s+(?:software|sde|engineer|developer|data|ml|ai|qa|cloud|systems?|backend|frontend|full[\s-]?stack|security|sdet|sre)|"
+    r"(?:sde|swe|sdet|sre|engineer|developer|analyst|consultant)[\s_-]*(?:1|i)|"
+    r"2027\s*(?:batch|grad(?:uate)?)"
+    r")(?![a-z0-9])",
+    re.IGNORECASE,
+)
+
 _NEW_GRAD_TITLE_RE = re.compile(
     r"\b(?:new grad(?:uate)?|university grad(?:uate)?|campus grad(?:uate)?)\b",
+    re.IGNORECASE,
+)
+
+_PHD_TITLE_RE = re.compile(
+    r"(?<![a-z0-9])(?:ph\.?d\.?|doctoral?)(?![a-z0-9])",
+    re.IGNORECASE,
+)
+
+_NON_PHD_DEGREE_HINT_RE = re.compile(
+    r"(?<![a-z0-9])(?:bs|b\.s\.|be|b\.e\.|btech|b\.tech|ms|m\.s\.|mtech|m\.tech|bachelor|master|undergrad(?:uate)?)(?![a-z0-9])",
     re.IGNORECASE,
 )
 
@@ -410,6 +437,10 @@ def _evaluate_experience_bucket(
         exclusions.append("senior_or_lead_title")
         return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
 
+    if _PHD_TITLE_RE.search(title) and not _NON_PHD_DEGREE_HINT_RE.search(title):
+        exclusions.append("phd_only_title")
+        return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
+
     first_body_line = next((ln.strip() for ln in body_text.splitlines() if ln.strip()), "")
     if (
         first_body_line
@@ -425,6 +456,13 @@ def _evaluate_experience_bucket(
         exclusions.append("min_experience_exceeds_2y")
         return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
 
+    if effective_level == "UNKNOWN" and min_exp is None and (
+        _SPELLED_EXP_OVER_2_RE.search(title)
+        or (body_text and _SPELLED_EXP_OVER_2_RE.search(body_text))
+    ):
+        exclusions.append("min_experience_exceeds_2y")
+        return MatchBucket.EXCLUDED, 0, effective_level, min_exp, reasons, exclusions
+
     preferred_emp = {e.value for e in profile.employment_preferences}
     if job.employment_type not in {"UNKNOWN", *preferred_emp}:
         exclusions.append(f"employment_type_{job.employment_type.lower()}")
@@ -432,6 +470,7 @@ def _evaluate_experience_bucket(
 
     preferred_exp = {e.value for e in profile.experience_preferences}
     has_early_title = bool(_EARLY_CAREER_TITLE_RE.search(title))
+    has_likely_entry_title = bool(_LIKELY_ENTRY_TITLE_RE.search(title))
     is_intern_or_apprentice = job.employment_type in {"INTERNSHIP", "APPRENTICESHIP"}
     is_preferred_exp = effective_level in preferred_exp
     is_fresher_eligible = job.fresher_eligible == "ELIGIBLE"
@@ -457,6 +496,10 @@ def _evaluate_experience_bucket(
         if has_early_title and not (is_intern_or_apprentice or is_preferred_exp):
             reasons.append("Early-career title signal")
         return MatchBucket.ELIGIBLE_EARLY_CAREER, points, effective_level, min_exp, reasons, exclusions
+
+    if has_likely_entry_title:
+        reasons.append("Likely entry-level role title signal (YOE omitted on posting)")
+        return MatchBucket.LIKELY_ENTRY_TITLE, 22, effective_level, min_exp, reasons, exclusions
 
     unknown_points = 12 if (min_exp is not None and min_exp <= 1.0) else 10
     if include_unknown_exp:
@@ -748,6 +791,7 @@ def match_jobs(
     limit: int | None = None,
     as_of: datetime | None = None,
     freshness_policy: FreshnessPolicyConfig | None = None,
+    collapse_variants: bool = False,
 ) -> MatchingReport:
     """Evaluate and rank an iterable of (Job, company_name) pairs."""
     active_profile = profile or get_candidate_profile()
@@ -845,30 +889,76 @@ def match_jobs(
         eligible_results.append(result)
 
     # Annotate legitimate multi-location variants non-destructively
+    def _normalize_group_title(raw_title: str) -> str:
+        cleaned = re.sub(
+            r"\s*[-–|]\s*(?:bengaluru|bangalore|hyderabad|pune|chennai|mumbai|gurugram|gurgaon|noida|delhi|kolkata|india)\b.*$",
+            "",
+            raw_title.strip(),
+            flags=re.I,
+        )
+        cleaned = re.sub(
+            r"\s*\((?:bengaluru|bangalore|hyderabad|pune|chennai|mumbai|gurugram|gurgaon|noida|delhi|india)[^)]*\)\s*$",
+            "",
+            cleaned,
+            flags=re.I,
+        )
+        return re.sub(r"\s+", " ", cleaned).strip().lower()
+
+    freshness_order = {
+        FreshnessStatus.FRESH: 0,
+        FreshnessStatus.RECENT: 1,
+        FreshnessStatus.AGING: 2,
+        FreshnessStatus.STALE: 3,
+        FreshnessStatus.UNKNOWN: 4,
+    }
+
     loc_groups: dict[tuple[str, str], list[JobMatchResult]] = defaultdict(list)
     for res in eligible_results:
-        loc_groups[(res.company_id, res.title.strip().lower())].append(res)
+        norm_group = _normalize_group_title(res.title)
+        res.canonical_group_title = norm_group
+        loc_groups[(res.company_id, norm_group)].append(res)
 
     multi_loc_group_count = sum(1 for grp in loc_groups.values() if len(grp) > 1)
+    collapsed_results: list[JobMatchResult] = []
     for grp in loc_groups.values():
+        grp.sort(
+            key=lambda item: (
+                -item.score,
+                freshness_order.get(item.freshness_status, 4),
+                -item.matched_skill_count,
+                -_sort_published_at(item.published_at),
+            )
+        )
         if len(grp) > 1:
             all_locs = [g.location or g.country or g.remote_eligibility for g in grp]
+            url_map = {
+                (g.location or g.country or g.remote_eligibility): g.apply_url
+                for g in grp
+                if g.apply_url and (g.location or g.country or g.remote_eligibility)
+            }
             for g in grp:
                 own_loc = g.location or g.country or g.remote_eligibility
                 others = sorted({loc for loc in all_locs if loc and loc != own_loc})
                 g.location_variant_count = len(grp)
                 g.alternate_locations = others
+                g.alternate_apply_urls = url_map
+        collapsed_results.append(grp[0])
+
+    output_results = collapsed_results if collapse_variants else eligible_results
+    early_career_count = sum(1 for r in output_results if r.bucket == MatchBucket.ELIGIBLE_EARLY_CAREER)
+    likely_entry_count = sum(1 for r in output_results if r.bucket == MatchBucket.LIKELY_ENTRY_TITLE)
+    unknown_exp_count = sum(1 for r in output_results if r.bucket == MatchBucket.UNKNOWN_EXPERIENCE)
 
     freshness_summary: dict[str, int] = {}
     evergreen_count = 0
-    for res in eligible_results:
+    for res in output_results:
         freshness_summary[res.freshness_status.value] = (
             freshness_summary.get(res.freshness_status.value, 0) + 1
         )
         if res.is_evergreen:
             evergreen_count += 1
 
-    eligible_results.sort(
+    output_results.sort(
         key=lambda item: (
             -item.score,
             -item.matched_skill_count,
@@ -878,14 +968,15 @@ def match_jobs(
         )
     )
 
-    ranked = eligible_results[:limit] if limit is not None and limit >= 0 else eligible_results
+    ranked = output_results[:limit] if limit is not None and limit >= 0 else output_results
 
     return MatchingReport(
         profile_version=active_profile.profile_version,
         total_jobs_evaluated=total_evaluated,
         india_or_remote_jobs=india_or_remote,
-        eligible_count=len(eligible_results),
+        eligible_count=len(output_results),
         early_career_count=early_career_count,
+        likely_entry_count=likely_entry_count,
         unknown_experience_count=unknown_exp_count,
         excluded_count=excluded_count,
         evergreen_count=evergreen_count,
@@ -913,6 +1004,7 @@ def match_jobs_from_session(
     limit: int | None = None,
     as_of: datetime | None = None,
     freshness_policy: FreshnessPolicyConfig | None = None,
+    collapse_variants: bool = False,
 ) -> MatchingReport:
     """Load active jobs with company names from SQLAlchemy Session and rank them."""
     stmt = (
@@ -938,4 +1030,5 @@ def match_jobs_from_session(
         limit=limit,
         as_of=as_of,
         freshness_policy=freshness_policy,
+        collapse_variants=collapse_variants,
     )

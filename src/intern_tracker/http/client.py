@@ -144,6 +144,7 @@ class AsyncHttpClient:
             "User-Agent": self.settings.user_agent,
             "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
             "Accept-Language": "en-US,en;q=0.9",
+            "Accept-Encoding": "gzip, deflate",
         }
         self._client = httpx.AsyncClient(
             timeout=httpx.Timeout(self.settings.http_timeout_seconds),

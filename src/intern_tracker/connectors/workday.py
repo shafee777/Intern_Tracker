@@ -29,6 +29,16 @@ _OBVIOUS_US_CA_POSTAL_OR_NON_INDIA_RX = re.compile(
     r"(?:,\s*[A-Z]{2}\b|\b(?:united states|usa|spain|germany|france|united kingdom|uk|canada|mexico|japan|singapore|australia|brazil|netherlands|ireland|poland)\b|/Indianapolis-IN/)",
     re.I,
 )
+_WORKDAY_SKIP_DETAIL_TITLE_RX = re.compile(
+    r"(?<![a-z0-9])(?:"
+    r"director|vice\s+president|\bvp\b|\bsvp\b|\bevp\b|\bavp\b|chief\b|"
+    r"principal\b|distinguished|fellow|senior\s+manager|sr\.?\s+manager|"
+    r"staff\s+(?:software|engineer|scientist|data|sre|security|product)|"
+    r"account\s+executive|sales\s+executive|recruiter|payroll|"
+    r"medical\s+(?:intern|reviewer)|compliance\s+(?:officer|manager|director)"
+    r")(?![a-z0-9])",
+    re.I,
+)
 
 
 def _extract_workday_locations(
@@ -147,11 +157,13 @@ class WorkdayConnector(JobBoardConnector):
         max_pages: int = 10,
         max_jobs: int = 200,
         fetch_details: bool = True,
+        search_texts: tuple[str, ...] | None = None,
     ) -> None:
         self.page_size = min(page_size, 20)
         self.max_pages = max_pages
         self.max_jobs = max_jobs
         self.fetch_details = fetch_details
+        self.search_texts = search_texts
 
     async def fetch_jobs(
         self,
@@ -170,6 +182,17 @@ class WorkdayConnector(JobBoardConnector):
                 error_details=(
                     f"Missing verified Workday CXS (host/tenant/site) for '{target.company_name}' "
                     "(refusing to guess site ID)"
+                ),
+            )
+
+        if target.india_first and site.lower() == "lateral-us":
+            return build_non_fetch_result(
+                target,
+                connector_name=self.connector_name,
+                status=DiscoveryStatus.UNSUPPORTED,
+                error_details=(
+                    f"Workday site '{site}' for '{target.company_name}' is US-only "
+                    "(excluded when india_first=True to preserve Workday cluster rate-limit budget)"
                 ),
             )
 
@@ -192,145 +215,158 @@ class WorkdayConnector(JobBoardConnector):
 
         offset = 0
         total: int | None = None
-        search_text = "India" if target.india_first else ""
+        search_queries = (
+            list(self.search_texts)
+            if self.search_texts
+            else (["India"] if target.india_first else [""])
+        )
+        first_search_text = search_queries[0]
 
-        while pages_fetched < self.max_pages:
-            res = await client.post(
-                endpoint,
-                json={
-                    "appliedFacets": {},
-                    "limit": self.page_size,
-                    "offset": offset,
-                    "searchText": search_text,
-                },
-                headers=post_headers,
-            )
-            last_http_status = res.status_code
+        for search_text in search_queries:
+            offset = 0
+            total = None
+            while pages_fetched < self.max_pages:
+                res = await client.post(
+                    endpoint,
+                    json={
+                        "appliedFacets": {},
+                        "limit": self.page_size,
+                        "offset": offset,
+                        "searchText": search_text,
+                    },
+                    headers=post_headers,
+                )
+                last_http_status = res.status_code
 
-            parsed, err_status, err_msg = parse_json_api_response(res)
-            if res.status_code == 429 and err_status is not None:
-                err_status = DiscoveryStatus.BLOCKED
-                err_msg = f"Workday rate-limited (HTTP 429) on {endpoint}"
+                parsed, err_status, err_msg = parse_json_api_response(res)
+                if res.status_code == 429 and err_status is not None:
+                    err_status = DiscoveryStatus.BLOCKED
+                    err_msg = f"Workday rate-limited (HTTP 429) on {endpoint}"
 
-            if err_status is not None:
-                if pages_fetched == 0:
-                    return build_discovery_result(
-                        target,
-                        connector_name=self.connector_name,
-                        source_endpoint=endpoint,
-                        status=err_status,
-                        raw_jobs=[],
-                        started_at=started_at,
-                        duration_ms=int((time.monotonic() - t0) * 1000),
-                        pages_fetched=0,
-                        http_status=last_http_status,
-                        error_details=err_msg,
-                        source_coverage=SourceCoverage.NONE,
-                    )
-                partial_reason = f"Workday pagination interrupted at offset {offset}: {err_msg}"
-                break
-
-            if not isinstance(parsed, dict) or not isinstance(parsed.get("jobPostings"), list):
-                msg = f"Unexpected Workday JSON structure at offset {offset}: expected 'jobPostings' list"
-                if pages_fetched == 0:
-                    return build_discovery_result(
-                        target,
-                        connector_name=self.connector_name,
-                        source_endpoint=endpoint,
-                        status=DiscoveryStatus.FAILED,
-                        raw_jobs=[],
-                        started_at=started_at,
-                        duration_ms=int((time.monotonic() - t0) * 1000),
-                        pages_fetched=0,
-                        http_status=last_http_status,
-                        error_details=msg,
-                        source_coverage=SourceCoverage.NONE,
-                    )
-                partial_reason = msg
-                break
-
-            pages_fetched += 1
-            postings = parsed["jobPostings"]
-            if isinstance(parsed.get("total"), int):
-                total = parsed["total"]
-
-            if not postings:
-                break
-
-            for item in postings:
-                if not isinstance(item, dict):
-                    warnings.append("Skipped malformed non-object Workday posting")
-                    continue
-
-                ext_path = str(item.get("externalPath") or "").strip()
-                if ext_path and ext_path in seen_paths:
-                    continue
-                if ext_path:
-                    seen_paths.add(ext_path)
-
-                if len(accumulated) >= self.max_jobs:
-                    partial_reason = f"Stopped at configured max_jobs={self.max_jobs} cap (total={total})"
+                if err_status is not None:
+                    if pages_fetched == 0:
+                        return build_discovery_result(
+                            target,
+                            connector_name=self.connector_name,
+                            source_endpoint=endpoint,
+                            status=err_status,
+                            raw_jobs=[],
+                            started_at=started_at,
+                            duration_ms=int((time.monotonic() - t0) * 1000),
+                            pages_fetched=0,
+                            http_status=last_http_status,
+                            error_details=err_msg,
+                            source_coverage=SourceCoverage.NONE,
+                        )
+                    partial_reason = f"Workday pagination interrupted at offset {offset}: {err_msg}"
                     break
 
-                list_loc_text = str(item.get("locationsText") or "").strip()
-                if (
-                    target.india_first
-                    and list_loc_text
-                    and not _MULTI_OR_GENERIC_LOC_RX.search(list_loc_text)
-                    and not is_india_or_remote_india(locations=[list_loc_text])
-                    and _OBVIOUS_US_CA_POSTAL_OR_NON_INDIA_RX.search(f"{list_loc_text} {ext_path}")
-                ):
-                    continue
+                if not isinstance(parsed, dict) or not isinstance(parsed.get("jobPostings"), list):
+                    msg = f"Unexpected Workday JSON structure at offset {offset}: expected 'jobPostings' list"
+                    if pages_fetched == 0:
+                        return build_discovery_result(
+                            target,
+                            connector_name=self.connector_name,
+                            source_endpoint=endpoint,
+                            status=DiscoveryStatus.FAILED,
+                            raw_jobs=[],
+                            started_at=started_at,
+                            duration_ms=int((time.monotonic() - t0) * 1000),
+                            pages_fetched=0,
+                            http_status=last_http_status,
+                            error_details=msg,
+                            source_coverage=SourceCoverage.NONE,
+                        )
+                    partial_reason = msg
+                    break
 
-                detail_info: dict[str, Any] | None = None
-                if self.fetch_details and ext_path:
-                    detail_url = f"https://{host}/wday/cxs/{tenant}/{site}{ext_path}"
-                    dres = await client.get(detail_url, headers={"Accept": "application/json"})
-                    dparsed, derr_status, derr_msg = parse_json_api_response(dres)
-                    if dres.status_code == 429:
-                        partial_reason = f"Workday detail rate-limited (HTTP 429) on {detail_url}"
+                pages_fetched += 1
+                postings = parsed["jobPostings"]
+                if isinstance(parsed.get("total"), int):
+                    total = parsed["total"]
+
+                if not postings:
+                    break
+
+                for item in postings:
+                    if not isinstance(item, dict):
+                        warnings.append("Skipped malformed non-object Workday posting")
+                        continue
+
+                    ext_path = str(item.get("externalPath") or "").strip()
+                    if ext_path and ext_path in seen_paths:
+                        continue
+                    if ext_path:
+                        seen_paths.add(ext_path)
+
+                    if len(accumulated) >= self.max_jobs:
+                        partial_reason = f"Stopped at configured max_jobs={self.max_jobs} cap (total={total})"
                         break
-                    if derr_status is None and isinstance(dparsed, dict):
-                        maybe_info = dparsed.get("jobPostingInfo")
-                        if isinstance(maybe_info, dict):
-                            detail_info = maybe_info
-                    else:
-                        warnings.append(f"Workday detail failed for {ext_path}: {derr_msg}")
 
-                joined_loc, country_code, loc_list = _extract_workday_locations(item, detail_info)
-                if target.india_first and not is_india_or_remote_india(
-                    country_code=country_code,
-                    locations=loc_list,
-                    workplace_text=joined_loc,
-                ):
-                    continue
+                    list_loc_text = str(item.get("locationsText") or "").strip()
+                    if (
+                        target.india_first
+                        and list_loc_text
+                        and not _MULTI_OR_GENERIC_LOC_RX.search(list_loc_text)
+                        and not is_india_or_remote_india(locations=[list_loc_text])
+                    ):
+                        continue
 
-                accumulated.append(
-                    _map_workday_job(
-                        item,
-                        detail_info,
-                        host=host,
-                        tenant=tenant,
-                        site=site,
-                        target=target,
-                        source_endpoint=endpoint,
+                    list_title = str(item.get("title") or "").strip()
+                    skip_detail = bool(list_title and _WORKDAY_SKIP_DETAIL_TITLE_RX.search(list_title))
+                    detail_info: dict[str, Any] | None = None
+                    if self.fetch_details and ext_path and not skip_detail:
+                        detail_url = f"https://{host}/wday/cxs/{tenant}/{site}{ext_path}"
+                        dres = await client.get(detail_url, headers={"Accept": "application/json"})
+                        dparsed, derr_status, derr_msg = parse_json_api_response(dres)
+                        if dres.status_code == 429:
+                            partial_reason = f"Workday detail rate-limited (HTTP 429) on {detail_url}"
+                            break
+                        if derr_status is None and isinstance(dparsed, dict):
+                            maybe_info = dparsed.get("jobPostingInfo")
+                            if isinstance(maybe_info, dict):
+                                detail_info = maybe_info
+                        else:
+                            warnings.append(f"Workday detail failed for {ext_path}: {derr_msg}")
+
+                    joined_loc, country_code, loc_list = _extract_workday_locations(item, detail_info)
+                    if target.india_first and not is_india_or_remote_india(
+                        country_code=country_code,
+                        locations=loc_list,
+                        workplace_text=joined_loc,
+                    ):
+                        continue
+
+                    accumulated.append(
+                        _map_workday_job(
+                            item,
+                            detail_info,
+                            host=host,
+                            tenant=tenant,
+                            site=site,
+                            target=target,
+                            source_endpoint=endpoint,
+                        )
                     )
-                )
 
-            if partial_reason:
+                if partial_reason:
+                    break
+
+                offset += len(postings)
+                if total is not None and offset >= total:
+                    break
+                if len(postings) < self.page_size:
+                    break
+            else:
+                if total is None or offset < total:
+                    partial_reason = (
+                        f"Reached configured max_pages={self.max_pages} cap "
+                        f"(fetched offset={offset}, total={total})"
+                    )
+            if partial_reason or len(accumulated) >= self.max_jobs:
                 break
 
-            offset += len(postings)
-            if total is not None and offset >= total:
-                break
-            if len(postings) < self.page_size:
-                break
-        else:
-            if total is None or offset < total:
-                partial_reason = (
-                    f"Reached configured max_pages={self.max_pages} cap "
-                    f"(fetched offset={offset}, total={total})"
-                )
+        _ = first_search_text
 
         if partial_reason:
             warnings.append(partial_reason)

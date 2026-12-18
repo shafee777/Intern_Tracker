@@ -143,17 +143,51 @@ class JobDiscoveryRepository:
             .options(selectinload(Company.evidences))
         )
         if providers:
-            direct_providers = [p for p in providers if p != "Workable"]
-            clauses = []
-            if direct_providers:
-                clauses.append(Company.ats_provider.in_(direct_providers))
-            if "Workable" in providers:
+            direct_providers = list(providers)
+            clauses = [Company.ats_provider.in_(direct_providers)]
+            label_map = {
+                "Workable": "Workable",
+                "Eightfold": "Eightfold",
+                "Keka": "Keka",
+                "Kula": "Kula",
+                "Zoho Recruit": "Zoho Recruit",
+                "PyjamaHR": "PyjamaHR",
+                "Amazon": "In-house Amazon Jobs API",
+                "Google": "In-house Google Careers Portal",
+                "Apple": "In-house Apple Jobs Portal",
+                "Freshteam": "Freshteam",
+                "SAP SuccessFactors": "SAP SuccessFactors",
+                "MyNextHire": "MyNextHire",
+                "Radancy": "Radancy / TalentBrew",
+                "Avature": "Avature",
+                "UKG Pro": "UKG Pro (UltiPro)",
+                "Reczee": "Reczee",
+                "Trakstar Hire": "Trakstar Hire",
+                "JazzHR": "JazzHR",
+                "Kenexa BrassRing": "Kenexa BrassRing",
+            }
+            other_labels = [label_map[p] for p in providers if p in label_map]
+            if other_labels:
                 clauses.append(
                     (Company.ats_provider == "Other")
-                    & (CompanyEnrichment.detected_ats_label == "Workable")
+                    & (CompanyEnrichment.detected_ats_label.in_(other_labels))
                 )
-            if clauses:
-                stmt = stmt.where(or_(*clauses))
+            if "Phenom" in providers:
+                clauses.append(
+                    (Company.ats_provider == "Other")
+                    & (CompanyEnrichment.detected_ats_label.in_(["Phenom", "Phenom People"]))
+                )
+            if "D. E. Shaw" in providers:
+                clauses.append(
+                    (Company.ats_provider == "Other")
+                    & (Company.company_name == "D. E. Shaw")
+                )
+            if "Upstox" in providers:
+                clauses.append(
+                    (Company.ats_provider == "Other")
+                    & (Company.company_name == "Upstox")
+                )
+            stmt = stmt.where(or_(*clauses))
         if only_verified:
             stmt = stmt.where(CompanyEnrichment.enrichment_status.in_(VERIFIED_ENRICHMENT_STATUSES))
         stmt = stmt.order_by(Company.priority.asc(), Company.company_name.asc())

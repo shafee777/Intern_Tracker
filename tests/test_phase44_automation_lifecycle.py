@@ -12,6 +12,7 @@ import pytest
 from sqlalchemy import func, inspect, select, text
 
 from intern_tracker.config import get_candidate_profile
+from intern_tracker.connectors.schemas import DiscoveryStatus
 from intern_tracker.config.automation import (
     AutomationConfig,
     FreshnessPolicyConfig,
@@ -903,4 +904,93 @@ async def test_lifecycle_dry_run_never_persists_lifecycle_mutations(
 
         # Zero lifecycle event mutations persisted during lifecycle dry-run
         assert session.scalar(select(func.count()).select_from(JobLifecycleEvent)) == 0
+
+
+@pytest.mark.anyio
+async def test_workday_unsupported_target_not_mislabeled_blocked_during_cooldown(
+    session_factory, fast_settings
+) -> None:
+    _add_company(
+        session_factory,
+        name="A_RateLimited",
+        provider="Workday",
+        identifier="ratelimited",
+        careers_url="https://ratelimited.wd1.myworkdayjobs.com/SiteA",
+    )
+    _add_company(
+        session_factory,
+        name="B_MissingSite",
+        provider="Workday",
+        identifier="cadence",
+        careers_url="https://cadence.wd1.myworkdayjobs.com/",
+    )
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, text="rate limited")
+
+    cfg = _fast_automation_config(allow_auto_closure=False, dry_run=True)
+    scheduler = DiscoveryScheduler(
+        session_factory,
+        settings=fast_settings,
+        automation_config=cfg,
+        transport=httpx.MockTransport(handler),
+    )
+    rep = await scheduler.run_once(providers=["Workday"], force=True)
+    by_name = {r.company_name: r for r in rep.results}
+    assert by_name["A_RateLimited"].discovery_status == DiscoveryStatus.BLOCKED
+    assert by_name["B_MissingSite"].discovery_status == DiscoveryStatus.UNSUPPORTED
+
+
+@pytest.mark.anyio
+async def test_workday_per_shard_concurrency_isolates_wd1_cooldown_from_wd503(
+    session_factory, fast_settings
+) -> None:
+    _add_company(
+        session_factory,
+        name="Shard1_Co",
+        provider="Workday",
+        identifier="shardone",
+        careers_url="https://shardone.wd1.myworkdayjobs.com/External",
+    )
+    _add_company(
+        session_factory,
+        name="Shard503_Co",
+        provider="Workday",
+        identifier="uniphore",
+        careers_url="https://uniphore.wd503.myworkdayjobs.com/Uniphore",
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if ".wd1." in str(request.url):
+            return httpx.Response(429, text="wd1 throttled")
+        return httpx.Response(
+            200,
+            json={
+                "total": 1,
+                "jobPostings": [
+                    {
+                        "title": "Software Engineer Intern",
+                        "externalPath": "/job/Bengaluru/SWE-Intern_JR9",
+                        "locationsText": "India - Bengaluru",
+                        "postedOn": "Posted Today",
+                        "bulletFields": ["JR9"],
+                    }
+                ],
+            },
+        )
+
+    cfg = _fast_automation_config(allow_auto_closure=False, dry_run=True)
+    cfg.providers["Workday"].concurrency = 2
+    cfg.providers["Workday"].host_concurrency = 1
+    scheduler = DiscoveryScheduler(
+        session_factory,
+        settings=fast_settings,
+        automation_config=cfg,
+        transport=httpx.MockTransport(handler),
+    )
+    rep = await scheduler.run_once(providers=["Workday"], force=True)
+    by_name = {r.company_name: r for r in rep.results}
+    assert by_name["Shard1_Co"].discovery_status == DiscoveryStatus.BLOCKED
+    assert by_name["Shard503_Co"].discovery_status == DiscoveryStatus.SUCCESS
+    assert by_name["Shard503_Co"].new_count == 1
 

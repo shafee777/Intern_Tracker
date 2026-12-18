@@ -9,19 +9,40 @@ from urllib.parse import urlparse
 from sqlalchemy import inspect
 
 from intern_tracker.config import Settings
+from intern_tracker.connectors.amazon_jobs import AmazonJobsConnector
+from intern_tracker.connectors.apple_jobs import AppleJobsConnector
 from intern_tracker.connectors.ashby import AshbyConnector
+from intern_tracker.connectors.avature import AvatureConnector
 from intern_tracker.connectors.base import JobBoardConnector, build_non_fetch_result
+from intern_tracker.connectors.brassring import BrassRingConnector
+from intern_tracker.connectors.deshaw import DEShawConnector
+from intern_tracker.connectors.eightfold import EightfoldConnector
+from intern_tracker.connectors.freshteam import FreshteamConnector
+from intern_tracker.connectors.google_careers import GoogleCareersConnector
 from intern_tracker.connectors.greenhouse import GreenhouseConnector
+from intern_tracker.connectors.jazzhr import JazzHRConnector
+from intern_tracker.connectors.keka import KekaConnector
+from intern_tracker.connectors.kula import KulaConnector
 from intern_tracker.connectors.lever import LeverConnector
+from intern_tracker.connectors.mynexthire import MyNextHireConnector
 from intern_tracker.connectors.oracle_cloud import OracleCloudConnector
+from intern_tracker.connectors.phenom import PhenomConnector
+from intern_tracker.connectors.pyjamahr import PyjamaHRConnector
+from intern_tracker.connectors.radancy import RadancyConnector
+from intern_tracker.connectors.reczee import ReczeeConnector
+from intern_tracker.connectors.sapsf import SAPSuccessFactorsConnector
 from intern_tracker.connectors.schemas import (
     CompanyBoardTarget,
     ConnectorDiscoveryResult,
     DiscoveryStatus,
 )
 from intern_tracker.connectors.smartrecruiters import SmartRecruitersConnector
+from intern_tracker.connectors.trakstar import TrakstarConnector
+from intern_tracker.connectors.ukg_pro import UKGProConnector
+from intern_tracker.connectors.upstox_careers import UpstoxCareersConnector
 from intern_tracker.connectors.workable import WorkableConnector
 from intern_tracker.connectors.workday import WorkdayConnector
+from intern_tracker.connectors.zoho_recruit import ZohoRecruitConnector
 from intern_tracker.db.models import Company, CompanyEnrichment, EnrichmentFieldEvidence
 
 SUPPORTED_ATS_PROVIDERS = {
@@ -32,6 +53,27 @@ SUPPORTED_ATS_PROVIDERS = {
     "Oracle",
     "Workday",
     "Workable",
+    "Eightfold",
+    "Keka",
+    "Kula",
+    "Zoho Recruit",
+    "PyjamaHR",
+    "Amazon",
+    "Google",
+    "D. E. Shaw",
+    "Apple",
+    "Freshteam",
+    "Phenom",
+    "SAP SuccessFactors",
+    "MyNextHire",
+    "Radancy",
+    "Avature",
+    "UKG Pro",
+    "Reczee",
+    "Trakstar Hire",
+    "JazzHR",
+    "Kenexa BrassRing",
+    "Upstox",
 }
 VERIFIED_ENRICHMENT_STATUSES = {"VERIFIED", "PARTIALLY_VERIFIED"}
 
@@ -41,6 +83,74 @@ _WORKDAY_URL_RX = re.compile(
 )
 _ORACLE_SITE_URL_RX = re.compile(
     r"https?://([a-z0-9.-]+\.oraclecloud\.com)/hcmUI/CandidateExperience/(?:[a-z]{2}(?:-[a-z]{2})?/)?sites/([^/?#]+)",
+    re.IGNORECASE,
+)
+_ORACLE_VANITY_SITE_URL_RX = re.compile(
+    r"https?://([a-z0-9.-]+)/hcmUI/CandidateExperience/(?:[a-z]{2}(?:-[a-z]{2})?/)?sites/([^/?#]+)",
+    re.IGNORECASE,
+)
+_EIGHTFOLD_URL_RX = re.compile(
+    r"https?://([a-z0-9.-]+)/careers\?[^\s#]*\bdomain=([a-z0-9.-]+)",
+    re.IGNORECASE,
+)
+_KEKA_HOST_RX = re.compile(
+    r"https?://([a-z0-9.-]+\.keka\.com)\b",
+    re.IGNORECASE,
+)
+_KULA_URL_RX = re.compile(
+    r"https?://(careers\.kula\.ai)/([a-z0-9._-]+)",
+    re.IGNORECASE,
+)
+_ZOHO_RECRUIT_URL_RX = re.compile(
+    r"https?://([a-z0-9.-]+\.zohorecruit\.(?:in|com)|career\.qure\.ai|career\.quadeye\.com)/jobs(?:/([^/?#]+))?",
+    re.IGNORECASE,
+)
+_PYJAMAHR_URL_RX = re.compile(
+    r"https?://(jobs\.pyjamahr\.com)/([a-z0-9._-]+)",
+    re.IGNORECASE,
+)
+_FRESHTEAM_URL_RX = re.compile(
+    r"https?://([a-z0-9.-]+\.freshteam\.com)\b",
+    re.IGNORECASE,
+)
+_PHENOM_URL_RX = re.compile(
+    r"https?://(careers\.[a-z0-9.-]+)(/(?:[a-z]{2}/[a-z]{2}|global/[a-z]{2}))",
+    re.IGNORECASE,
+)
+_SAPSF_RMK_HOST_RX = re.compile(
+    r"https?://(jobs\.adidas-group\.com|jobs\.chargebee\.com)\b",
+    re.IGNORECASE,
+)
+_MYNEXTHIRE_URL_RX = re.compile(
+    r"https?://([a-z0-9.-]+\.mynexthire\.com)\b",
+    re.IGNORECASE,
+)
+_RADANCY_URL_RX = re.compile(
+    r"https?://(jobs\.intuit\.com|careers\.synopsys\.com)/search-jobs/(?:[^/]+/)*(\d+)/",
+    re.IGNORECASE,
+)
+_AVATURE_URL_RX = re.compile(
+    r"https?://(bloomberg\.avature\.net|jobs\.siemens\.com)(/(?:careers|en_US/externaljobs))",
+    re.IGNORECASE,
+)
+_UKG_PRO_URL_RX = re.compile(
+    r"https?://([a-z0-9.-]+\.ultipro\.com)/([^/]+)/JobBoard/([0-9a-f-]+)",
+    re.IGNORECASE,
+)
+_RECZEE_URL_RX = re.compile(
+    r"https?://(?:(jobs\.reczee\.com)/([a-z0-9._-]+)|(app\.reczee\.com)/talenthub/([a-z0-9._-]+))",
+    re.IGNORECASE,
+)
+_TRAKSTAR_URL_RX = re.compile(
+    r"https?://([a-z0-9.-]+\.hire\.trakstar\.com)\b",
+    re.IGNORECASE,
+)
+_JAZZHR_URL_RX = re.compile(
+    r"https?://([a-z0-9.-]+\.applytojob\.com)\b",
+    re.IGNORECASE,
+)
+_BRASSRING_URL_RX = re.compile(
+    r"https?://([a-z0-9.-]+)/TGnewUI/Search/Home/Home[^\"#\s]*[?&]partnerid=(\d+)[^\"#\s]*[?&]siteid=(\d+)",
     re.IGNORECASE,
 )
 
@@ -90,12 +200,132 @@ def _extract_oracle_coords(urls: Iterable[str], existing_id: str | None) -> tupl
     for raw in urls:
         if m := _ORACLE_SITE_URL_RX.search(raw):
             return m.group(1).lower(), m.group(2)
+    for raw in urls:
+        if m := _ORACLE_VANITY_SITE_URL_RX.search(raw):
+            return m.group(1).lower(), m.group(2)
     # Fallback: check if a stored careers_url is a bare *.oraclecloud.com host and existing_id is site
     for raw in urls:
         host = (urlparse(raw).netloc or "").lower()
         if host.endswith(".oraclecloud.com") and existing_id and "." not in existing_id:
             return host, existing_id
     return None, None
+
+
+def _extract_eightfold_coords(urls: Iterable[str]) -> tuple[str | None, str | None]:
+    for raw in urls:
+        if m := _EIGHTFOLD_URL_RX.search(raw):
+            return m.group(1).lower(), m.group(2).lower()
+    return None, None
+
+
+def _extract_keka_host(urls: Iterable[str]) -> str | None:
+    for raw in urls:
+        if m := _KEKA_HOST_RX.search(raw):
+            return m.group(1).lower()
+    return None
+
+
+def _extract_kula_coords(urls: Iterable[str]) -> tuple[str | None, str | None]:
+    for raw in urls:
+        if m := _KULA_URL_RX.search(raw):
+            return m.group(1).lower(), m.group(2)
+    return None, None
+
+
+def _extract_zoho_coords(urls: Iterable[str]) -> tuple[str | None, str | None]:
+    for raw in urls:
+        if m := _ZOHO_RECRUIT_URL_RX.search(raw):
+            host = m.group(1).lower()
+            pagename = (m.group(2) or "Careers").strip()
+            return host, pagename
+    return None, None
+
+
+def _extract_pyjamahr_coords(urls: Iterable[str]) -> tuple[str | None, str | None]:
+    for raw in urls:
+        if m := _PYJAMAHR_URL_RX.search(raw):
+            return m.group(1).lower(), m.group(2)
+    return None, None
+
+
+def _extract_freshteam_host(urls: Iterable[str]) -> str | None:
+    for raw in urls:
+        if m := _FRESHTEAM_URL_RX.search(raw):
+            return m.group(1).lower()
+    return None
+
+
+def _extract_phenom_coords(urls: Iterable[str]) -> tuple[str | None, str | None]:
+    for raw in urls:
+        if m := _PHENOM_URL_RX.search(raw):
+            return m.group(1).lower(), m.group(2)
+    return None, None
+
+
+def _extract_sapsf_rmk_host(urls: Iterable[str]) -> str | None:
+    for raw in urls:
+        if m := _SAPSF_RMK_HOST_RX.search(raw):
+            return m.group(1).lower()
+    return None
+
+
+def _extract_mynexthire_host(urls: Iterable[str]) -> str | None:
+    for raw in urls:
+        if m := _MYNEXTHIRE_URL_RX.search(raw):
+            return m.group(1).lower()
+    return None
+
+
+def _extract_radancy_coords(urls: Iterable[str]) -> tuple[str | None, str | None]:
+    for raw in urls:
+        if m := _RADANCY_URL_RX.search(raw):
+            return m.group(1).lower(), m.group(2)
+    return None, None
+
+
+def _extract_avature_coords(urls: Iterable[str]) -> tuple[str | None, str | None]:
+    for raw in urls:
+        if m := _AVATURE_URL_RX.search(raw):
+            return m.group(1).lower(), m.group(2)
+    return None, None
+
+
+def _extract_ukg_coords(urls: Iterable[str]) -> tuple[str | None, str | None, str | None]:
+    for raw in urls:
+        if m := _UKG_PRO_URL_RX.search(raw):
+            return m.group(1).lower(), m.group(2), m.group(3)
+    return None, None, None
+
+
+def _extract_reczee_coords(urls: Iterable[str]) -> tuple[str | None, str | None]:
+    for raw in urls:
+        if m := _RECZEE_URL_RX.search(raw):
+            if m.group(1) and m.group(2):
+                return m.group(1).lower(), m.group(2)
+            if m.group(3) and m.group(4):
+                return m.group(3).lower(), m.group(4)
+    return None, None
+
+
+def _extract_trakstar_host(urls: Iterable[str]) -> str | None:
+    for raw in urls:
+        if m := _TRAKSTAR_URL_RX.search(raw):
+            return m.group(1).lower()
+    return None
+
+
+def _extract_jazzhr_host(urls: Iterable[str]) -> str | None:
+    for raw in urls:
+        if m := _JAZZHR_URL_RX.search(raw):
+            return m.group(1).lower()
+    return None
+
+
+def _extract_brassring_coords(urls: Iterable[str]) -> tuple[str | None, str | None, str | None]:
+    for raw in urls:
+        if m := _BRASSRING_URL_RX.search(raw):
+            return m.group(1).lower(), m.group(2), m.group(3)
+    return None, None, None
 
 
 class ConnectorRegistry:
@@ -112,6 +342,27 @@ class ConnectorRegistry:
         oracle_connector: OracleCloudConnector | None = None,
         workday_connector: WorkdayConnector | None = None,
         workable_connector: WorkableConnector | None = None,
+        eightfold_connector: EightfoldConnector | None = None,
+        keka_connector: KekaConnector | None = None,
+        kula_connector: KulaConnector | None = None,
+        zoho_recruit_connector: ZohoRecruitConnector | None = None,
+        pyjamahr_connector: PyjamaHRConnector | None = None,
+        amazon_connector: AmazonJobsConnector | None = None,
+        google_connector: GoogleCareersConnector | None = None,
+        deshaw_connector: DEShawConnector | None = None,
+        apple_connector: AppleJobsConnector | None = None,
+        freshteam_connector: FreshteamConnector | None = None,
+        phenom_connector: PhenomConnector | None = None,
+        sapsf_connector: SAPSuccessFactorsConnector | None = None,
+        mynexthire_connector: MyNextHireConnector | None = None,
+        radancy_connector: RadancyConnector | None = None,
+        avature_connector: AvatureConnector | None = None,
+        ukg_pro_connector: UKGProConnector | None = None,
+        reczee_connector: ReczeeConnector | None = None,
+        trakstar_connector: TrakstarConnector | None = None,
+        jazzhr_connector: JazzHRConnector | None = None,
+        brassring_connector: BrassRingConnector | None = None,
+        upstox_connector: UpstoxCareersConnector | None = None,
     ) -> None:
         max_pages = settings.connector_max_pages if settings is not None else 10
         max_jobs = settings.connector_max_jobs_per_company if settings is not None else 250
@@ -125,6 +376,29 @@ class ConnectorRegistry:
             "Workday": workday_connector
             or WorkdayConnector(max_pages=max_pages, max_jobs=min(max_jobs, 200)),
             "Workable": workable_connector or WorkableConnector(max_pages=max_pages, max_jobs=max_jobs),
+            "Eightfold": eightfold_connector
+            or EightfoldConnector(max_pages=max(max_pages, 30), max_jobs=max_jobs),
+            "Keka": keka_connector or KekaConnector(max_jobs=max_jobs),
+            "Kula": kula_connector or KulaConnector(max_jobs=max_jobs),
+            "Zoho Recruit": zoho_recruit_connector or ZohoRecruitConnector(max_jobs=max_jobs),
+            "PyjamaHR": pyjamahr_connector or PyjamaHRConnector(max_pages=max_pages, max_jobs=max_jobs),
+            "Amazon": amazon_connector or AmazonJobsConnector(max_pages=25, max_jobs=2500),
+            "Google": google_connector or GoogleCareersConnector(max_pages=20, max_jobs=500),
+            "D. E. Shaw": deshaw_connector or DEShawConnector(max_jobs=max_jobs),
+            "Apple": apple_connector or AppleJobsConnector(max_pages=20, max_jobs=500),
+            "Freshteam": freshteam_connector or FreshteamConnector(max_jobs=max_jobs),
+            "Phenom": phenom_connector or PhenomConnector(max_pages=20, max_jobs=max_jobs),
+            "SAP SuccessFactors": sapsf_connector
+            or SAPSuccessFactorsConnector(max_pages=max_pages, max_jobs=150),
+            "MyNextHire": mynexthire_connector or MyNextHireConnector(max_jobs=max_jobs),
+            "Radancy": radancy_connector or RadancyConnector(max_pages=max(max_pages, 15), max_jobs=max_jobs),
+            "Avature": avature_connector or AvatureConnector(max_pages=max_pages, max_jobs=150),
+            "UKG Pro": ukg_pro_connector or UKGProConnector(max_pages=max_pages, max_jobs=max_jobs),
+            "Reczee": reczee_connector or ReczeeConnector(max_jobs=max_jobs),
+            "Trakstar Hire": trakstar_connector or TrakstarConnector(max_jobs=max_jobs),
+            "JazzHR": jazzhr_connector or JazzHRConnector(max_jobs=max_jobs),
+            "Kenexa BrassRing": brassring_connector or BrassRingConnector(max_pages=max(max_pages, 15), max_jobs=300),
+            "Upstox": upstox_connector or UpstoxCareersConnector(),
         }
 
     def get_connector(self, ats_provider: str | None) -> JobBoardConnector | None:
@@ -142,11 +416,38 @@ class ConnectorRegistry:
         """Resolve a Company record to a verified target & connector without fabricating identifiers."""
         raw_provider = (company.ats_provider or "").strip() or "Unknown"
         detected_label = (enrichment.detected_ats_label or "").strip() if enrichment is not None else ""
-        effective_provider = (
-            "Workable"
-            if raw_provider == "Other" and detected_label.lower() == "workable"
-            else raw_provider
-        )
+        label_provider_map = {
+            "workable": "Workable",
+            "eightfold": "Eightfold",
+            "keka": "Keka",
+            "kula": "Kula",
+            "zoho recruit": "Zoho Recruit",
+            "pyjamahr": "PyjamaHR",
+            "in-house amazon jobs api": "Amazon",
+            "in-house google careers portal": "Google",
+            "in-house apple jobs portal": "Apple",
+            "freshteam": "Freshteam",
+            "phenom": "Phenom",
+            "phenom people": "Phenom",
+            "sap successfactors": "SAP SuccessFactors",
+            "mynexthire": "MyNextHire",
+            "radancy / talentbrew": "Radancy",
+            "avature": "Avature",
+            "ukg pro (ultipro)": "UKG Pro",
+            "ukg pro": "UKG Pro",
+            "reczee": "Reczee",
+            "trakstar hire": "Trakstar Hire",
+            "jazzhr": "JazzHR",
+            "kenexa brassring": "Kenexa BrassRing",
+        }
+        if raw_provider == "Other" and detected_label.lower() in label_provider_map:
+            effective_provider = label_provider_map[detected_label.lower()]
+        elif raw_provider == "Other" and company.company_name == "D. E. Shaw":
+            effective_provider = "D. E. Shaw"
+        elif raw_provider == "Other" and company.company_name == "Upstox":
+            effective_provider = "Upstox"
+        else:
+            effective_provider = raw_provider
 
         board_id = (company.ats_identifier or "").strip() or None
         enr_status = enrichment.enrichment_status if enrichment is not None else "PENDING"
@@ -160,6 +461,66 @@ class ConnectorRegistry:
             board_id = resolved_tenant or board_id
         elif effective_provider == "Oracle":
             board_host, board_site = _extract_oracle_coords(candidate_urls, board_id)
+        elif effective_provider == "Eightfold":
+            board_host, board_site = _extract_eightfold_coords(candidate_urls)
+            board_id = board_id or board_site
+        elif effective_provider == "Keka":
+            board_host = _extract_keka_host(candidate_urls)
+            board_id = board_id or (board_host.split(".")[0] if board_host else None)
+        elif effective_provider == "Kula":
+            board_host, board_site = _extract_kula_coords(candidate_urls)
+            board_id = board_id or board_site
+        elif effective_provider == "Zoho Recruit":
+            board_host, board_site = _extract_zoho_coords(candidate_urls)
+            board_id = board_id or board_host
+        elif effective_provider == "PyjamaHR":
+            board_host, board_site = _extract_pyjamahr_coords(candidate_urls)
+            board_id = board_id or board_site
+        elif effective_provider == "Amazon":
+            board_host = "www.amazon.jobs"
+            board_id = board_id or "amazon"
+        elif effective_provider == "Google":
+            board_host = "www.google.com"
+            board_id = board_id or "google"
+        elif effective_provider == "D. E. Shaw":
+            board_host = "www.deshawindia.com"
+            board_id = board_id or "deshawindia"
+        elif effective_provider == "Apple":
+            board_host = "jobs.apple.com"
+            board_id = board_id or "apple"
+        elif effective_provider == "Freshteam":
+            board_host = _extract_freshteam_host(candidate_urls)
+            board_id = board_id or (board_host.split(".")[0] if board_host else None)
+        elif effective_provider == "Phenom":
+            board_host, board_site = _extract_phenom_coords(candidate_urls)
+        elif effective_provider == "SAP SuccessFactors":
+            board_host = _extract_sapsf_rmk_host(candidate_urls)
+        elif effective_provider == "MyNextHire":
+            board_host = _extract_mynexthire_host(candidate_urls)
+            board_id = board_id or (board_host.split(".")[0] if board_host else None)
+        elif effective_provider == "Radancy":
+            board_host, board_site = _extract_radancy_coords(candidate_urls)
+            board_id = board_id or board_site
+        elif effective_provider == "Avature":
+            board_host, board_site = _extract_avature_coords(candidate_urls)
+        elif effective_provider == "UKG Pro":
+            board_host, ukg_tenant, board_site = _extract_ukg_coords(candidate_urls)
+            board_id = board_id or ukg_tenant
+        elif effective_provider == "Reczee":
+            board_host, board_site = _extract_reczee_coords(candidate_urls)
+            board_id = board_id or board_site
+        elif effective_provider == "Trakstar Hire":
+            board_host = _extract_trakstar_host(candidate_urls)
+            board_id = board_id or (board_host.split(".")[0] if board_host else None)
+        elif effective_provider == "JazzHR":
+            board_host = _extract_jazzhr_host(candidate_urls)
+            board_id = board_id or (board_host.split(".")[0] if board_host else None)
+        elif effective_provider == "Kenexa BrassRing":
+            board_host, br_partner, board_site = _extract_brassring_coords(candidate_urls)
+            board_id = board_id or br_partner
+        elif effective_provider == "Upstox":
+            board_host = "upstox.com"
+            board_id = board_id or "upstox"
 
         source_scope = (
             f"{effective_provider.lower()}:{board_id}"
@@ -254,6 +615,96 @@ class ConnectorRegistry:
                     error_details=(
                         f"Oracle company '{company.company_name}' uses a vanity careers domain without "
                         "captured *.oraclecloud.com CandidateExperience host/site; refusing to guess endpoint."
+                    ),
+                ),
+            )
+
+        if effective_provider == "Eightfold" and (not board_host or not board_site):
+            return (
+                target,
+                connector,
+                build_non_fetch_result(
+                    target,
+                    connector_name=connector.connector_name,
+                    status=DiscoveryStatus.UNSUPPORTED,
+                    error_details=(
+                        f"Eightfold company '{company.company_name}' lacks verified host & domain coordinates "
+                        "in stored evidence; refusing to guess."
+                    ),
+                ),
+            )
+
+        if effective_provider == "Keka" and not board_host:
+            return (
+                target,
+                connector,
+                build_non_fetch_result(
+                    target,
+                    connector_name=connector.connector_name,
+                    status=DiscoveryStatus.UNSUPPORTED,
+                    error_details=(
+                        f"Keka company '{company.company_name}' lacks verified *.keka.com host "
+                        "in stored evidence; refusing to guess subdomain."
+                    ),
+                ),
+            )
+
+        if effective_provider in {"Kula", "Zoho Recruit", "PyjamaHR", "Phenom", "Radancy", "Avature"} and (not board_host or not board_site):
+            return (
+                target,
+                connector,
+                build_non_fetch_result(
+                    target,
+                    connector_name=connector.connector_name,
+                    status=DiscoveryStatus.UNSUPPORTED,
+                    error_details=(
+                        f"{effective_provider} company '{company.company_name}' lacks verified portal URL "
+                        "coordinates in stored evidence; refusing to guess."
+                    ),
+                ),
+            )
+
+        if effective_provider in {"UKG Pro", "Kenexa BrassRing"} and (not board_host or not board_site):
+            return (
+                target,
+                connector,
+                build_non_fetch_result(
+                    target,
+                    connector_name=connector.connector_name,
+                    status=DiscoveryStatus.UNSUPPORTED,
+                    error_details=(
+                        f"{effective_provider} company '{company.company_name}' lacks verified board URL "
+                        "coordinates in stored evidence; refusing to guess."
+                    ),
+                ),
+            )
+
+        if effective_provider == "Reczee" and not (board_site or board_id):
+            return (
+                target,
+                connector,
+                build_non_fetch_result(
+                    target,
+                    connector_name=connector.connector_name,
+                    status=DiscoveryStatus.UNSUPPORTED,
+                    error_details=(
+                        f"Reczee company '{company.company_name}' lacks verified company slug "
+                        "in stored evidence; refusing to guess."
+                    ),
+                ),
+            )
+
+        if effective_provider in {"Freshteam", "SAP SuccessFactors", "MyNextHire", "Trakstar Hire", "JazzHR"} and not board_host:
+            return (
+                target,
+                connector,
+                build_non_fetch_result(
+                    target,
+                    connector_name=connector.connector_name,
+                    status=DiscoveryStatus.UNSUPPORTED,
+                    error_details=(
+                        f"{effective_provider} company '{company.company_name}' lacks verified public portal host "
+                        "in stored evidence; refusing to guess or bypass."
                     ),
                 ),
             )

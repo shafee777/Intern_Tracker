@@ -53,6 +53,27 @@ ALL_TRACKED_PROVIDERS: tuple[str, ...] = (
     "Oracle",
     "Workday",
     "Workable",
+    "Eightfold",
+    "Keka",
+    "Kula",
+    "Zoho Recruit",
+    "PyjamaHR",
+    "Amazon",
+    "Google",
+    "D. E. Shaw",
+    "Apple",
+    "Freshteam",
+    "Phenom",
+    "SAP SuccessFactors",
+    "MyNextHire",
+    "Radancy",
+    "Avature",
+    "UKG Pro",
+    "Reczee",
+    "Trakstar Hire",
+    "JazzHR",
+    "Kenexa BrassRing",
+    "Upstox",
     "iCIMS",
 )
 
@@ -478,7 +499,7 @@ class DiscoveryScheduler:
             async def _run_one(
                 company: Company, enrichment: CompanyEnrichment | None
             ) -> CompanyDiscoverySummary:
-                target, _, _ = self.registry.resolve_company_target(
+                target, _, pre_failure = self.registry.resolve_company_target(
                     company, enrichment, require_verified=only_verified
                 )
                 host_key = (
@@ -496,7 +517,8 @@ class DiscoveryScheduler:
                     cooldown_deadline = host_cooldowns.get(host_key)
                     now_mono = asyncio.get_running_loop().time()
                     if (
-                        provider_name == "Workday"
+                        pre_failure is None
+                        and provider_name == "Workday"
                         and cooldown_deadline is not None
                         and now_mono < cooldown_deadline
                     ):
@@ -579,11 +601,13 @@ class DiscoveryScheduler:
                         )
                     return summary
 
-            if provider_name == "Workday":
-                # Execute Workday sequentially/clustered in deterministic order to avoid burst 429s
+            if provider_name == "Workday" and policy.concurrency <= 1:
+                # Single-worker fallback runs Workday strictly sequentially
                 for comp, enr in pairs:
                     results.append(await _run_one(comp, enr))
             else:
+                # Workday runs concurrently across distinct wdN shards while host_sems(host_concurrency=1)
+                # and host_locks keep each wdN cluster strictly serialized with inter-company delays.
                 tasks = [asyncio.create_task(_run_one(comp, enr)) for comp, enr in pairs]
                 results.extend(await asyncio.gather(*tasks))
 

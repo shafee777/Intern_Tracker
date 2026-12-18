@@ -749,3 +749,156 @@ def test_phase45_audit_matching_false_positive_regressions() -> None:
         assert "non_tech_title" in r.exclusion_reasons
         assert r.score == 0
 
+    # 4. Safe compliance guard, expanded non-tech tokens, and PhD-only title guard
+    non_tech_cases = [
+        ("Compliance Intern", "FINANCE"),
+        ("Medical Intern", "Other Technical Roles"),
+        ("Logistics Technician", "Other Technical Roles"),
+        ("AV Producer", "Other Technical Roles"),
+        ("Critical Environment Technician", "INFRASTRUCTURE"),
+        ("Sales Assistant", "Other Technical Roles"),
+        ("Communications Specialist", "Other Technical Roles"),
+        ("Product Trainer", "Other Technical Roles"),
+    ]
+    for title, rf in non_tech_cases:
+        j = _make_job(
+            company.company_id,
+            title=title,
+            description_text="Entry-level opportunity in Bengaluru.",
+            employment_type="INTERNSHIP",
+            experience_level="INTERNSHIP",
+            role_family=rf,
+        )
+        r = match_job(j, "Audit45Co", profile, include_unknown_exp=True)
+        assert r.eligible is False, f"{title} should be excluded"
+        assert "non_tech_title" in r.exclusion_reasons
+
+    # Bare compliance inside engineering title must stay eligible
+    sec_compliance_swe = _make_job(
+        company.company_id,
+        title="Security & Compliance Software Engineer",
+        description_text="Build automated cloud compliance tooling in Python and Go.",
+        employment_type="FULL_TIME",
+        experience_level="FRESHER",
+        role_family="SOFTWARE_ENGINEERING",
+    )
+    res_sec = match_job(sec_compliance_swe, "Audit45Co", profile, include_unknown_exp=True)
+    assert res_sec.eligible is True
+
+    # PhD-only titles excluded unless BS/MS/undergrad degree alternatives also listed
+    for phd_title in ("PhD Research Intern", "2027 Intern - Research PhD Intern", "Doctoral AI Resident"):
+        pj = _make_job(
+            company.company_id,
+            title=phd_title,
+            description_text="Research on foundation models.",
+            employment_type="INTERNSHIP",
+            experience_level="INTERNSHIP",
+            role_family="AI_ML",
+        )
+        pr = match_job(pj, "Audit45Co", profile, include_unknown_exp=True)
+        assert pr.eligible is False, f"{phd_title} should be excluded"
+        assert "phd_only_title" in pr.exclusion_reasons
+
+    open_degree_intern = _make_job(
+        company.company_id,
+        title="AI Research Intern (BS/MS/PhD)",
+        description_text="Work on ML systems in Bengaluru.",
+        employment_type="INTERNSHIP",
+        experience_level="INTERNSHIP",
+        role_family="AI_ML",
+    )
+    assert match_job(open_degree_intern, "Audit45Co", profile, include_unknown_exp=True).eligible is True
+
+
+def test_collapse_variants_merges_city_suffixed_titles_and_preserves_urls() -> None:
+    from datetime import timedelta
+
+    profile = get_candidate_profile()
+    company = _make_company(name="Amazon")
+    now = datetime(2026, 12, 18, tzinfo=timezone.utc)
+
+    j_blr = _make_job(
+        company.company_id,
+        title="Software Engineer Intern - Bengaluru",
+        description_text="Build Python and AWS services.",
+        employment_type="INTERNSHIP",
+        experience_level="INTERNSHIP",
+        location="Bengaluru, Karnataka, India",
+    )
+    j_blr.application_url = "https://www.amazon.jobs/en/jobs/1"
+    j_blr.published_at = now - timedelta(days=1)
+
+    j_hyd = _make_job(
+        company.company_id,
+        title="Software Engineer Intern (Hyderabad)",
+        description_text="Build Python and AWS services.",
+        employment_type="INTERNSHIP",
+        experience_level="INTERNSHIP",
+        location="Hyderabad, Telangana, India",
+    )
+    j_hyd.application_url = "https://www.amazon.jobs/en/jobs/2"
+    j_hyd.published_at = now - timedelta(days=10)
+
+    rep = match_jobs(
+        [(j_blr, "Amazon"), (j_hyd, "Amazon")],
+        profile,
+        as_of=now,
+        collapse_variants=True,
+    )
+    assert rep.eligible_count == 1
+    assert rep.multi_location_groups == 1
+    primary = rep.matches[0]
+    assert primary.location_variant_count == 2
+    assert "Bengaluru, Karnataka, India" in primary.alternate_apply_urls
+    assert "Hyderabad, Telangana, India" in primary.alternate_apply_urls
+    assert primary.apply_url == "https://www.amazon.jobs/en/jobs/1"
+
+
+def test_likely_entry_promotion_and_hidden_seniority_filters() -> None:
+    profile = get_candidate_profile()
+    company = _make_company(name="Cashfree Payments")
+
+    # Entry-level Level-1 / Associate titles promoted even when include_unknown_exp=False
+    for entry_title in (
+        "Software Development Engineer 1",
+        "SRE 1",
+        "Associate Software Engineer",
+        "Systems Engineer 1",
+    ):
+        j = _make_job(
+            company.company_id,
+            title=entry_title,
+            description_text="Build backend APIs in Python and SQL.",
+            employment_type="FULL_TIME",
+            experience_level="UNKNOWN",
+            role_family="SOFTWARE_ENGINEERING",
+        )
+        r = match_job(j, "Cashfree Payments", profile, include_unknown_exp=False)
+        assert r.eligible is True, f"{entry_title} should promote into LIKELY_ENTRY_TITLE"
+        assert r.bucket == MatchBucket.LIKELY_ENTRY_TITLE
+
+    # Hidden level codes & non-tech trust/safety / spelled-out 3+ YOE must be excluded even in Relaxed
+    excluded_cases = [
+        ("SDE2, Amazon", "Python distributed services.", "SOFTWARE_ENGINEERING"),
+        ("Software Development Engineer Infra - 3", "Distributed systems.", "SOFTWARE_ENGINEERING"),
+        ("SDET-2", "Automation testing.", "QUALITY_ENGINEERING_TESTING"),
+        ("SRE 2", "Cloud infra.", "DEVOPS_RELIABILITY"),
+        ("Engineer 2, Core", "Go services.", "SOFTWARE_ENGINEERING"),
+        ("PE- CPU Software & Hardware Co-Design", "Qualcomm silicon.", "EMBEDDED_SYSTEMS"),
+        ("Head - Operational Risk", "Risk operations.", "OTHER"),
+        ("Content Risk Analyst", "Trust and safety queue.", "OTHER"),
+        ("Product Management", "Product roadmap.", "PRODUCT_MANAGEMENT"),
+        ("Backend Engineer", "Requires a minimum of four years experience in Java.", "SOFTWARE_ENGINEERING"),
+    ]
+    for title, desc, rf in excluded_cases:
+        ej = _make_job(
+            company.company_id,
+            title=title,
+            description_text=desc,
+            employment_type="FULL_TIME",
+            experience_level="UNKNOWN",
+            role_family=rf,
+        )
+        er = match_job(ej, "Cashfree Payments", profile, include_unknown_exp=True)
+        assert er.eligible is False, f"{title} should be excluded in relaxed mode"
+
