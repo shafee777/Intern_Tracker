@@ -3,6 +3,7 @@
 from intern_tracker.connectors.amazon_jobs import DEFAULT_AMAZON_JOBS_ENDPOINT, AmazonJobsConnector
 from intern_tracker.connectors.apple_jobs import DEFAULT_APPLE_SEARCH_URL, AppleJobsConnector
 from intern_tracker.connectors.ashby import DEFAULT_ASHBY_API_BASE, AshbyConnector
+from intern_tracker.connectors.atlassian import DEFAULT_ATLASSIAN_ALL_JOBS_URL, AtlassianConnector
 from intern_tracker.connectors.avature import AvatureConnector
 from intern_tracker.connectors.brassring import BrassRingConnector
 from intern_tracker.connectors.base import (
@@ -16,6 +17,7 @@ from intern_tracker.connectors.base import (
 from intern_tracker.connectors.deshaw import DEFAULT_DESHAW_URL, DEShawConnector
 from intern_tracker.connectors.eightfold import EightfoldConnector
 from intern_tracker.connectors.freshteam import FreshteamConnector
+from intern_tracker.connectors.goldman import DEFAULT_GOLDMAN_GRAPHQL_URL, GoldmanSachsConnector
 from intern_tracker.connectors.google_careers import DEFAULT_GOOGLE_RESULTS_URL, GoogleCareersConnector
 from intern_tracker.connectors.greenhouse import DEFAULT_GREENHOUSE_API_BASE, GreenhouseConnector
 from intern_tracker.connectors.jazzhr import JazzHRConnector
@@ -25,6 +27,7 @@ from intern_tracker.connectors.jsonld_adapter import (
     extract_jobpostings,
     normalize_jsonld_job,
 )
+from intern_tracker.connectors.jsonld_connector import JsonLdCareersConnector
 from intern_tracker.connectors.keka import KekaConnector
 from intern_tracker.connectors.kula import KulaConnector
 from intern_tracker.connectors.lever import DEFAULT_LEVER_API_BASE, LeverConnector
@@ -65,6 +68,7 @@ __all__ = [
     "AppleJobsConnector",
     "AshbyConnector",
     "AsyncRobotsCache",
+    "AtlassianConnector",
     "AvatureConnector",
     "BrassRingConnector",
     "CompanyBoardTarget",
@@ -74,7 +78,9 @@ __all__ = [
     "DEFAULT_AMAZON_JOBS_ENDPOINT",
     "DEFAULT_APPLE_SEARCH_URL",
     "DEFAULT_ASHBY_API_BASE",
+    "DEFAULT_ATLASSIAN_ALL_JOBS_URL",
     "DEFAULT_DESHAW_URL",
+    "DEFAULT_GOLDMAN_GRAPHQL_URL",
     "DEFAULT_GOOGLE_RESULTS_URL",
     "DEFAULT_GREENHOUSE_API_BASE",
     "DEFAULT_LEVER_API_BASE",
@@ -86,10 +92,12 @@ __all__ = [
     "DiscoveryStatus",
     "EightfoldConnector",
     "FreshteamConnector",
+    "GoldmanSachsConnector",
     "GoogleCareersConnector",
     "GreenhouseConnector",
     "JazzHRConnector",
     "JobBoardConnector",
+    "JsonLdCareersConnector",
     "KekaConnector",
     "KulaConnector",
     "LeverConnector",

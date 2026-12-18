@@ -23,7 +23,6 @@ from intern_tracker.matching.schemas import (
     ScoreBreakdown,
 )
 from intern_tracker.normalization.employment_normalizer import normalize_experience_level
-from intern_tracker.services.lifecycle_service import classify_freshness_from_dates
 
 _PLACEHOLDER_TITLE_RE = re.compile(
     r"\b(?:"
@@ -514,6 +513,8 @@ def _compute_freshness(
     as_of: datetime,
     freshness_policy: FreshnessPolicyConfig | None = None,
 ) -> tuple[float | None, FreshnessStatus, str | None]:
+    from intern_tracker.services.lifecycle_service import classify_freshness_from_dates
+
     age_days, label, source = classify_freshness_from_dates(
         posted_at=getattr(job, "posted_at", None),
         published_at=job.published_at,

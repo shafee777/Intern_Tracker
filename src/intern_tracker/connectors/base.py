@@ -26,6 +26,27 @@ _INDIA_TOKEN_RX = re.compile(
     re.IGNORECASE,
 )
 _NON_INDIA_INDIANA_RX = re.compile(r"\b(?:indiana|indianapolis)\b", re.IGNORECASE)
+_EARLY_CAREER_DETAIL_RX = re.compile(
+    r"\b(?:intern|internship|graduate|new\s+grad|trainee|apprentice|fresher|campus|university|entry[- ]level|junior|sde[- ]?1|sde[- ]?i|associate\s+(?:software|engineer|developer|analyst|consultant))\b",
+    re.IGNORECASE,
+)
+_SENIOR_DETAIL_SKIP_RX = re.compile(
+    r"(?<![a-z0-9])(?:director|vice\s+president|\bvp\b|\bsvp\b|\bevp\b|\bavp\b|chief\b|"
+    r"principal\b|distinguished|fellow|sr\.?\s+manager|senior\s+manager|senior\s+director|"
+    r"staff\s+(?:software|engineer|scientist|data|sre|security|product|quality)|"
+    r"engineering\s+manager|product\s+manager|program\s+manager|project\s+manager)(?![a-z0-9])",
+    re.IGNORECASE,
+)
+
+
+def should_fetch_detail_for_title(title: str | None, remaining_budget: int) -> bool:
+    """Prioritize early-career detail fetches, skip senior-only titles, and enforce budget."""
+    text = (title or "").strip()
+    if text and _EARLY_CAREER_DETAIL_RX.search(text):
+        return True
+    if text and _SENIOR_DETAIL_SKIP_RX.search(text):
+        return False
+    return remaining_budget > 0
 
 
 def utcnow() -> datetime:

@@ -13,6 +13,7 @@ from intern_tracker.connectors.base import (
     is_india_or_remote_india,
     join_unique_locations,
     parse_json_api_response,
+    should_fetch_detail_for_title,
     utcnow,
 )
 from intern_tracker.connectors.schemas import (
@@ -131,10 +132,12 @@ class EightfoldConnector(JobBoardConnector):
         max_pages: int = 10,
         max_jobs: int = 100,
         fetch_details: bool = True,
+        detail_budget: int = 80,
     ) -> None:
         self.max_pages = max_pages
         self.max_jobs = max_jobs
         self.fetch_details = fetch_details
+        self.detail_budget = detail_budget
 
     async def fetch_jobs(
         self,
@@ -167,6 +170,7 @@ class EightfoldConnector(JobBoardConnector):
         total_count: int | None = None
         last_http_status: int | None = None
         partial_reason: str | None = None
+        detail_budget_left = self.detail_budget
         first_endpoint = f"{base_search}?domain={domain}&query=&location={location_param}&start=0"
 
         while pages_fetched < self.max_pages:
@@ -240,7 +244,9 @@ class EightfoldConnector(JobBoardConnector):
                     continue
 
                 detail_data: dict[str, Any] | None = None
-                if self.fetch_details and pos_id:
+                title_str = str(item.get("name") or "")
+                if self.fetch_details and pos_id and should_fetch_detail_for_title(title_str, detail_budget_left):
+                    detail_budget_left = max(0, detail_budget_left - 1)
                     detail_url = (
                         f"https://{host}/api/pcsx/position_details"
                         f"?domain={domain}&position_id={pos_id}&hl=en"

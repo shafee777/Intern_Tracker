@@ -52,6 +52,9 @@ _PROVIDER_ARG_MAP: dict[str, list[str]] = {
     "jazzhr": ["JazzHR"],
     "brassring": ["Kenexa BrassRing"],
     "upstox": ["Upstox"],
+    "goldman": ["Goldman Sachs"],
+    "atlassian": ["Atlassian"],
+    "jsonld": ["JSON-LD"],
     "icims": ["iCIMS"],
 }
 

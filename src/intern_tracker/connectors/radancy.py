@@ -71,10 +71,11 @@ def _parse_radancy_cards(fragment_html: str) -> list[dict[str, str]]:
         loc_el = (li.select_one("span.job-location, span.location, .job-location") if li else None)
         loc_text = loc_el.get_text(" ", strip=True) if loc_el else ""
         if not loc_text:
-            # Fallback to URL slug segment `/job/<city>/<title>/<org>/<id>`
+            # Fallback to URL slug segment `/job/<city>/...` or `/<lang>/job/<city>/...`
             parts = [p for p in href.strip("/").split("/") if p]
-            if len(parts) >= 2 and parts[0].lower() == "job":
-                loc_text = parts[1].replace("-", " ").title()
+            job_idx = next((i for i, p in enumerate(parts) if p.lower() == "job"), -1)
+            if job_idx >= 0 and len(parts) > job_idx + 1:
+                loc_text = parts[job_idx + 1].replace("-", " ").title()
         job_id = str(a.get("data-job-id") or (li.get("data-intuit-jobid") if li else None) or "").strip()
         if not job_id:
             parts = [p for p in href.strip("/").split("/") if p]
@@ -104,10 +105,12 @@ class RadancyConnector(JobBoardConnector):
         max_pages: int = 15,
         max_jobs: int = 250,
         fetch_details: bool = True,
+        detail_budget: int = 40,
     ) -> None:
         self.max_pages = max_pages
         self.max_jobs = max_jobs
         self.fetch_details = fetch_details
+        self.detail_budget = detail_budget
 
     async def fetch_jobs(
         self,
@@ -115,8 +118,8 @@ class RadancyConnector(JobBoardConnector):
         client: AsyncHttpClient,
     ) -> ConnectorDiscoveryResult:
         host = (target.board_host or "").strip()
-        org_id = (target.board_site or "").strip()
-        if not host or not org_id:
+        raw_site = (target.board_site or "").strip()
+        if not host or not raw_site:
             return build_non_fetch_result(
                 target,
                 connector_name=self.connector_name,
@@ -124,9 +127,26 @@ class RadancyConnector(JobBoardConnector):
                 error_details=f"Missing verified Radancy host/orgId for '{target.company_name}'",
             )
 
+        # Support either numeric OrganizationIds (`27595`) or custom path spec (`/en/search-jobs|5|Section 29 - Search Results`)
+        search_path = "/search-jobs/results"
+        org_id: str | None = raw_site
+        search_type: str | int = 1
+        module_name = "Search Results"
+        per_page = 15
+        strict_local_india = False
+        if "|" in raw_site:
+            parts = raw_site.split("|", 2)
+            base_prefix = parts[0].strip().rstrip("/") or "/search-jobs"
+            search_path = f"{base_prefix}/results"
+            search_type = int(parts[1]) if len(parts) > 1 and parts[1].strip().isdigit() else 5
+            module_name = parts[2].strip() if len(parts) > 2 and parts[2].strip() else "Section 29 - Search Results"
+            org_id = None
+            per_page = 100
+            strict_local_india = True
+
         started_at = utcnow()
         t0 = time.monotonic()
-        base_results = f"https://{host}/search-jobs/results"
+        base_results = f"https://{host}{search_path}"
 
         raw_jobs: list[DiscoveredRawJob] = []
         warnings: list[str] = []
@@ -136,26 +156,28 @@ class RadancyConnector(JobBoardConnector):
         last_status: int | None = None
         partial_reason: str | None = None
         first_endpoint = ""
+        detail_budget_left = self.detail_budget
 
         while pages_fetched < self.max_pages:
             params: dict[str, Any] = {
                 "ActiveFacetID": "0",
                 "CurrentPage": page_num,
-                "RecordsPerPage": 15,
+                "RecordsPerPage": per_page,
                 "Distance": 50,
                 "RadiusUnitType": 0,
                 "Keywords": "",
                 "ShowRadius": "False",
                 "IsPagination": "True" if page_num > 1 else "False",
-                "OrganizationIds": org_id,
-                "SearchResultsModuleName": "Search Results",
+                "SearchResultsModuleName": module_name,
                 "SearchFiltersModuleName": "Search Filters",
             }
+            if org_id is not None:
+                params["OrganizationIds"] = org_id
             if target.india_first:
                 params.update(
                     {
                         "Location": "India",
-                        "SearchType": 1,
+                        "SearchType": search_type,
                         "LocationType": 2,
                         "LocationPath": "1269750",
                         "Latitude": "22",
@@ -227,17 +249,25 @@ class RadancyConnector(JobBoardConnector):
                     break
 
                 loc_text = card["location"]
-                loc_formatted = (
-                    f"{loc_text}, India"
-                    if target.india_first and loc_text and "india" not in loc_text.lower()
-                    else loc_text
-                )
-                if target.india_first and loc_formatted and not is_india_or_remote_india(
-                    country_code="India" if loc_formatted.endswith("India") else None,
-                    locations=[loc_formatted],
-                    workplace_text=loc_formatted,
-                ):
-                    continue
+                if strict_local_india:
+                    if target.india_first and not is_india_or_remote_india(
+                        locations=[loc_text] if loc_text else [],
+                        workplace_text=loc_text,
+                    ):
+                        continue
+                    loc_formatted = loc_text
+                else:
+                    loc_formatted = (
+                        f"{loc_text}, India"
+                        if target.india_first and loc_text and "india" not in loc_text.lower()
+                        else loc_text
+                    )
+                    if target.india_first and loc_formatted and not is_india_or_remote_india(
+                        country_code="India" if loc_formatted.endswith("India") else None,
+                        locations=[loc_formatted],
+                        workplace_text=loc_formatted,
+                    ):
+                        continue
 
                 job_url = card["href"] if card["href"].startswith("http") else f"https://{host}{card['href']}"
                 desc: str | None = None
@@ -245,7 +275,8 @@ class RadancyConnector(JobBoardConnector):
                 emp_type: str | None = None
 
                 skip_detail = bool(card["title"] and _RADANCY_SKIP_DETAIL_TITLE_RX.search(card["title"]))
-                if self.fetch_details and not skip_detail:
+                if self.fetch_details and not skip_detail and detail_budget_left > 0:
+                    detail_budget_left -= 1
                     dres = await client.get(job_url, headers={"Accept": "text/html,application/xhtml+xml"})
                     if not dres.error and dres.status_code == 200:
                         posting = _extract_jobposting_ld(dres.text)
@@ -262,7 +293,7 @@ class RadancyConnector(JobBoardConnector):
                         company_id=target.company_id,
                         source_provider="Radancy",
                         connector_name="radancy_talentbrew",
-                        source_board_identifier=target.ats_identifier or org_id,
+                        source_board_identifier=target.ats_identifier or org_id or host,
                         source_scope=target.source_scope,
                         external_job_id=ext_id,
                         original_title=card["title"] or None,
@@ -284,7 +315,7 @@ class RadancyConnector(JobBoardConnector):
                     )
                 )
 
-            if partial_reason or new_on_page == 0 or len(cards) < 15:
+            if partial_reason or new_on_page == 0 or len(cards) < per_page:
                 break
             page_num += 1
 

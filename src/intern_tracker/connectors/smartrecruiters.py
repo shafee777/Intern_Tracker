@@ -12,6 +12,7 @@ from intern_tracker.connectors.base import (
     is_india_or_remote_india,
     join_unique_locations,
     parse_json_api_response,
+    should_fetch_detail_for_title,
     utcnow,
 )
 from intern_tracker.connectors.schemas import (
@@ -140,12 +141,14 @@ class SmartRecruitersConnector(JobBoardConnector):
         max_pages: int = 10,
         max_jobs: int = 250,
         fetch_details: bool = True,
+        detail_budget: int = 80,
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.page_size = min(page_size, 100)
         self.max_pages = max_pages
         self.max_jobs = max_jobs
         self.fetch_details = fetch_details
+        self.detail_budget = detail_budget
 
     def _build_list_url(self, company_id: str, offset: int, *, india_first: bool) -> str:
         url = f"{self.base_url}/{company_id}/postings?limit={self.page_size}&offset={offset}"
@@ -179,6 +182,7 @@ class SmartRecruitersConnector(JobBoardConnector):
 
         offset = 0
         total_found: int | None = None
+        detail_budget_left = self.detail_budget
 
         while pages_fetched < self.max_pages:
             list_url = self._build_list_url(company_slug, offset, india_first=target.india_first)
@@ -255,7 +259,9 @@ class SmartRecruitersConnector(JobBoardConnector):
                     break
 
                 detail_payload: dict[str, Any] | None = None
-                if self.fetch_details and pid:
+                title_str = str(item.get("name") or "")
+                if self.fetch_details and pid and should_fetch_detail_for_title(title_str, detail_budget_left):
+                    detail_budget_left = max(0, detail_budget_left - 1)
                     detail_url = f"{self.base_url}/{company_slug}/postings/{pid}"
                     dres = await client.get(detail_url, headers={"Accept": "application/json"})
                     dparsed, derr_status, derr_msg = parse_json_api_response(dres)

@@ -31,8 +31,8 @@ class Settings:
     enable_browser_fallback: bool
     browser_timeout_ms: int
     log_level: str
-    connector_max_pages: int = 10
-    connector_max_jobs_per_company: int = 250
+    connector_max_pages: int = 80
+    connector_max_jobs_per_company: int = 2000
 
     @property
     def is_postgres(self) -> bool:
@@ -66,6 +66,6 @@ def get_settings(database_url: str | None = None) -> Settings:
         in {"1", "true", "yes"},
         browser_timeout_ms=int(os.getenv("BROWSER_TIMEOUT_MS", "15000")),
         log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
-        connector_max_pages=int(os.getenv("CONNECTOR_MAX_PAGES", "10")),
-        connector_max_jobs_per_company=int(os.getenv("CONNECTOR_MAX_JOBS_PER_COMPANY", "250")),
+        connector_max_pages=int(os.getenv("CONNECTOR_MAX_PAGES", "80")),
+        connector_max_jobs_per_company=int(os.getenv("CONNECTOR_MAX_JOBS_PER_COMPANY", "2000")),
     )

@@ -7,16 +7,17 @@ Last verified against local Windows repository on `2026-12-18`.
 - **Git Branch:** `main` (HEAD `b0dc436f` + uncommitted Phase 45 fixes, report, and doc updates).
 - **Database Path:** `data/intern_tracker.db` (no `.env` present; defaults to local SQLite; `PRAGMA integrity_check = ok`, `0` FK violations).
 - **Company Registry:** `208` companies (`100% VERIFIED` in `company_enrichments`).
-- **Job Inventory:** `11,205` active `OPEN` jobs (`6,402` India / `REMOTE_INDIA`); `0` duplicate keys/IDs; `0` `job_lifecycle_events`.
-  - Breakdown by provider: `Greenhouse` `5,448`, `Amazon` `2,018`, `SmartRecruiters` `644`, `Eightfold` `636`, `Lever` `330`, `Oracle` `283`, `Radancy` `247`, `Google` `246`, `Phenom` `200`, `Apple` `196`, `Kula` `171`, `Ashby` `128`, `Workday` `118`, `Keka` `114`, `Zoho Recruit` `93`, `D. E. Shaw` `76`, `Workable` `63`, `Kenexa BrassRing` `46`, `MyNextHire` `37`, `UKG Pro` `28`, `Trakstar Hire` `25`, `SAP SuccessFactors` `21`, `Avature` `11`, `JazzHR` `8`, `Freshteam` `7`, `Upstox` `6`, `PyjamaHR` `3`, `Reczee` `2`.
-- **Company Coverage (`208` verified):** `102` `SUCCESS` (`49.0%`), `13` `EMPTY_SUCCESS` (`6.3%`), `5` `PARTIAL` (`2.4%`) -> **`120` (`57.7%`) clean/active**; `30` `BLOCKED` (`Workday` `wd1`/`wd5`/`wd3`/`wd103` `429`), `1` `FAILED` (`JPMorgan Chase` Oracle `302` Unplanned Outage), `57` `UNSUPPORTED` (incl. `23` probed gated targets across `Darwinbox`/`TurboHire`/`RippleHire`/`Rippling`/`Hasura`/`IBM`/`Confluent`/`Meta`/`Scaler`, `15` verified blocked/unstructured custom/CMS tail portals, `6` `iCIMS`, `7` `Workday` missing/`lateral-us`, `3` `SAP SuccessFactors` stateful, `1` `Oracle`, `1` `PyjamaHR`, `1` `Phenom`), **`0` `NEVER_ATTEMPTED`** (`100%` of registry classified or active).
+- **Job Inventory:** `15,313` active `OPEN` jobs (`10,506` India / `REMOTE_INDIA`); `0` duplicate keys/IDs; `0` `job_lifecycle_events`.
+  - Breakdown by provider: `Greenhouse` `5,448`, `Eightfold` `2,194`, `Amazon` `2,018`, `Phenom` `1,978`, `SmartRecruiters` `1,042`, `Radancy` `368`, `Lever` `330`, `Oracle` `283`, `Google` `246`, `Apple` `196`, `Workday` `192`, `Kula` `171`, `Goldman Sachs` `155`, `Ashby` `128`, `Keka` `114`, `Zoho Recruit` `93`, `D. E. Shaw` `76`, `Workable` `65`, `Kenexa BrassRing` `46`, `MyNextHire` `37`, `UKG Pro` `28`, `Trakstar Hire` `25`, `SAP SuccessFactors` `21`, `Atlassian` `16`, `Avature` `11`, `JazzHR` `8`, `Freshteam` `7`, `JSON-LD` `6`, `Upstox` `6`, `PyjamaHR` `3`, `Reczee` `2`.
+- **Company Coverage (`208` total):** `121` `SUCCESS` (`58.2%`), `13` `EMPTY_SUCCESS` (`6.3%`), `3` `PARTIAL` (`1.4%`) -> **`137` (`65.9%`) clean/active** (`+17` net companies from `120`, with `SUCCESS` rising `102 -> 121`); `21` `BLOCKED` (`Workday` `wd1`/`wd3`/`wd5`/`wd103` `HTTP 429` cooldown), `1` `FAILED` (`JPMorgan Chase` Oracle `302` Unplanned Outage), `49` `UNSUPPORTED` (`30` hard-gated Cloudflare/401/403/405/202/reCAPTCHA across `Darwinbox`, `TurboHire`, `iCIMS` [5], `RippleHire`, `IBM`/`Confluent`, `Meta`, `Hasura`, `Rippling`, `Scaler`, `BNP Paribas`, `Virtusa`; `14` custom portals without public structured APIs; `3` stateful `SAP SuccessFactors` portals; `1` `Bank of America` US-only/SAML; plus `Intel` Workday coordinates verified in DB awaiting `wd1` cooldown); `0` `NEVER_ATTEMPTED`.
 - **Freshness & Lifecycle (`2026-12-18`):**
-  - All `11,205` active jobs remain `lifecycle_state='OPEN'` (`lifecycle.dry_run=true`, `allow_auto_closure=false`).
+  - All `15,313` active jobs remain `lifecycle_state='OPEN'` (`lifecycle.dry_run=true`, `allow_auto_closure=false`).
   - Re-normalized `80` stale pre-soak rows cleanly (after DB backup; `75` truncated titles fixed, idempotent `0` diff on re-run).
-- **Matching Baseline (`scripts/match_jobs.py`):**
-  - Strict + Likely-Entry: `171` (`154` `ELIGIBLE_EARLY_CAREER` + `17` `LIKELY_ENTRY_TITLE`; `105` non-stale across `20` companies) / **`121` collapsed** (`77` non-stale: `22` `FRESH`, `35` `RECENT`, `20` `AGING`, `44` `STALE`).
-  - Relaxed (`--include-unknown-exp`): `865` (`530` non-stale across `47` companies) / **`603` collapsed** (`366` non-stale: `141` `FRESH`, `133` `RECENT`, `92` `AGING`, `237` `STALE`).
-- **Tests:** `135 passed` (`python -m pytest -q`, `0` failed, `0` deselections).
+- **Matching & Phase 5 Feed Baseline (`scripts/phase5_feed.py` / `scripts/match_jobs.py`):**
+  - Strict + Likely-Entry (collapsed): **`165`** (`144` `ELIGIBLE_EARLY_CAREER` + `21` `LIKELY_ENTRY_TITLE`), with **`107` visible non-stale** in Phase 5 feed (`FRESH=37`, `RECENT=44`, `AGING=26`, `STALE=58`).
+  - Relaxed (`--include-unknown-exp`, collapsed): **`1,504`**, with **`961` visible non-stale** in Phase 5 feed (`FRESH=323`, `RECENT=380`, `AGING=258`).
+  - Latest 24h Digest: `37` `STRONG` + `37` `GOOD` (`20` Internship/New-Grad, `54` Entry Full-Time).
+- **Tests:** Updated below (`142 passed` after final edit).
 
 ## 2. Historical Milestones Completed
 

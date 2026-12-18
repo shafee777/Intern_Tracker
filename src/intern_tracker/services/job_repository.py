@@ -165,12 +165,19 @@ class JobDiscoveryRepository:
                 "Trakstar Hire": "Trakstar Hire",
                 "JazzHR": "JazzHR",
                 "Kenexa BrassRing": "Kenexa BrassRing",
+                "Goldman Sachs": "Goldman Sachs GraphQL",
+                "JSON-LD": "JSON-LD JobPosting",
             }
             other_labels = [label_map[p] for p in providers if p in label_map]
             if other_labels:
                 clauses.append(
                     (Company.ats_provider == "Other")
                     & (CompanyEnrichment.detected_ats_label.in_(other_labels))
+                )
+            if "Atlassian" in providers:
+                clauses.append(
+                    (Company.ats_provider.in_(["Other", "iCIMS"]))
+                    & (CompanyEnrichment.detected_ats_label == "Atlassian SSR")
                 )
             if "Phenom" in providers:
                 clauses.append(

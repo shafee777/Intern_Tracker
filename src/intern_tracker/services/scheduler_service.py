@@ -75,6 +75,9 @@ ALL_TRACKED_PROVIDERS: tuple[str, ...] = (
     "JazzHR",
     "Kenexa BrassRing",
     "Upstox",
+    "Goldman Sachs",
+    "Atlassian",
+    "JSON-LD",
     "iCIMS",
 )
 

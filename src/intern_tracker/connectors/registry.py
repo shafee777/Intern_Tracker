@@ -12,15 +12,18 @@ from intern_tracker.config import Settings
 from intern_tracker.connectors.amazon_jobs import AmazonJobsConnector
 from intern_tracker.connectors.apple_jobs import AppleJobsConnector
 from intern_tracker.connectors.ashby import AshbyConnector
+from intern_tracker.connectors.atlassian import AtlassianConnector
 from intern_tracker.connectors.avature import AvatureConnector
 from intern_tracker.connectors.base import JobBoardConnector, build_non_fetch_result
 from intern_tracker.connectors.brassring import BrassRingConnector
 from intern_tracker.connectors.deshaw import DEShawConnector
 from intern_tracker.connectors.eightfold import EightfoldConnector
 from intern_tracker.connectors.freshteam import FreshteamConnector
+from intern_tracker.connectors.goldman import GoldmanSachsConnector
 from intern_tracker.connectors.google_careers import GoogleCareersConnector
 from intern_tracker.connectors.greenhouse import GreenhouseConnector
 from intern_tracker.connectors.jazzhr import JazzHRConnector
+from intern_tracker.connectors.jsonld_connector import JsonLdCareersConnector
 from intern_tracker.connectors.keka import KekaConnector
 from intern_tracker.connectors.kula import KulaConnector
 from intern_tracker.connectors.lever import LeverConnector
@@ -74,6 +77,9 @@ SUPPORTED_ATS_PROVIDERS = {
     "JazzHR",
     "Kenexa BrassRing",
     "Upstox",
+    "Goldman Sachs",
+    "Atlassian",
+    "JSON-LD",
 }
 VERIFIED_ENRICHMENT_STATUSES = {"VERIFIED", "PARTIALLY_VERIFIED"}
 
@@ -114,7 +120,7 @@ _FRESHTEAM_URL_RX = re.compile(
     re.IGNORECASE,
 )
 _PHENOM_URL_RX = re.compile(
-    r"https?://(careers\.[a-z0-9.-]+)(/(?:[a-z]{2}/[a-z]{2}|global/[a-z]{2}))",
+    r"https?://((?:careers|talent)\.[a-z0-9.-]+|www\.jobs-ups\.com)(/(?:[a-z]{2}/[a-z]{2}|global/[a-z]{2}|imea/[a-z]{2}))",
     re.IGNORECASE,
 )
 _SAPSF_RMK_HOST_RX = re.compile(
@@ -126,7 +132,8 @@ _MYNEXTHIRE_URL_RX = re.compile(
     re.IGNORECASE,
 )
 _RADANCY_URL_RX = re.compile(
-    r"https?://(jobs\.intuit\.com|careers\.synopsys\.com)/search-jobs/(?:[^/]+/)*(\d+)/",
+    r"https?://(jobs\.intuit\.com|careers\.synopsys\.com)/search-jobs/(?:[^/]+/)*(\d+)/"
+    r"|https?://(jobs\.paloaltonetworks\.com)(/en/search-jobs)",
     re.IGNORECASE,
 )
 _AVATURE_URL_RX = re.compile(
@@ -279,7 +286,10 @@ def _extract_mynexthire_host(urls: Iterable[str]) -> str | None:
 def _extract_radancy_coords(urls: Iterable[str]) -> tuple[str | None, str | None]:
     for raw in urls:
         if m := _RADANCY_URL_RX.search(raw):
-            return m.group(1).lower(), m.group(2)
+            if m.group(1) and m.group(2):
+                return m.group(1).lower(), m.group(2)
+            if m.group(3) and m.group(4):
+                return m.group(3).lower(), f"{m.group(4)}|5|Section 29 - Search Results"
     return None, None
 
 
@@ -363,9 +373,12 @@ class ConnectorRegistry:
         jazzhr_connector: JazzHRConnector | None = None,
         brassring_connector: BrassRingConnector | None = None,
         upstox_connector: UpstoxCareersConnector | None = None,
+        goldman_connector: GoldmanSachsConnector | None = None,
+        atlassian_connector: AtlassianConnector | None = None,
+        jsonld_connector: JsonLdCareersConnector | None = None,
     ) -> None:
-        max_pages = settings.connector_max_pages if settings is not None else 10
-        max_jobs = settings.connector_max_jobs_per_company if settings is not None else 250
+        max_pages = settings.connector_max_pages if settings is not None else 80
+        max_jobs = settings.connector_max_jobs_per_company if settings is not None else 2000
         self._connectors: dict[str, JobBoardConnector] = {
             "Greenhouse": greenhouse_connector or GreenhouseConnector(),
             "Lever": lever_connector or LeverConnector(),
@@ -387,7 +400,7 @@ class ConnectorRegistry:
             "D. E. Shaw": deshaw_connector or DEShawConnector(max_jobs=max_jobs),
             "Apple": apple_connector or AppleJobsConnector(max_pages=20, max_jobs=500),
             "Freshteam": freshteam_connector or FreshteamConnector(max_jobs=max_jobs),
-            "Phenom": phenom_connector or PhenomConnector(max_pages=20, max_jobs=max_jobs),
+            "Phenom": phenom_connector or PhenomConnector(max_pages=max(max_pages, 150), max_jobs=max_jobs),
             "SAP SuccessFactors": sapsf_connector
             or SAPSuccessFactorsConnector(max_pages=max_pages, max_jobs=150),
             "MyNextHire": mynexthire_connector or MyNextHireConnector(max_jobs=max_jobs),
@@ -399,6 +412,9 @@ class ConnectorRegistry:
             "JazzHR": jazzhr_connector or JazzHRConnector(max_jobs=max_jobs),
             "Kenexa BrassRing": brassring_connector or BrassRingConnector(max_pages=max(max_pages, 15), max_jobs=300),
             "Upstox": upstox_connector or UpstoxCareersConnector(),
+            "Goldman Sachs": goldman_connector or GoldmanSachsConnector(max_jobs=max_jobs),
+            "Atlassian": atlassian_connector or AtlassianConnector(max_jobs=max_jobs),
+            "JSON-LD": jsonld_connector or JsonLdCareersConnector(),
         }
 
     def get_connector(self, ats_provider: str | None) -> JobBoardConnector | None:
@@ -439,9 +455,14 @@ class ConnectorRegistry:
             "trakstar hire": "Trakstar Hire",
             "jazzhr": "JazzHR",
             "kenexa brassring": "Kenexa BrassRing",
+            "goldman sachs graphql": "Goldman Sachs",
+            "atlassian ssr": "Atlassian",
+            "json-ld jobposting": "JSON-LD",
         }
         if raw_provider == "Other" and detected_label.lower() in label_provider_map:
             effective_provider = label_provider_map[detected_label.lower()]
+        elif raw_provider == "iCIMS" and detected_label.lower() == "atlassian ssr":
+            effective_provider = "Atlassian"
         elif raw_provider == "Other" and company.company_name == "D. E. Shaw":
             effective_provider = "D. E. Shaw"
         elif raw_provider == "Other" and company.company_name == "Upstox":
@@ -521,6 +542,18 @@ class ConnectorRegistry:
         elif effective_provider == "Upstox":
             board_host = "upstox.com"
             board_id = board_id or "upstox"
+        elif effective_provider == "Goldman Sachs":
+            board_host = "api-higher.gs.com"
+            board_id = board_id or "goldman-sachs"
+        elif effective_provider == "Atlassian":
+            board_host = "www.atlassian.com"
+            board_id = board_id or "atlassian"
+        elif effective_provider == "JSON-LD":
+            parsed_host = (urlparse(company.careers_url or "").netloc or "").lower()
+            if not parsed_host and enrichment is not None and enrichment.discovered_careers_url:
+                parsed_host = (urlparse(enrichment.discovered_careers_url).netloc or "").lower()
+            board_host = parsed_host or None
+            board_id = board_id or board_host
 
         source_scope = (
             f"{effective_provider.lower()}:{board_id}"
