@@ -158,12 +158,16 @@ class WorkdayConnector(JobBoardConnector):
         max_jobs: int = 200,
         fetch_details: bool = True,
         search_texts: tuple[str, ...] | None = None,
+        detail_budget: int = 40,
+        known_paths: set[str] | frozenset[str] | None = None,
     ) -> None:
         self.page_size = min(page_size, 20)
         self.max_pages = max_pages
         self.max_jobs = max_jobs
         self.fetch_details = fetch_details
         self.search_texts = search_texts
+        self.detail_budget = max(0, detail_budget)
+        self.known_paths: frozenset[str] = frozenset(known_paths or ())
 
     async def fetch_jobs(
         self,
@@ -212,6 +216,10 @@ class WorkdayConnector(JobBoardConnector):
         last_http_status: int | None = None
         seen_paths: set[str] = set()
         partial_reason: str | None = None
+        details_ok = True
+        detail_budget_left = self.detail_budget
+        details_deferred = 0
+        detail_rate_limit_note: str | None = None
 
         offset = 0
         total: int | None = None
@@ -314,20 +322,30 @@ class WorkdayConnector(JobBoardConnector):
 
                     list_title = str(item.get("title") or "").strip()
                     skip_detail = bool(list_title and _WORKDAY_SKIP_DETAIL_TITLE_RX.search(list_title))
+                    already_known = bool(ext_path and ext_path in self.known_paths)
                     detail_info: dict[str, Any] | None = None
-                    if self.fetch_details and ext_path and not skip_detail:
-                        detail_url = f"https://{host}/wday/cxs/{tenant}/{site}{ext_path}"
-                        dres = await client.get(detail_url, headers={"Accept": "application/json"})
-                        dparsed, derr_status, derr_msg = parse_json_api_response(dres)
-                        if dres.status_code == 429:
-                            partial_reason = f"Workday detail rate-limited (HTTP 429) on {detail_url}"
-                            break
-                        if derr_status is None and isinstance(dparsed, dict):
-                            maybe_info = dparsed.get("jobPostingInfo")
-                            if isinstance(maybe_info, dict):
-                                detail_info = maybe_info
+                    if self.fetch_details and ext_path and not skip_detail and not already_known:
+                        if details_ok and detail_budget_left > 0:
+                            detail_url = f"https://{host}/wday/cxs/{tenant}/{site}{ext_path}"
+                            dres = await client.get(detail_url, headers={"Accept": "application/json"})
+                            dparsed, derr_status, derr_msg = parse_json_api_response(dres)
+                            if dres.status_code == 429 or derr_status == DiscoveryStatus.BLOCKED:
+                                details_ok = False
+                                details_deferred += 1
+                                detail_rate_limit_note = (
+                                    f"Workday detail rate-limited (HTTP {dres.status_code}); "
+                                    "kept listing-only rows"
+                                )
+                                warnings.append(detail_rate_limit_note)
+                            elif derr_status is None and isinstance(dparsed, dict):
+                                detail_budget_left -= 1
+                                maybe_info = dparsed.get("jobPostingInfo")
+                                if isinstance(maybe_info, dict):
+                                    detail_info = maybe_info
+                            else:
+                                warnings.append(f"Workday detail failed for {ext_path}: {derr_msg}")
                         else:
-                            warnings.append(f"Workday detail failed for {ext_path}: {derr_msg}")
+                            details_deferred += 1
 
                     joined_loc, country_code, loc_list = _extract_workday_locations(item, detail_info)
                     if target.india_first and not is_india_or_remote_india(
@@ -365,6 +383,14 @@ class WorkdayConnector(JobBoardConnector):
                     )
             if partial_reason or len(accumulated) >= self.max_jobs:
                 break
+
+        if details_deferred > 0:
+            warnings.append(
+                f"Deferred detail fetches for {details_deferred} listing(s) to respect Workday budget/rate limits"
+            )
+
+        if not partial_reason and detail_rate_limit_note:
+            partial_reason = detail_rate_limit_note
 
         _ = first_search_text
 

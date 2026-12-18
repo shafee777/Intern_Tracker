@@ -1,0 +1,80 @@
+[
+  {
+    "company": "Adobe",
+    "careers_url": "https://adobe.wd5.myworkdayjobs.com/external_experienced",
+    "status": "RESOLVED",
+    "ats": "workday",
+    "tenant": "adobe",
+    "wd": "wd5",
+    "site": "external_experienced"
+  },
+  {
+    "company": "NVIDIA",
+    "careers_url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+    "status": "RESOLVED",
+    "ats": "workday",
+    "tenant": "nvidia",
+    "wd": "wd5",
+    "site": "NVIDIAExternalCareerSite"
+  },
+  {
+    "company": "Intel",
+    "careers_url": "https://intel.wd1.myworkdayjobs.com/External",
+    "status": "RESOLVED",
+    "ats": "workday",
+    "tenant": "intel",
+    "wd": "wd1",
+    "site": "External"
+  },
+  {
+    "company": "Cadence",
+    "careers_url": "https://cadence.wd1.myworkdayjobs.com/External_Careers",
+    "status": "RESOLVED",
+    "ats": "workday",
+    "tenant": "cadence",
+    "wd": "wd1",
+    "site": "External_Careers"
+  },
+  {
+    "company": "Cohesity",
+    "careers_url": "",
+    "status": "NEEDS_COORDINATES",
+    "reason": "no careers_url in CSV; paste it from the official careers page"
+  },
+  {
+    "company": "Hitachi Vantara",
+    "careers_url": "",
+    "status": "NEEDS_COORDINATES",
+    "reason": "no careers_url in CSV; paste it from the official careers page"
+  },
+  {
+    "company": "HCL",
+    "careers_url": "",
+    "status": "NEEDS_COORDINATES",
+    "reason": "no careers_url in CSV; paste it from the official careers page"
+  },
+  {
+    "company": "Incedo",
+    "careers_url": "",
+    "status": "NEEDS_COORDINATES",
+    "reason": "no careers_url in CSV; paste it from the official careers page"
+  },
+  {
+    "company": "SMBC",
+    "careers_url": "",
+    "status": "NEEDS_COORDINATES",
+    "reason": "no careers_url in CSV; paste it from the official careers page"
+  },
+  {
+    "company": "Snapmint",
+    "careers_url": "",
+    "status": "NEEDS_COORDINATES",
+    "reason": "no careers_url in CSV; paste it from the official careers page"
+  },
+  {
+    "company": "Virtusa",
+    "careers_url": "",
+    "status": "NEEDS_COORDINATES",
+    "reason": "no careers_url in CSV; paste it from the official careers page"
+  }
+]

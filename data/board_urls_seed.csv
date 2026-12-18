@@ -1,0 +1,12 @@
+company,careers_url,note
+Adobe,https://adobe.wd5.myworkdayjobs.com/external_experienced,unverified - run with --probe after wd5 cooldown clears
+NVIDIA,https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite,unverified - run with --probe after wd5 cooldown clears
+Intel,https://intel.wd1.myworkdayjobs.com/External,unverified - run with --probe after wd1 cooldown clears
+Cadence,https://cadence.wd1.myworkdayjobs.com/External_Careers,unverified - run with --probe after wd1 cooldown clears
+Cohesity,,paste verified Workday/careers URL
+Hitachi Vantara,,paste verified Workday/careers URL
+HCL,,paste verified SAP SuccessFactors host/URL
+Incedo,,paste verified SAP SuccessFactors host/URL
+SMBC,,paste verified SAP SuccessFactors host/URL
+Snapmint,,paste verified PyjamaHR portal URL
+Virtusa,,paste verified Phenom portal URL

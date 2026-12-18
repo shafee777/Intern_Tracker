@@ -19,6 +19,12 @@ from intern_tracker.connectors.freshteam import FreshteamConnector
 from intern_tracker.connectors.google_careers import DEFAULT_GOOGLE_RESULTS_URL, GoogleCareersConnector
 from intern_tracker.connectors.greenhouse import DEFAULT_GREENHOUSE_API_BASE, GreenhouseConnector
 from intern_tracker.connectors.jazzhr import JazzHRConnector
+from intern_tracker.connectors.jsonld_adapter import (
+    AsyncRobotsCache,
+    crawl_jsonld_careers,
+    extract_jobpostings,
+    normalize_jsonld_job,
+)
 from intern_tracker.connectors.keka import KekaConnector
 from intern_tracker.connectors.kula import KulaConnector
 from intern_tracker.connectors.lever import DEFAULT_LEVER_API_BASE, LeverConnector
@@ -58,6 +64,7 @@ __all__ = [
     "AmazonJobsConnector",
     "AppleJobsConnector",
     "AshbyConnector",
+    "AsyncRobotsCache",
     "AvatureConnector",
     "BrassRingConnector",
     "CompanyBoardTarget",
@@ -105,7 +112,10 @@ __all__ = [
     "ZohoRecruitConnector",
     "build_discovery_result",
     "build_non_fetch_result",
+    "crawl_jsonld_careers",
+    "extract_jobpostings",
     "is_india_or_remote_india",
     "join_unique_locations",
+    "normalize_jsonld_job",
     "parse_json_api_response",
 ]

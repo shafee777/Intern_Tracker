@@ -8,13 +8,14 @@ import signal
 import uuid
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 import httpx
 from sqlalchemy import desc, func, select
 from sqlalchemy.orm import Session, sessionmaker
 
-from intern_tracker.config import Settings, get_settings
+from intern_tracker.config import DATA_DIR, Settings, get_settings
 from intern_tracker.config.automation import (
     AutomationConfig,
     ProviderScheduleConfig,
@@ -37,7 +38,7 @@ from intern_tracker.db.models import (
     ProviderSchedulerState,
     SchedulerControlState,
 )
-from intern_tracker.http import AsyncHttpClient, extract_rate_limit_host
+from intern_tracker.http import AsyncHttpClient, HostCircuitStore, extract_rate_limit_host
 from intern_tracker.logging_config import get_logger
 from intern_tracker.services.job_discovery_service import JobDiscoveryService
 from intern_tracker.services.job_repository import JobDiscoveryRepository
@@ -316,6 +317,7 @@ class DiscoveryScheduler:
         transport: httpx.AsyncBaseTransport | None = None,
         registry: ConnectorRegistry | None = None,
         owner_id: str | None = None,
+        host_state_path: Path | str | None = None,
     ) -> None:
         self.session_factory = session_factory
         self.settings = settings or get_settings()
@@ -331,6 +333,11 @@ class DiscoveryScheduler:
             automation_config=self.automation_config,
         )
         self.owner_id = owner_id or f"pid-{os.getpid()}-{uuid.uuid4().hex[:8]}"
+        self.host_state_path: Path | str | None = (
+            host_state_path
+            if host_state_path is not None
+            else (DATA_DIR / "host_state.json" if transport is None else None)
+        )
         self._stop_event = asyncio.Event()
         self._active_task: asyncio.Task[Any] | None = None
 
@@ -487,6 +494,11 @@ class DiscoveryScheduler:
         host_last_done: dict[str, float] = {}
 
         results: list[CompanyDiscoverySummary] = []
+        circuit_store = (
+            HostCircuitStore(self.host_state_path)
+            if self.host_state_path is not None
+            else None
+        )
 
         async with AsyncHttpClient(
             settings=self.settings,
@@ -494,6 +506,7 @@ class DiscoveryScheduler:
             domain_concurrency_override=policy.host_concurrency,
             domain_min_delay_override=policy.request_delay_seconds,
             max_retries_override=policy.max_retries,
+            host_circuit_store=circuit_store,
         ) as client:
 
             async def _run_one(
@@ -513,14 +526,21 @@ class DiscoveryScheduler:
                 )
 
                 async with sem, host_sems[host_key]:
-                    # Check if this Workday/provider cluster hit 429 cooldown earlier in this batch
+                    # Check if this Workday/provider cluster hit 429 cooldown earlier in this batch or on disk
                     cooldown_deadline = host_cooldowns.get(host_key)
+                    persisted_until = (
+                        circuit_store.check_cooldown(host_key)
+                        if circuit_store is not None
+                        else None
+                    )
                     now_mono = asyncio.get_running_loop().time()
                     if (
                         pre_failure is None
                         and provider_name == "Workday"
-                        and cooldown_deadline is not None
-                        and now_mono < cooldown_deadline
+                        and (
+                            (cooldown_deadline is not None and now_mono < cooldown_deadline)
+                            or persisted_until is not None
+                        )
                     ):
                         deferred = build_non_fetch_result(
                             target,
@@ -599,6 +619,8 @@ class DiscoveryScheduler:
                             asyncio.get_running_loop().time()
                             + min(float(policy.cooldown_minutes * 60), 300.0)
                         )
+                        if circuit_store is not None:
+                            circuit_store.open_circuit(host_key, float(policy.cooldown_minutes * 60))
                     return summary
 
             if provider_name == "Workday" and policy.concurrency <= 1:

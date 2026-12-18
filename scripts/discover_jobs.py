@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from intern_tracker.config import get_automation_config, get_settings
+from intern_tracker.connectors import ConnectorRegistry, WorkdayConnector
 from intern_tracker.db import create_db_engine, create_session_factory, init_database
 from intern_tracker.logging_config import configure_logging
 from intern_tracker.services import (
@@ -67,6 +68,11 @@ def _add_execution_flags(parser: argparse.ArgumentParser) -> None:
         "--persist",
         action="store_true",
         help="Opt-in flag to persist JobDiscoveryRun and Job records (disabled when --dry-run is set).",
+    )
+    parser.add_argument(
+        "--workday-fast",
+        action="store_true",
+        help="Use low-request listing-only Workday search ('intern', 'graduate') without per-job detail requests.",
     )
 
 
@@ -254,11 +260,26 @@ def main(argv: list[str] | None = None) -> int:
     engine = create_db_engine(settings.database_url)
     init_database(engine)
     SessionFactory = create_session_factory(engine)
+    registry: ConnectorRegistry | None = None
+    if getattr(args, "workday_fast", False):
+        fast_wd = WorkdayConnector(
+            max_pages=settings.connector_max_pages,
+            max_jobs=min(settings.connector_max_jobs_per_company, 200),
+            fetch_details=False,
+            search_texts=("intern", "graduate"),
+        )
+        registry = ConnectorRegistry(settings=settings, workday_connector=fast_wd)
     svc = JobDiscoveryService(
-        SessionFactory, settings=settings, automation_config=automation_cfg
+        SessionFactory,
+        settings=settings,
+        automation_config=automation_cfg,
+        registry=registry,
     )
     scheduler = DiscoveryScheduler(
-        SessionFactory, settings=settings, automation_config=automation_cfg
+        SessionFactory,
+        settings=settings,
+        automation_config=automation_cfg,
+        registry=registry,
     )
 
     if args.scheduler_status or args.command == "scheduler-status":

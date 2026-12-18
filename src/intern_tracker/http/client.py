@@ -22,6 +22,7 @@ from intern_tracker.http.diagnostics import (
     redact_sensitive_text,
     redact_sensitive_url,
 )
+from intern_tracker.http.host_guard import HostCircuitStore
 from intern_tracker.logging_config import get_logger
 
 logger = get_logger("http_client")
@@ -81,14 +82,26 @@ def _is_ssl_exception(exc: BaseException) -> bool:
     return False
 
 
-def detect_access_block(status_code: int | None, body: str) -> str | None:
+def detect_access_block(
+    status_code: int | None,
+    body: str,
+    *,
+    headers: Any | None = None,
+    final_url: str | None = None,
+) -> str | None:
     """Detect CAPTCHA, anti-bot challenge, or auth gate without attempting any bypass."""
+    if headers is not None and headers.get("cf-mitigated"):
+        return f"Cloudflare challenge gate (HTTP {status_code})"
+    if status_code == 202 and not (body or "").strip():
+        return "Empty HTTP 202 bot challenge detected"
     lower = body[:25000].lower()
     for marker in CAPTCHA_MARKERS:
         if marker in lower:
             return f"Anti-bot/CAPTCHA gate detected ({marker})"
     if status_code in {401, 403}:
         return f"Access restricted (HTTP {status_code})"
+    if final_url and re.search(r"(?:^|/)(?:login|signin|sso|auth)(?:[/?#]|$)", final_url, re.I):
+        return f"Redirected to auth/login gate ({final_url})"
     return None
 
 
@@ -103,10 +116,12 @@ class AsyncHttpClient:
         domain_concurrency_override: int | None = None,
         domain_min_delay_override: float | None = None,
         max_retries_override: int | None = None,
+        host_circuit_store: HostCircuitStore | None = None,
     ) -> None:
         self.settings = settings or get_settings()
         self._transport = transport
         self._client: httpx.AsyncClient | None = None
+        self._host_circuit = host_circuit_store
         self._domain_concurrency = (
             domain_concurrency_override
             if domain_concurrency_override is not None
@@ -161,6 +176,13 @@ class AsyncHttpClient:
 
     async def _throttle_domain(self, domain: str) -> None:
         min_delay = self._domain_min_delay
+        if self._host_circuit is not None:
+            wait_for = self._host_circuit.reserve_delay(
+                domain, min_interval_override=min_delay if min_delay > 0 else None
+            )
+            if wait_for > 0:
+                await asyncio.sleep(wait_for)
+            return
         if min_delay <= 0:
             return
         async with self._domain_locks[domain]:
@@ -205,7 +227,24 @@ class AsyncHttpClient:
         retry_count = 0
         rate_limited_count = 0
 
+        if self._host_circuit is not None:
+            open_until = self._host_circuit.check_cooldown(domain)
+            if open_until is not None:
+                when = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(open_until))
+                return FetchResult(
+                    url=url,
+                    final_url=url,
+                    status_code=429,
+                    ok=False,
+                    blocked_reason=f"Host family '{domain}' cooling down until {when}",
+                    error=f"Host family '{domain}' cooling down until {when}",
+                    elapsed_ms=0,
+                    retry_count=0,
+                    rate_limited_count=0,
+                )
+
         async with self._global_sem, self._domain_sems[domain]:
+            saw_429 = False
             for attempt in range(self._max_retries + 1):
                 await self._throttle_domain(domain)
                 self._metrics["requests"] += 1
@@ -230,7 +269,12 @@ class AsyncHttpClient:
                             }
                         )
 
-                    block = detect_access_block(resp.status_code, body)
+                    block = detect_access_block(
+                        resp.status_code,
+                        body,
+                        headers=resp.headers,
+                        final_url=final_url if resp.history else None,
+                    )
                     if block is not None:
                         self._metrics["http_403_captcha"] += 1
                         record_http_trace_event(
@@ -267,15 +311,48 @@ class AsyncHttpClient:
 
                     if resp.status_code in TRANSIENT_STATUS_CODES:
                         if resp.status_code == 429:
+                            saw_429 = True
                             rate_limited_count += 1
                             self._metrics["http_429"] += 1
+                            if self._host_circuit is not None:
+                                self._host_circuit.record_rate_limit_step(
+                                    domain,
+                                    min_interval_override=self._domain_min_delay
+                                    if self._domain_min_delay > 0
+                                    else None,
+                                )
                         last_error = f"Transient HTTP {resp.status_code}"
+                        raw_ra = resp.headers.get("retry-after")
+                        if (
+                            self._host_circuit is not None
+                            and resp.status_code in {429, 503}
+                            and raw_ra
+                        ):
+                            long_ra = self._parse_retry_after_seconds(raw_ra)
+                            if long_ra is not None and long_ra > self.settings.http_backoff_max_seconds:
+                                until = self._host_circuit.open_circuit(domain, long_ra)
+                                when = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(until))
+                                return FetchResult(
+                                    url=url,
+                                    final_url=final_url,
+                                    status_code=resp.status_code,
+                                    text=body,
+                                    content_type=ctype,
+                                    ok=False,
+                                    blocked_reason=f"Host family '{domain}' parked per Retry-After until {when}",
+                                    error=last_error,
+                                    elapsed_ms=int((time.monotonic() - start) * 1000),
+                                    retry_count=retry_count,
+                                    rate_limited_count=rate_limited_count,
+                                )
                         if attempt < self._max_retries:
                             retry_count += 1
                             self._metrics["retries"] += 1
-                            delay = self._compute_delay(attempt, resp.headers.get("retry-after"))
+                            delay = self._compute_delay(attempt, raw_ra)
                             await asyncio.sleep(delay)
                             continue
+                        if saw_429 and self._host_circuit is not None:
+                            self._host_circuit.record_exhausted_429(domain)
                         record_http_trace_event(
                             {
                                 "type": "http_error",
@@ -307,6 +384,13 @@ class AsyncHttpClient:
                                 "status_code": resp.status_code,
                                 "error": f"HTTP {resp.status_code}",
                             }
+                        )
+                    elif self._host_circuit is not None:
+                        self._host_circuit.record_success(
+                            domain,
+                            min_interval_override=self._domain_min_delay
+                            if self._domain_min_delay > 0
+                            else None,
                         )
 
                     return FetchResult(
@@ -357,21 +441,25 @@ class AsyncHttpClient:
             rate_limited_count=rate_limited_count,
         )
 
-    def _compute_delay(self, attempt: int, retry_after: str | None) -> float:
-        if retry_after:
-            raw = retry_after.strip()
+    def _parse_retry_after_seconds(self, retry_after: str | None) -> float | None:
+        if not retry_after:
+            return None
+        raw = retry_after.strip()
+        try:
+            return max(0.0, float(raw))
+        except ValueError:
             try:
-                sec = float(raw)
-                return max(0.0, min(sec, self.settings.http_backoff_max_seconds))
-            except ValueError:
-                try:
-                    target_dt = parsedate_to_datetime(raw)
-                    if target_dt.tzinfo is None:
-                        target_dt = target_dt.replace(tzinfo=timezone.utc)
-                    delta = (target_dt - datetime.now(timezone.utc)).total_seconds()
-                    return max(0.0, min(delta, self.settings.http_backoff_max_seconds))
-                except (TypeError, ValueError):
-                    pass
+                target_dt = parsedate_to_datetime(raw)
+                if target_dt.tzinfo is None:
+                    target_dt = target_dt.replace(tzinfo=timezone.utc)
+                return max(0.0, (target_dt - datetime.now(timezone.utc)).total_seconds())
+            except (TypeError, ValueError):
+                return None
+
+    def _compute_delay(self, attempt: int, retry_after: str | None) -> float:
+        ra_sec = self._parse_retry_after_seconds(retry_after)
+        if ra_sec is not None:
+            return min(ra_sec, self.settings.http_backoff_max_seconds)
         base = self.settings.http_backoff_base_seconds * (2**attempt)
         jitter = random.uniform(0.0, 0.35 * base)
         return min(base + jitter, self.settings.http_backoff_max_seconds)

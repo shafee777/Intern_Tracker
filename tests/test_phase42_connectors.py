@@ -381,7 +381,7 @@ async def test_workday_cxs_post_timeout_rate_limit_and_partial(
                 },
             )
         if "/wday/cxs/fractal/Careers/job/Mumbai/DS_R2" in url:
-            # Second detail hits 429 after retries -> PARTIAL (preserves R1!)
+            # Second detail hits 429 -> PARTIAL (preserves R1 with detail + R2 listing-only!)
             return httpx.Response(429, headers={"Retry-After": "0"})
         return httpx.Response(404)
 
@@ -394,7 +394,7 @@ async def test_workday_cxs_post_timeout_rate_limit_and_partial(
     assert batch.companies_targeted == 2
     assert batch.companies_partial == 1
     assert batch.companies_unsupported == 1
-    assert batch.total_new == 1
+    assert batch.total_new == 2
 
     # Verify timeout handling gracefully yields FAILED rather than raising
     def timeout_handler(request: httpx.Request) -> httpx.Response:
