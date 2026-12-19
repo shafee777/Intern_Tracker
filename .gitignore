@@ -14,6 +14,12 @@ build/
 venv/
 .env
 
-# Transient Logs & Backups
+# Transient Logs, Databases & Backups
 *.log
 data/backups/
+data/intern_tracker.db
+data/*.db
+*.db-wal
+*.db-shm
+data/intern_tracker.db
+*.db-wal / *.db-shm

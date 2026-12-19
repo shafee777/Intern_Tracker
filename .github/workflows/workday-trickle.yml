@@ -31,51 +31,62 @@ jobs:
       - name: Install project dependencies
         run: pip install -e .
 
-      - name: Pick company and run --workday-sitemap dry-run
+      - name: Probe one Workday target via siteMap.xml + JSON-LD
         env:
           INPUT_COMPANY: ${{ github.event.inputs.company }}
         run: |
           python - <<'PY'
-          import datetime, json, os, subprocess, sys
+          import asyncio, datetime, json, os
+          from pathlib import Path
+          from uuid import UUID
 
-          COMPANIES = [
-              # wd1
-              "Intel", "Broadcom", "Cadence", "EZE Soft", "Fidelity Investments",
-              "Fractal Analytics", "Hitachi", "Hitachi Vantara", "Sprinklr", "Wells Fargo",
-              # wd3
-              "BP", "Barclays", "Philips", "Samsung R&D",
-              # wd5
-              "Aptiv", "Blue Yonder", "Caterpillar", "Cohesity", "CrowdStrike",
-              "Redhat", "Target in India", "ThoughtSpot", "Visa", "Workday",
-              # wd103 / wd503
-              "Accenture", "Uniphore",
-          ]
+          from intern_tracker.config.settings import get_settings
+          from intern_tracker.connectors.schemas import CompanyBoardTarget
+          from intern_tracker.connectors.workday import WorkdayConnector
+          from intern_tracker.http import AsyncHttpClient
 
-          company = os.environ.get("INPUT_COMPANY", "").strip()
-          if not company:
+          targets = json.loads(Path("data/workday_targets.json").read_text(encoding="utf-8"))
+          req_name = os.environ.get("INPUT_COMPANY", "").strip()
+          if req_name:
+              matches = [t for t in targets if t["company_name"].lower() == req_name.lower()]
+              if not matches:
+                  raise SystemExit(f"Company '{req_name}' not found in data/workday_targets.json")
+              entry = matches[0]
+          else:
               now = datetime.datetime.now(datetime.timezone.utc)
-              idx = (now.timetuple().tm_yday * 24 + now.hour) % len(COMPANIES)
-              company = COMPANIES[idx]
+              idx = (now.timetuple().tm_yday * 24 + now.hour) % len(targets)
+              entry = targets[idx]
 
-          print(f"Probing Workday company: {company}")
-          p = subprocess.run(
-              [sys.executable, "scripts/discover_jobs.py", "discover-company",
-               "--company", company, "--workday-sitemap", "--dry-run"],
-              capture_output=True, text=True
+          target = CompanyBoardTarget(
+              company_id=UUID(entry["company_id"]),
+              company_name=entry["company_name"],
+              ats_provider=entry["ats_provider"],
+              ats_identifier=entry["ats_identifier"],
+              source_scope=entry["source_scope"],
+              enrichment_status=entry["enrichment_status"],
+              careers_url=entry["careers_url"],
+              board_host=entry["board_host"],
+              board_site=entry["board_site"],
+              india_first=True,
           )
-          with open("workday_result.json", "w", encoding="utf-8") as f:
-              f.write(p.stdout)
-          try:
-              d = json.loads(p.stdout)
-              summary = (
-                  f"company={d.get('company_name')} "
-                  f"status={d.get('discovery_status')} "
-                  f"raw={d.get('raw_count')} "
-                  f"http={d.get('http_status')} "
-                  f"err={d.get('error_details')}"
-              )
-          except Exception:
-              summary = f"rc={p.returncode} stderr={p.stderr[-300:]}"
+
+          async def run_probe():
+              settings = get_settings()
+              async with AsyncHttpClient(settings=settings) as client:
+                  return await WorkdayConnector(use_sitemap=True, fetch_details=True).fetch_jobs(target, client)
+
+          res = asyncio.run(run_probe())
+          payload = res.model_dump(mode="json")
+          Path("workday_result.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+          summary = (
+              f"company={res.company_name} "
+              f"host={target.board_host} "
+              f"status={res.discovery_status.value} "
+              f"raw={res.fetched_count} "
+              f"http={res.http_status} "
+              f"err={res.error_details}"
+          )
           print(summary)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as s:
               s.write(f"### Workday Trickle Result\n- `{summary}`\n")
