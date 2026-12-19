@@ -77,6 +77,16 @@ def _add_execution_flags(parser: argparse.ArgumentParser) -> None:
         action="store_true",
         help="Use low-request listing-only Workday search ('intern', 'graduate') without per-job detail requests.",
     )
+    parser.add_argument(
+        "--workday-sitemap",
+        action="store_true",
+        help="Use single-request Workday siteMap.xml + India-filtered JSON-LD JobPosting detail mode.",
+    )
+    parser.add_argument(
+        "--workday-incremental",
+        action="store_true",
+        help="Stop Workday pagination early when an entire page matches already stored external paths.",
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -264,14 +274,25 @@ def main(argv: list[str] | None = None) -> int:
     init_database(engine)
     SessionFactory = create_session_factory(engine)
     registry: ConnectorRegistry | None = None
-    if getattr(args, "workday_fast", False):
-        fast_wd = WorkdayConnector(
+    if getattr(args, "workday_fast", False) or getattr(args, "workday_sitemap", False) or getattr(args, "workday_incremental", False):
+        known_wd_paths: set[str] = set()
+        if getattr(args, "workday_incremental", False) or getattr(args, "workday_sitemap", False):
+            from sqlalchemy import select
+            from intern_tracker.db.models import Job
+            with SessionFactory() as _s:
+                for (meta,) in _s.execute(select(Job.extraction_metadata).where(Job.source_provider == "Workday")).all():
+                    if isinstance(meta, dict) and isinstance(meta.get("external_path"), str):
+                        known_wd_paths.add(meta["external_path"])
+        custom_wd = WorkdayConnector(
             max_pages=settings.connector_max_pages,
             max_jobs=min(settings.connector_max_jobs_per_company, 200),
-            fetch_details=False,
-            search_texts=("intern", "graduate"),
+            fetch_details=not getattr(args, "workday_fast", False),
+            search_texts=("intern", "graduate") if getattr(args, "workday_fast", False) else None,
+            known_paths=known_wd_paths,
+            incremental=getattr(args, "workday_incremental", False),
+            use_sitemap=getattr(args, "workday_sitemap", False),
         )
-        registry = ConnectorRegistry(settings=settings, workday_connector=fast_wd)
+        registry = ConnectorRegistry(settings=settings, workday_connector=custom_wd)
     svc = JobDiscoveryService(
         SessionFactory,
         settings=settings,

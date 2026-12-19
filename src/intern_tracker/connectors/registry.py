@@ -120,7 +120,7 @@ _FRESHTEAM_URL_RX = re.compile(
     re.IGNORECASE,
 )
 _PHENOM_URL_RX = re.compile(
-    r"https?://((?:careers|talent)\.[a-z0-9.-]+|www\.jobs-ups\.com)(/(?:[a-z]{2}/[a-z]{2}|global/[a-z]{2}|imea/[a-z]{2}))",
+    r"https?://((?:careers|talent)\.[a-z0-9.-]+|www\.jobs-ups\.com|www\.virtusa\.com)((?:/careers/job-search)?/(?:[a-z]{2}/[a-z]{2}|global/[a-z]{2}|imea/[a-z]{2}))",
     re.IGNORECASE,
 )
 _SAPSF_RMK_HOST_RX = re.compile(
@@ -289,7 +289,7 @@ def _extract_radancy_coords(urls: Iterable[str]) -> tuple[str | None, str | None
             if m.group(1) and m.group(2):
                 return m.group(1).lower(), m.group(2)
             if m.group(3) and m.group(4):
-                return m.group(3).lower(), f"{m.group(4)}|5|Section 29 - Search Results"
+                return m.group(3).lower(), f"{m.group(4)}|1|Section 29 - Search Results"
     return None, None
 
 

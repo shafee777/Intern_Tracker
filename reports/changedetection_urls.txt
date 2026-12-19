@@ -1,0 +1,16 @@
+# Public non-gated careers pages for changedetection.io / Visualping import
+# (Verified HTTP 200 without Cloudflare/401/403/405/CAPTCHA on 2026-12-19)
+https://agnikul.in/careers/
+https://www.atomicwork.com/company/careers
+https://facilio.com/careers/
+https://hyperswitch.io/careers
+https://careers.indiamart.com/
+https://careers.jio.com/
+https://juspay.io/careers
+https://careers.kissflow.com/
+https://careers.kissflow.com/sitemap.xml
+https://www.getmaxim.ai/careers
+https://niramai.com/careers/
+https://predigle.com/company/careers/job-search
+https://superops.com/careers
+https://www.wysa.com/careers

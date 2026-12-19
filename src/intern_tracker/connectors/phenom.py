@@ -350,7 +350,9 @@ class PhenomConnector(JobBoardConnector):
         started_at,
         t0: float,
     ) -> ConnectorDiscoveryResult | None:
-        endpoint = f"https://{host}/widgets"
+        base_path_match = re.match(r"^(.*?)/(?:[a-z]{2}/[a-z]{2}|global/[a-z]{2}|imea/[a-z]{2})$", prefix, re.I)
+        widget_base = (base_path_match.group(1).rstrip("/") if base_path_match else "")
+        endpoint = f"https://{host}{widget_base}/widgets"
         lang, country = _prefix_to_lang_country(prefix)
         raw_jobs: list[DiscoveredRawJob] = []
         warnings: list[str] = []

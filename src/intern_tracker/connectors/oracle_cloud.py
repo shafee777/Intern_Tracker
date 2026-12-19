@@ -121,12 +121,23 @@ class OracleCloudConnector(JobBoardConnector):
         self.max_pages = max_pages
         self.max_jobs = max_jobs
 
-    def _build_url(self, host: str, site: str, offset: int, *, india_first: bool) -> str:
-        kw = ",keyword=India" if india_first else ""
+    def _build_url(
+        self,
+        host: str,
+        site: str,
+        offset: int,
+        *,
+        india_first: bool,
+        filter_mode: str = "keyword",
+    ) -> str:
+        if india_first:
+            filt = ",location=India" if filter_mode == "location" else ",keyword=India"
+        else:
+            filt = ""
         return (
             f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
             f"?onlyData=true&expand=requisitionList.secondaryLocations"
-            f"&finder=findReqs;siteNumber={site}{kw},limit={self.page_size},offset={offset}"
+            f"&finder=findReqs;siteNumber={site}{filt},limit={self.page_size},offset={offset}"
         )
 
     async def fetch_jobs(
@@ -157,115 +168,133 @@ class OracleCloudConnector(JobBoardConnector):
         seen_ids: set[str] = set()
         partial_reason: str | None = None
 
-        offset = 0
-        total_jobs: int | None = None
+        filter_modes = ("keyword", "location") if target.india_first else ("keyword",)
+        for mode_idx, filter_mode in enumerate(filter_modes):
+            offset = 0
+            total_jobs: int | None = None
+            mode_pages = 0
 
-        while pages_fetched < self.max_pages:
-            page_url = self._build_url(host, site, offset, india_first=target.india_first)
-            res = await client.get(page_url, headers={"Accept": "application/json"})
-            last_http_status = res.status_code
-
-            parsed, err_status, err_msg = parse_json_api_response(res)
-            if err_status is not None:
-                if pages_fetched == 0:
-                    return build_discovery_result(
-                        target,
-                        connector_name=self.connector_name,
-                        source_endpoint=primary_endpoint,
-                        status=err_status,
-                        raw_jobs=[],
-                        started_at=started_at,
-                        duration_ms=int((time.monotonic() - t0) * 1000),
-                        pages_fetched=0,
-                        http_status=last_http_status,
-                        error_details=err_msg,
-                        source_coverage=SourceCoverage.NONE,
-                    )
-                partial_reason = f"Oracle pagination interrupted at offset {offset}: {err_msg}"
-                break
-
-            items_wrapper = parsed.get("items") if isinstance(parsed, dict) else None
-            if not isinstance(items_wrapper, list) or not items_wrapper or not isinstance(items_wrapper[0], dict):
-                msg = f"Unexpected Oracle JSON structure at offset {offset}: expected non-empty 'items[0]'"
-                if pages_fetched == 0:
-                    return build_discovery_result(
-                        target,
-                        connector_name=self.connector_name,
-                        source_endpoint=primary_endpoint,
-                        status=DiscoveryStatus.FAILED,
-                        raw_jobs=[],
-                        started_at=started_at,
-                        duration_ms=int((time.monotonic() - t0) * 1000),
-                        pages_fetched=0,
-                        http_status=last_http_status,
-                        error_details=msg,
-                        source_coverage=SourceCoverage.NONE,
-                    )
-                partial_reason = msg
-                break
-
-            container = items_wrapper[0]
-            reqs = container.get("requisitionList")
-            if not isinstance(reqs, list):
-                reqs = []
-
-            pages_fetched += 1
-            if isinstance(container.get("TotalJobsCount"), int):
-                total_jobs = container["TotalJobsCount"]
-
-            if not reqs:
-                break
-
-            for item in reqs:
-                if not isinstance(item, dict):
-                    warnings.append("Skipped malformed non-object Oracle requisition")
-                    continue
-
-                rid = str(item.get("Id") or "").strip()
-                if rid and rid in seen_ids:
-                    continue
-                if rid:
-                    seen_ids.add(rid)
-
-                _, loc_list = _extract_oracle_locations(item)
-                country_code = (
-                    str(item.get("PrimaryLocationCountry") or "").strip() or None
+            while pages_fetched < self.max_pages:
+                page_url = self._build_url(
+                    host,
+                    site,
+                    offset,
+                    india_first=target.india_first,
+                    filter_mode=filter_mode,
                 )
-                if target.india_first and not is_india_or_remote_india(
-                    country_code=country_code,
-                    locations=loc_list,
-                    workplace_text=str(item.get("WorkplaceType") or ""),
-                ):
-                    continue
+                res = await client.get(page_url, headers={"Accept": "application/json"})
+                last_http_status = res.status_code
 
-                if len(accumulated) >= self.max_jobs:
-                    partial_reason = f"Stopped at configured max_jobs={self.max_jobs} cap (TotalJobsCount={total_jobs})"
+                parsed, err_status, err_msg = parse_json_api_response(res)
+                if err_status is not None:
+                    if pages_fetched == 0:
+                        return build_discovery_result(
+                            target,
+                            connector_name=self.connector_name,
+                            source_endpoint=primary_endpoint,
+                            status=err_status,
+                            raw_jobs=[],
+                            started_at=started_at,
+                            duration_ms=int((time.monotonic() - t0) * 1000),
+                            pages_fetched=0,
+                            http_status=last_http_status,
+                            error_details=err_msg,
+                            source_coverage=SourceCoverage.NONE,
+                        )
+                    if mode_idx > 0 and mode_pages == 0:
+                        warnings.append(f"Oracle location=India pass skipped: {err_msg}")
+                        break
+                    partial_reason = f"Oracle pagination interrupted at offset {offset} ({filter_mode}): {err_msg}"
                     break
 
-                accumulated.append(
-                    _map_oracle_job(
-                        item,
-                        host=host,
-                        site=site,
-                        target=target,
-                        source_endpoint=page_url,
-                    )
-                )
+                items_wrapper = parsed.get("items") if isinstance(parsed, dict) else None
+                if not isinstance(items_wrapper, list) or not items_wrapper or not isinstance(items_wrapper[0], dict):
+                    msg = f"Unexpected Oracle JSON structure at offset {offset}: expected non-empty 'items[0]'"
+                    if pages_fetched == 0:
+                        return build_discovery_result(
+                            target,
+                            connector_name=self.connector_name,
+                            source_endpoint=primary_endpoint,
+                            status=DiscoveryStatus.FAILED,
+                            raw_jobs=[],
+                            started_at=started_at,
+                            duration_ms=int((time.monotonic() - t0) * 1000),
+                            pages_fetched=0,
+                            http_status=last_http_status,
+                            error_details=msg,
+                            source_coverage=SourceCoverage.NONE,
+                        )
+                    if mode_idx > 0 and mode_pages == 0:
+                        warnings.append(f"Oracle location=India pass skipped: {msg}")
+                        break
+                    partial_reason = msg
+                    break
 
+                container = items_wrapper[0]
+                reqs = container.get("requisitionList")
+                if not isinstance(reqs, list):
+                    reqs = []
+
+                pages_fetched += 1
+                mode_pages += 1
+                if isinstance(container.get("TotalJobsCount"), int):
+                    total_jobs = container["TotalJobsCount"]
+
+                if not reqs:
+                    break
+
+                for item in reqs:
+                    if not isinstance(item, dict):
+                        warnings.append("Skipped malformed non-object Oracle requisition")
+                        continue
+
+                    rid = str(item.get("Id") or "").strip()
+                    if rid and rid in seen_ids:
+                        continue
+                    if rid:
+                        seen_ids.add(rid)
+
+                    _, loc_list = _extract_oracle_locations(item)
+                    country_code = (
+                        str(item.get("PrimaryLocationCountry") or "").strip() or None
+                    )
+                    if target.india_first and not is_india_or_remote_india(
+                        country_code=country_code,
+                        locations=loc_list,
+                        workplace_text=str(item.get("WorkplaceType") or ""),
+                    ):
+                        continue
+
+                    if len(accumulated) >= self.max_jobs:
+                        partial_reason = f"Stopped at configured max_jobs={self.max_jobs} cap (TotalJobsCount={total_jobs})"
+                        break
+
+                    accumulated.append(
+                        _map_oracle_job(
+                            item,
+                            host=host,
+                            site=site,
+                            target=target,
+                            source_endpoint=page_url,
+                        )
+                    )
+
+                if partial_reason:
+                    break
+
+                offset += len(reqs)
+                if total_jobs is not None and offset >= total_jobs:
+                    break
+                if len(reqs) < self.page_size:
+                    break
+            else:
+                if total_jobs is None or offset < total_jobs:
+                    partial_reason = (
+                        f"Reached configured max_pages={self.max_pages} cap "
+                        f"(fetched offset={offset}, TotalJobsCount={total_jobs})"
+                    )
             if partial_reason:
                 break
-
-            offset += len(reqs)
-            if total_jobs is not None and offset >= total_jobs:
-                break
-            if len(reqs) < self.page_size:
-                break
-        else:
-            if total_jobs is None or offset < total_jobs:
-                partial_reason = (
-                    f"Reached configured max_pages={self.max_pages} cap "
-                    f"(fetched offset={offset}, TotalJobsCount={total_jobs})"
-                )
 
         if partial_reason:
             warnings.append(partial_reason)

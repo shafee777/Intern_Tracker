@@ -272,7 +272,7 @@ async def test_oracle_cloud_host_resolution_and_india_local_verification(
     def handler(request: httpx.Request) -> httpx.Response:
         url = str(request.url)
         assert "efds.fa.em5.oraclecloud.com" in url
-        assert "keyword=India" in url
+        assert "keyword=India" in url or "location=India" in url
         return httpx.Response(
             200,
             json={

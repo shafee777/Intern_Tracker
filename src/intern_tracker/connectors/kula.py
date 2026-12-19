@@ -13,6 +13,7 @@ from intern_tracker.connectors.base import (
     build_non_fetch_result,
     is_india_or_remote_india,
     join_unique_locations,
+    should_fetch_detail_for_title,
     utcnow,
 )
 from intern_tracker.connectors.schemas import (
@@ -27,6 +28,22 @@ from intern_tracker.http.client import detect_access_block
 
 _NEXT_F_PUSH_RX = re.compile(r'self\.__next_f\.push\(\[\d+,"((?:\\.|[^"\\])*)"\]\)', re.DOTALL)
 _RSC_TEXT_HEADER_RX = re.compile(rb"(?:^|\n)([0-9a-f]+):T([0-9a-f]+),")
+_JSON_LD_RX = re.compile(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.DOTALL | re.I)
+
+
+def _extract_kula_jsonld_description(html_text: str) -> str | None:
+    for match in _JSON_LD_RX.finditer(html_text):
+        try:
+            obj = json.loads(match.group(1))
+        except Exception:
+            continue
+        candidates = obj if isinstance(obj, list) else [obj]
+        for cand in candidates:
+            if isinstance(cand, dict) and cand.get("@type") == "JobPosting":
+                desc = cand.get("description")
+                if isinstance(desc, str) and desc.strip():
+                    return desc.strip()
+    return None
 
 
 def _decode_rsc_stream(html: str) -> str:
@@ -160,8 +177,10 @@ class KulaConnector(JobBoardConnector):
     provider_name = "Kula"
     connector_name = "kula_rsc_html"
 
-    def __init__(self, *, max_jobs: int = 250) -> None:
+    def __init__(self, *, max_jobs: int = 250, fetch_details: bool = True, detail_budget: int = 80) -> None:
         self.max_jobs = max_jobs
+        self.fetch_details = fetch_details
+        self.detail_budget = detail_budget
 
     async def fetch_jobs(
         self,
@@ -251,6 +270,7 @@ class KulaConnector(JobBoardConnector):
         raw_jobs: list[DiscoveredRawJob] = []
         warnings: list[str] = []
         capped = False
+        detail_budget_left = self.detail_budget
 
         for item in jobs_list:
             if item.get("listed") is False or item.get("is_confidential") is True or item.get("on_career_page") is False:
@@ -266,16 +286,40 @@ class KulaConnector(JobBoardConnector):
                 workplace_text=joined_loc or workplace,
             ):
                 continue
-            raw_jobs.append(
-                _map_kula_job(
-                    item,
-                    slug=slug,
-                    html_text=res.text,
-                    rsc_texts=rsc_texts,
-                    target=target,
-                    source_endpoint=endpoint,
-                )
+            raw_job = _map_kula_job(
+                item,
+                slug=slug,
+                html_text=res.text,
+                rsc_texts=rsc_texts,
+                target=target,
+                source_endpoint=endpoint,
             )
+            if (
+                self.fetch_details
+                and (not raw_job.original_description or len(raw_job.original_description.strip()) < 50)
+                and raw_job.original_job_url
+                and raw_job.original_job_url != endpoint
+                and should_fetch_detail_for_title(raw_job.original_title, detail_budget_left)
+            ):
+                detail_budget_left = max(0, detail_budget_left - 1)
+                dres = await client.get(
+                    raw_job.original_job_url,
+                    headers={"Accept": "text/html,application/xhtml+xml"},
+                )
+                if dres.ok and dres.text:
+                    ld_desc = _extract_kula_jsonld_description(dres.text)
+                    if ld_desc:
+                        raw_job = raw_job.model_copy(
+                            update={
+                                "original_description": ld_desc,
+                                "extraction_metadata": {
+                                    **raw_job.extraction_metadata,
+                                    "description_resolved": True,
+                                    "description_source": "jsonld_detail",
+                                },
+                            }
+                        )
+            raw_jobs.append(raw_job)
 
         if capped:
             status = DiscoveryStatus.PARTIAL

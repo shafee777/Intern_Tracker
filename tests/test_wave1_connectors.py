@@ -244,7 +244,7 @@ async def test_goldman_atlassian_jsonld_phenom_widgets_and_radancy_st5(
                 },
             )
         if "jobs.paloaltonetworks.com/en/search-jobs/results" in url:
-            assert "SearchType=5" in url
+            assert "SearchType=1" in url
             assert "OrganizationIds=" not in url
             frag = (
                 '<ul>'

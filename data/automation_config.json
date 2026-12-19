@@ -360,6 +360,42 @@
       "cooldown_failure_threshold": 3,
       "skip_unsupported": false
     },
+    "Goldman Sachs": {
+      "enabled": true,
+      "interval_minutes": 120,
+      "concurrency": 1,
+      "host_concurrency": 1,
+      "request_delay_seconds": 0.5,
+      "inter_company_delay_seconds": 0.25,
+      "max_retries": 3,
+      "cooldown_minutes": 20,
+      "cooldown_failure_threshold": 3,
+      "skip_unsupported": false
+    },
+    "Atlassian": {
+      "enabled": true,
+      "interval_minutes": 120,
+      "concurrency": 1,
+      "host_concurrency": 1,
+      "request_delay_seconds": 0.5,
+      "inter_company_delay_seconds": 0.25,
+      "max_retries": 3,
+      "cooldown_minutes": 20,
+      "cooldown_failure_threshold": 3,
+      "skip_unsupported": false
+    },
+    "JSON-LD": {
+      "enabled": true,
+      "interval_minutes": 120,
+      "concurrency": 2,
+      "host_concurrency": 1,
+      "request_delay_seconds": 0.5,
+      "inter_company_delay_seconds": 0.25,
+      "max_retries": 3,
+      "cooldown_minutes": 20,
+      "cooldown_failure_threshold": 3,
+      "skip_unsupported": false
+    },
     "iCIMS": {
       "enabled": false,
       "interval_minutes": 1440,

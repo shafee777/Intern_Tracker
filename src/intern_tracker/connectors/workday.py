@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import re
 import time
 from typing import Any
+from urllib.parse import urlparse
 
 from intern_tracker.connectors.base import (
     JobBoardConnector,
@@ -39,6 +41,113 @@ _WORKDAY_SKIP_DETAIL_TITLE_RX = re.compile(
     r")(?![a-z0-9])",
     re.I,
 )
+
+
+_SITEMAP_LOC_RX = re.compile(r"<loc>\s*(https?://[^<\s]+)\s*</loc>", re.IGNORECASE)
+_JSON_LD_RX = re.compile(
+    r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+    re.DOTALL | re.IGNORECASE,
+)
+_INDIA_URL_TOKEN_RX = re.compile(
+    r"(?:^|[-_/])(?:in|ind|india|bengaluru|bangalore|hyderabad|pune|mumbai|chennai|gurugram|gurgaon|noida|delhi|kolkata|ahmedabad|kochi|jaipur|indore|chandigarh|coimbatore)(?:$|[-_/])",
+    re.IGNORECASE,
+)
+_NON_INDIA_URL_EXCLUSION_RX = re.compile(
+    r"(?:indianapolis|indiana|/us/|/en-us/|united-states)",
+    re.IGNORECASE,
+)
+
+
+def _extract_jobposting_ld(html_text: str) -> dict[str, Any] | None:
+    for match in _JSON_LD_RX.finditer(html_text):
+        try:
+            obj = json.loads(match.group(1))
+        except Exception:
+            continue
+        candidates = obj if isinstance(obj, list) else [obj]
+        for cand in candidates:
+            if isinstance(cand, dict) and cand.get("@type") == "JobPosting":
+                return cand
+    return None
+
+
+def _is_india_workday_sitemap_url(url: str) -> bool:
+    if "/job/" not in url.lower():
+        return False
+    if _NON_INDIA_URL_EXCLUSION_RX.search(url):
+        return False
+    path = urlparse(url).path
+    parts = [p for p in path.split("/") if p]
+    if "job" in [p.lower() for p in parts]:
+        idx = next(i for i, p in enumerate(parts) if p.lower() == "job")
+        loc_segment = parts[idx + 1] if idx + 1 < len(parts) else ""
+        if loc_segment and _INDIA_URL_TOKEN_RX.search(loc_segment):
+            return True
+    return bool(_INDIA_URL_TOKEN_RX.search(path))
+
+
+def _map_workday_sitemap_job(
+    job_url: str,
+    ld: dict[str, Any] | None,
+    *,
+    host: str,
+    site: str,
+    target: CompanyBoardTarget,
+    source_endpoint: str,
+) -> DiscoveredRawJob:
+    path = urlparse(job_url).path
+    slug = path.rstrip("/").split("/")[-1]
+    ext_id = slug.split("_")[-1] if "_" in slug else slug
+    title = None
+    desc = None
+    posted_at = None
+    emp_type = None
+    loc_parts: list[str] = []
+    if isinstance(ld, dict):
+        title = str(ld.get("title") or "").strip() or None
+        desc = str(ld.get("description") or "").strip() or None
+        posted_at = str(ld.get("datePosted") or "").strip() or None
+        emp = ld.get("employmentType")
+        emp_type = (", ".join(str(x) for x in emp) if isinstance(emp, list) else (str(emp).strip() if emp else None))
+        jl = ld.get("jobLocation")
+        jl_list = jl if isinstance(jl, list) else ([jl] if isinstance(jl, dict) else [])
+        for entry in jl_list:
+            addr = entry.get("address") if isinstance(entry, dict) else None
+            if isinstance(addr, dict):
+                vals = [str(addr.get(k)).strip() for k in ("addressLocality", "addressRegion", "addressCountry") if addr.get(k)]
+                if vals:
+                    loc_parts.append(", ".join(vals))
+    if not title:
+        title = slug.rsplit("_", 1)[0].replace("-", " ").replace("XMLNAME", "").strip() or None
+    if not loc_parts:
+        parts = [p for p in path.split("/") if p]
+        if "job" in [p.lower() for p in parts]:
+            idx = next(i for i, p in enumerate(parts) if p.lower() == "job")
+            if idx + 1 < len(parts):
+                loc_parts.append(parts[idx + 1].replace("-", " "))
+    joined_loc = join_unique_locations(*loc_parts)
+    return DiscoveredRawJob(
+        company_id=target.company_id,
+        source_provider="Workday",
+        connector_name="workday_sitemap_jsonld",
+        source_board_identifier=target.ats_identifier or host,
+        source_scope=target.source_scope,
+        external_job_id=ext_id or None,
+        original_title=title,
+        original_description=desc,
+        original_location=joined_loc,
+        employment_type_raw=emp_type,
+        published_at=posted_at,
+        original_job_url=job_url,
+        application_url=job_url,
+        source_url=source_endpoint,
+        raw_payload=dict(ld) if isinstance(ld, dict) else {"sitemap_url": job_url},
+        extraction_metadata={
+            "external_path": path.replace(f"/{site}", "", 1) if path.startswith(f"/{site}") else path,
+            "workday_source": "sitemap_jsonld",
+            "detail_fetched": isinstance(ld, dict),
+        },
+    )
 
 
 def _extract_workday_locations(
@@ -160,6 +269,8 @@ class WorkdayConnector(JobBoardConnector):
         search_texts: tuple[str, ...] | None = None,
         detail_budget: int = 40,
         known_paths: set[str] | frozenset[str] | None = None,
+        incremental: bool = False,
+        use_sitemap: bool = False,
     ) -> None:
         self.page_size = min(page_size, 20)
         self.max_pages = max_pages
@@ -168,6 +279,89 @@ class WorkdayConnector(JobBoardConnector):
         self.search_texts = search_texts
         self.detail_budget = max(0, detail_budget)
         self.known_paths: frozenset[str] = frozenset(known_paths or ())
+        self.incremental = incremental
+        self.use_sitemap = use_sitemap
+
+    async def _fetch_via_sitemap(
+        self,
+        target: CompanyBoardTarget,
+        client: AsyncHttpClient,
+        *,
+        host: str,
+        site: str,
+        started_at,
+        t0: float,
+    ) -> ConnectorDiscoveryResult:
+        endpoint = f"https://{host}/{site}/siteMap.xml"
+        res = await client.get(endpoint, headers={"Accept": "application/xml,text/xml"})
+        if res.status_code == 429 or res.blocked_reason:
+            return build_discovery_result(
+                target,
+                connector_name="workday_sitemap_jsonld",
+                source_endpoint=endpoint,
+                status=DiscoveryStatus.BLOCKED,
+                raw_jobs=[],
+                started_at=started_at,
+                duration_ms=int((time.monotonic() - t0) * 1000),
+                pages_fetched=0,
+                http_status=res.status_code,
+                error_details=res.blocked_reason or f"Workday siteMap rate-limited (HTTP {res.status_code})",
+                source_coverage=SourceCoverage.NONE,
+            )
+        if not res.ok or "<loc>" not in (res.text or "").lower():
+            return build_discovery_result(
+                target,
+                connector_name="workday_sitemap_jsonld",
+                source_endpoint=endpoint,
+                status=DiscoveryStatus.FAILED,
+                raw_jobs=[],
+                started_at=started_at,
+                duration_ms=int((time.monotonic() - t0) * 1000),
+                pages_fetched=0,
+                http_status=res.status_code,
+                error_details=res.error or f"Workday siteMap.xml unavailable (HTTP {res.status_code})",
+                source_coverage=SourceCoverage.NONE,
+            )
+        all_urls = list(dict.fromkeys(_SITEMAP_LOC_RX.findall(res.text)))
+        selected_urls = [u for u in all_urls if _is_india_workday_sitemap_url(u)] if target.india_first else all_urls
+        raw_jobs: list[DiscoveredRawJob] = []
+        warnings: list[str] = []
+        detail_budget_left = self.detail_budget
+        rate_limited = False
+        for job_url in selected_urls[: self.max_jobs]:
+            path_tail = urlparse(job_url).path
+            rel_path = path_tail.replace(f"/{site}", "", 1) if path_tail.startswith(f"/{site}") else path_tail
+            skip_detail = bool(_WORKDAY_SKIP_DETAIL_TITLE_RX.search(path_tail.replace("-", " ")))
+            already_known = rel_path in self.known_paths or path_tail in self.known_paths
+            ld: dict[str, Any] | None = None
+            if self.fetch_details and not skip_detail and not already_known and not rate_limited and detail_budget_left > 0:
+                dres = await client.get(job_url, headers={"Accept": "text/html,application/xhtml+xml"})
+                if dres.status_code == 429 or dres.blocked_reason:
+                    rate_limited = True
+                    warnings.append(f"Workday JSON-LD detail rate-limited (HTTP {dres.status_code}); kept sitemap rows")
+                elif dres.ok and dres.text:
+                    ld = _extract_jobposting_ld(dres.text)
+                    detail_budget_left -= 1
+            raw_jobs.append(
+                _map_workday_sitemap_job(job_url, ld, host=host, site=site, target=target, source_endpoint=endpoint)
+            )
+        is_partial = rate_limited or len(selected_urls) > self.max_jobs
+        return build_discovery_result(
+            target,
+            connector_name="workday_sitemap_jsonld",
+            source_endpoint=endpoint,
+            status=(DiscoveryStatus.PARTIAL if is_partial else (DiscoveryStatus.SUCCESS if raw_jobs else DiscoveryStatus.EMPTY_SUCCESS)),
+            raw_jobs=raw_jobs,
+            started_at=started_at,
+            duration_ms=int((time.monotonic() - t0) * 1000),
+            pages_fetched=1,
+            http_status=res.status_code,
+            error_details=("Workday siteMap partial/rate-limited" if is_partial else None),
+            warnings=warnings,
+            is_full_sync=not is_partial,
+            pagination_complete=not is_partial,
+            source_coverage=SourceCoverage.PARTIAL if is_partial else SourceCoverage.FULL,
+        )
 
     async def fetch_jobs(
         self,
@@ -202,6 +396,15 @@ class WorkdayConnector(JobBoardConnector):
 
         started_at = utcnow()
         t0 = time.monotonic()
+        if self.use_sitemap:
+            return await self._fetch_via_sitemap(
+                target,
+                client,
+                host=host,
+                site=site,
+                started_at=started_at,
+                t0=t0,
+            )
         endpoint = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
         post_headers = {
             "Accept": "application/json",
@@ -296,12 +499,15 @@ class WorkdayConnector(JobBoardConnector):
                 if not postings:
                     break
 
+                page_all_known = bool(self.incremental and self.known_paths and postings)
                 for item in postings:
                     if not isinstance(item, dict):
                         warnings.append("Skipped malformed non-object Workday posting")
                         continue
 
                     ext_path = str(item.get("externalPath") or "").strip()
+                    if ext_path and ext_path not in self.known_paths:
+                        page_all_known = False
                     if ext_path and ext_path in seen_paths:
                         continue
                     if ext_path:
@@ -368,6 +574,12 @@ class WorkdayConnector(JobBoardConnector):
                     )
 
                 if partial_reason:
+                    break
+
+                if page_all_known:
+                    warnings.append(
+                        f"Incremental Workday sync stopped early at offset {offset} (all postings already known)"
+                    )
                     break
 
                 offset += len(postings)
