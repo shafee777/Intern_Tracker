@@ -1,0 +1,90 @@
+name: Workday Cooldown Trickle
+
+on:
+  workflow_dispatch:
+    inputs:
+      company:
+        description: "Single company to test (leave blank for round-robin)"
+        required: false
+        default: "Intel"
+  schedule:
+    # Once per hour at :15 UTC (1 tenant per run, zero burst)
+    - cron: "15 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install project dependencies
+        run: pip install -e .
+
+      - name: Pick company and run --workday-sitemap dry-run
+        env:
+          INPUT_COMPANY: ${{ github.event.inputs.company }}
+        run: |
+          python - <<'PY'
+          import datetime, json, os, subprocess, sys
+
+          COMPANIES = [
+              # wd1
+              "Intel", "Broadcom", "Cadence", "EZE Soft", "Fidelity Investments",
+              "Fractal Analytics", "Hitachi", "Hitachi Vantara", "Sprinklr", "Wells Fargo",
+              # wd3
+              "BP", "Barclays", "Philips", "Samsung R&D",
+              # wd5
+              "Aptiv", "Blue Yonder", "Caterpillar", "Cohesity", "CrowdStrike",
+              "Redhat", "Target in India", "ThoughtSpot", "Visa", "Workday",
+              # wd103 / wd503
+              "Accenture", "Uniphore",
+          ]
+
+          company = os.environ.get("INPUT_COMPANY", "").strip()
+          if not company:
+              now = datetime.datetime.now(datetime.timezone.utc)
+              idx = (now.timetuple().tm_yday * 24 + now.hour) % len(COMPANIES)
+              company = COMPANIES[idx]
+
+          print(f"Probing Workday company: {company}")
+          p = subprocess.run(
+              [sys.executable, "scripts/discover_jobs.py", "discover-company",
+               "--company", company, "--workday-sitemap", "--dry-run"],
+              capture_output=True, text=True
+          )
+          with open("workday_result.json", "w", encoding="utf-8") as f:
+              f.write(p.stdout)
+          try:
+              d = json.loads(p.stdout)
+              summary = (
+                  f"company={d.get('company_name')} "
+                  f"status={d.get('discovery_status')} "
+                  f"raw={d.get('raw_count')} "
+                  f"http={d.get('http_status')} "
+                  f"err={d.get('error_details')}"
+              )
+          except Exception:
+              summary = f"rc={p.returncode} stderr={p.stderr[-300:]}"
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as s:
+              s.write(f"### Workday Trickle Result\n- `{summary}`\n")
+          PY
+
+      - name: Upload result JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: workday-result-${{ github.run_id }}
+          path: workday_result.json
+          retention-days: 14

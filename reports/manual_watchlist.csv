@@ -25,6 +25,7 @@ JPMorgan Chase,TRANSIENT_OUTAGE,FAILED,Oracle,Oracle Recruiting,https://jpmc.fa.
 Cadence,COOLDOWN_DEFERRED,PARTIAL,Workday,Workday,https://cadence.wd1.myworkdayjobs.com/External_Careers,Workday pagination interrupted at offset 20: Workday rate-limited (HTTP 429) on https://cadence.wd1.myworkdayjobs.com/wday/cxs/cadence/External_Careers/jobs,2026-12-20
 Hitachi Vantara,COOLDOWN_DEFERRED,PARTIAL,Workday,Workday,https://hitachi.wd1.myworkdayjobs.com/hitachi,Workday pagination interrupted at offset 20: Workday rate-limited (HTTP 429) on https://hitachi.wd1.myworkdayjobs.com/wday/cxs/hitachi/hitachi/jobs,2026-12-20
 Philips,PARTIAL_CAPPED,PARTIAL,Workday,Workday,https://philips.wd3.myworkdayjobs.com/jobs-and-careers,Workday detail rate-limited (HTTP 429); kept listing-only rows,2026-12-20
+Virtusa,PARTIAL_CAPPED,PARTIAL,Other,Phenom,https://www.virtusa.com/careers,Stopped at configured max_jobs=2000 cap (total=2216),2026-12-20
 AMD,MANUAL_ONLY,UNSUPPORTED,iCIMS,iCIMS,https://careers.amd.com/careers-home/jobs,ATS provider 'iCIMS' for 'AMD' is UNSUPPORTED/BLOCKED: native *.icims.com and Jibe frontends enforce HTTP 405 / anti-bot CAPTCHA/Cloudflare protection; refusing bypass.,2027-01-18
 AgniKul Cosmos,MANUAL_ONLY,UNSUPPORTED,Other,In-house HTML + Email,https://agnikul.in/careers/,ATS provider 'Other' for 'AgniKul Cosmos' has no implemented public connector.,2027-01-18
 Atomicwork,MANUAL_ONLY,UNSUPPORTED,Other,Polymer,https://www.atomicwork.com/company/careers,ATS provider 'Other' for 'Atomicwork' has no implemented public connector.,2027-01-18
@@ -70,7 +71,6 @@ Snapmint,NEEDS_COORDINATES,UNSUPPORTED,Other,PyjamaHR,https://careers.snapmint.c
 SuperOps,MANUAL_ONLY,UNSUPPORTED,Other,In-house CMS,https://superops.com/careers,ATS provider 'Other' for 'SuperOps' has no implemented public connector.,2027-01-18
 Tredence,MANUAL_ONLY,UNSUPPORTED,Other,RippleHire,https://www.tredence.com/careers/greatest-of-ai,RippleHire Marionette SPA portal has no open JSON endpoint,2027-01-18
 Urban Company,MANUAL_ONLY,UNSUPPORTED,Other,TurboHire,https://urbancompany.turbohire.co/,TurboHire /api/careerpagev2/filteredjobs returns HTTP 401 Authorization denied,2027-01-18
-Virtusa,NEEDS_COORDINATES,UNSUPPORTED,Other,Phenom,https://www.virtusa.com/careers,Phenom company 'Virtusa' lacks verified portal URL coordinates in stored evidence; refusing to guess.,2026-12-26
 Wysa,MANUAL_ONLY,UNSUPPORTED,Other,In-house Strikingly Page,https://www.wysa.com/careers,ATS provider 'Other' for 'Wysa' has no implemented public connector.,2027-01-18
 ZS Associates,MANUAL_ONLY,UNSUPPORTED,iCIMS,iCIMS,https://jobs.zs.com/all/jobs,ATS provider 'iCIMS' for 'ZS Associates' is UNSUPPORTED/BLOCKED: native *.icims.com and Jibe frontends enforce HTTP 405 / anti-bot CAPTCHA/Cloudflare protection; refusing bypass.,2027-01-18
 Zepto,MANUAL_ONLY,UNSUPPORTED,Other,Darwinbox,https://zepto.darwinbox.in/ms/candidatev2/main/careers/allJobs,Darwinbox /ms/candidateapi/* returns Cloudflare HTTP 403; skipping bypass,2027-01-18

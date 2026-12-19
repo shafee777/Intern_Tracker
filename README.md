@@ -6,15 +6,15 @@ For AI agent rules and operational guardrails, see [AGENTS.md](AGENTS.md). For d
 
 ---
 
-## 1. Current Verified Local Baseline (`208` Companies / `17,823` Jobs)
+## 1. Current Verified Local Baseline (`208` Companies / `19,823` Jobs)
 
 | Layer | Metric | Verified Local Value |
 |---|---|---|
 | **Company Registry** | Total companies (`companies`) | **`208`** (`100% VERIFIED`) |
-| **Job Inventory** | Active `OPEN` jobs (`jobs`) | **`17,823`** (`13,015` India / `REMOTE_INDIA`, `0` duplicate keys, `0` lifecycle mutations) |
+| **Job Inventory** | Active `OPEN` jobs (`jobs`) | **`19,823`** (`15,015` India / `REMOTE_INDIA`, `0` duplicate keys, `0` lifecycle mutations) |
 | **ATS Connectors** | Integrated public connectors | **31 active** (`Greenhouse`, `Lever`, `Ashby`, `SmartRecruiters`, `Oracle`, `Workday`, `Workable`, `Eightfold`, `Keka`, `Kula`, `Zoho Recruit`, `PyjamaHR`, `Amazon`, `Google`, `D. E. Shaw`, `Apple`, `Freshteam`, `Phenom`, `SAP SuccessFactors`, `MyNextHire`, `Radancy`, `Avature`, `UKG Pro`, `Reczee`, `Trakstar Hire`, `JazzHR`, `Kenexa BrassRing`, `Upstox`, `Goldman Sachs`, `Atlassian`, `JSON-LD`) + `iCIMS`/gated targets disabled (`0` `NEVER_ATTEMPTED`) |
-| **Matching (Phase 5 Feed)** | Strict / Relaxed non-stale visible | **`98`** (`FRESH=35, RECENT=38, AGING=25`) / **`1,013`** (`FRESH=346, RECENT=392, AGING=275`) |
-| **Test Suite** | `python -m pytest -q` | **`165 passed`** (`0` failed, `0` deselections) |
+| **Matching (Phase 5 Feed)** | Strict / Relaxed non-stale visible (`17,823` pre-Virtusa) | **`98`** (`FRESH=35, RECENT=38, AGING=25`) / **`1,013`** (`FRESH=346, RECENT=392, AGING=275`); `48h` digest (`19,823`): **`42` `STRONG` + `27` `GOOD`** |
+| **Test Suite** | `python -m pytest -q` | **`168 passed`** (`0` failed, `0` deselections) |
 | **Database Health** | `PRAGMA integrity_check` / `foreign_key_check` | **`ok`** / **`0` violations** |
 
 > Note: A separate paused AWS EC2 soak-test deployment historically reached `7,048` jobs across `5` batches. See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for local-vs-EC2 reconciliation details.

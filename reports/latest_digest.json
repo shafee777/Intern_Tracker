@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T04:30:26.790788Z",
-  "window_start": "2026-12-17T04:30:26.790788Z",
+  "generated_at": "2026-12-19T04:41:15.351395Z",
+  "window_start": "2026-12-17T04:41:15.351395Z",
   "since_hours": 48,
-  "total_new_strong": 39,
+  "total_new_strong": 42,
   "total_new_good": 27,
   "internships_new_grad_count": 17,
-  "entry_full_time_count": 49,
+  "entry_full_time_count": 52,
   "reopened_count": 0,
   "pipeline": {
     "total_tracked": 0,
@@ -2645,7 +2645,7 @@
       "remote_eligibility": "UNKNOWN",
       "apply_url": "https://apply.careers.microsoft.com/careers/job/1970393557022190",
       "published_at": "2026-11-23T10:35:39",
-      "published_age_days": 25.7,
+      "published_age_days": 25.8,
       "freshness_status": "RECENT",
       "lifecycle_state": "OPEN",
       "is_evergreen": false,
@@ -3093,6 +3093,67 @@
       "last_status_changed_at": null
     },
     {
+      "job_id": "4cec1b5d-17ce-40c3-b52c-fe71fd529085",
+      "company_id": "eda0dbd0-3e08-54b8-83de-8e53220de492",
+      "company_name": "Virtusa",
+      "title": "Associate",
+      "canonical_role": "Full Stack Engineer",
+      "role_family": "SOFTWARE_ENGINEERING",
+      "employment_type": "UNKNOWN",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 0.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://www.virtusa.com/careers/job-search/global/en/job/VIRVIRGLOBALCREQ264558EXTERNALENGLOBAL",
+      "published_at": "2026-11-29T15:21:55.271000",
+      "published_age_days": 19.6,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 9,
+      "alternate_locations": [],
+      "canonical_group_title": "associate",
+      "alternate_apply_urls": {
+        "Hyderabad, Telangana, India": "https://www.virtusa.com/careers/job-search/global/en/job/VIRVIRGLOBALCREQ260070EXTERNALENGLOBAL"
+      },
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 75,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 8,
+        "skill_match": 16,
+        "total": 75
+      },
+      "matched_skills": {
+        "programming": [
+          "JavaScript",
+          "TypeScript"
+        ],
+        "software_engineering": [
+          "Full Stack Development"
+        ],
+        "infrastructure": [
+          "DevOps"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Low-confidence role family cue (SOFTWARE_ENGINEERING); capped alignment",
+        "Matched 4 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
       "job_id": "b41d8d98-8342-4d78-9c8c-47a8824b78df",
       "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
       "company_name": "Amazon (AWS)",
@@ -3206,6 +3267,59 @@
       "last_status_changed_at": null
     },
     {
+      "job_id": "0fed9137-219d-4463-a7b5-fb521195ab59",
+      "company_id": "eda0dbd0-3e08-54b8-83de-8e53220de492",
+      "company_name": "Virtusa",
+      "title": "Associate Engineer",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "UNKNOWN",
+      "employment_category": "Unknown",
+      "experience_level": "UNKNOWN",
+      "min_experience_years": null,
+      "location": "Bengaluru, Karnataka, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://www.virtusa.com/careers/job-search/global/en/job/VIRVIRGLOBALP109818EXTERNALENGLOBAL",
+      "published_at": "2026-11-30T11:36:00.133000",
+      "published_age_days": 18.7,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "associate engineer",
+      "alternate_apply_urls": {},
+      "bucket": "LIKELY_ENTRY_TITLE",
+      "tier": "STRONG",
+      "score": 70,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 22,
+        "role_alignment": 15,
+        "skill_match": 8,
+        "total": 70
+      },
+      "matched_skills": {
+        "infrastructure": [
+          "Cloud Computing",
+          "DevOps"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Likely entry-level role title signal (YOE omitted on posting)",
+        "Technical engineering keywords in job title",
+        "Matched 2 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
       "job_id": "cb9b5114-c887-46ad-84aa-84ef731d6a70",
       "company_id": "dd7e8bce-cea0-5722-bfe1-30e88412854c",
       "company_name": "Amazon (AWS)",
@@ -3243,6 +3357,58 @@
       "matched_skills": {
         "ai_ml": [
           "Machine Learning"
+        ]
+      },
+      "reasons": [
+        "Location country matches India",
+        "Experience level: ENTRY_LEVEL",
+        "Technical engineering keywords in job title",
+        "Matched 1 profile skill(s)"
+      ],
+      "application_status": null,
+      "application_notes": null,
+      "saved_at": null,
+      "applied_at": null,
+      "last_status_changed_at": null
+    },
+    {
+      "job_id": "1d03c9b3-1ef0-4200-8b2a-7857352711a5",
+      "company_id": "eda0dbd0-3e08-54b8-83de-8e53220de492",
+      "company_name": "Virtusa",
+      "title": "Engineer",
+      "canonical_role": "Unknown",
+      "role_family": "Other Technical Roles",
+      "employment_type": "UNKNOWN",
+      "employment_category": "Fresher Full-time",
+      "experience_level": "ENTRY_LEVEL",
+      "min_experience_years": 0.0,
+      "location": "Hyderabad, Telangana, India",
+      "country": "India",
+      "workplace_type": "UNKNOWN",
+      "remote_eligibility": "UNKNOWN",
+      "apply_url": "https://www.virtusa.com/careers/job-search/global/en/job/VIRVIRGLOBALCREQ263138EXTERNALENGLOBAL",
+      "published_at": "2026-11-29T15:27:50.202000",
+      "published_age_days": 19.6,
+      "freshness_status": "RECENT",
+      "lifecycle_state": "OPEN",
+      "is_evergreen": false,
+      "location_variant_count": 1,
+      "alternate_locations": [],
+      "canonical_group_title": "engineer",
+      "alternate_apply_urls": {},
+      "bucket": "ELIGIBLE_EARLY_CAREER",
+      "tier": "STRONG",
+      "score": 70,
+      "breakdown": {
+        "geography": 25,
+        "early_career": 26,
+        "role_alignment": 15,
+        "skill_match": 4,
+        "total": 70
+      },
+      "matched_skills": {
+        "programming": [
+          "Java"
         ]
       },
       "reasons": [
