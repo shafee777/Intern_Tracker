@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       company:
-        description: "Single company to test (leave blank for round-robin)"
+        description: "Single company to test (e.g. Intel, Philips, Target in India, Accenture, Uniphore)"
         required: false
         default: "Intel"
-  schedule:
-    # Once per hour at :15 UTC (1 tenant per run, zero burst)
-    - cron: "15 * * * *"
+  # Schedule disabled on 2026-12-19: wd1/wd3/wd5/wd103/wd503 all returned
+  # "Cloudflare challenge gate (HTTP 429)" from GitHub Actions runners.
+  # Re-enable only if manual workflow_dispatch checks return HTTP 200.
 
 permissions:
   contents: read
